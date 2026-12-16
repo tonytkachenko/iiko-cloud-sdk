@@ -39,56 +39,102 @@ import type {
   InventoryDisassembleDocumentListV2Response,
   InventoryDisassembleDocumentPostV1Params,
   InventoryDisassembleDocumentPostV1Response,
+  InventoryDisassembleDocumentRestoreV2Params,
+  InventoryDisassembleDocumentRestoreV2Response,
   InventoryDisassembleDocumentUnpostV1Params,
   InventoryDisassembleDocumentUnpostV1Response,
   InventoryDisassembleDocumentUpdateV2Params,
   InventoryDisassembleDocumentUpdateV2Response,
   InventoryIncomingInventoryCreateV1Params,
   InventoryIncomingInventoryCreateV1Response,
+  InventoryIncomingInventoryCreateV2Params,
+  InventoryIncomingInventoryCreateV2Response,
   InventoryIncomingInventoryDeleteV2Params,
   InventoryIncomingInventoryDeleteV2Response,
   InventoryIncomingInventoryGetV1Params,
   InventoryIncomingInventoryGetV1Response,
+  InventoryIncomingInventoryGetV2Params,
+  InventoryIncomingInventoryGetV2Response,
   InventoryIncomingInventoryListV2Params,
   InventoryIncomingInventoryListV2Response,
   InventoryIncomingInventoryPostV1Params,
   InventoryIncomingInventoryPostV1Response,
+  InventoryIncomingInventoryPostV2Params,
+  InventoryIncomingInventoryPostV2Response,
+  InventoryIncomingInventoryRestoreV2Params,
+  InventoryIncomingInventoryRestoreV2Response,
   InventoryIncomingInventoryUnpostV1Params,
   InventoryIncomingInventoryUnpostV1Response,
+  InventoryIncomingInventoryUnpostV2Params,
+  InventoryIncomingInventoryUnpostV2Response,
   InventoryIncomingInventoryUpdateV1Params,
   InventoryIncomingInventoryUpdateV1Response,
+  InventoryIncomingInventoryUpdateV2Params,
+  InventoryIncomingInventoryUpdateV2Response,
   InventoryIncomingInvoiceCreateV1Params,
   InventoryIncomingInvoiceCreateV1Response,
+  InventoryIncomingInvoiceCreateV2Params,
+  InventoryIncomingInvoiceCreateV2Response,
   InventoryIncomingInvoiceDeleteV2Params,
   InventoryIncomingInvoiceDeleteV2Response,
   InventoryIncomingInvoiceGetV1Params,
   InventoryIncomingInvoiceGetV1Response,
+  InventoryIncomingInvoiceGetV2Params,
+  InventoryIncomingInvoiceGetV2Response,
   InventoryIncomingInvoiceListV1Params,
   InventoryIncomingInvoiceListV1Response,
+  InventoryIncomingInvoiceListV2Params,
+  InventoryIncomingInvoiceListV2Response,
   InventoryIncomingInvoiceModifyAddPaymentV1Params,
   InventoryIncomingInvoiceModifyAddPaymentV1Response,
+  InventoryIncomingInvoiceModifyAddPaymentV2Params,
+  InventoryIncomingInvoiceModifyAddPaymentV2Response,
   InventoryIncomingInvoicePatchSetPaymentDateV1Params,
   InventoryIncomingInvoicePatchSetPaymentDateV1Response,
+  InventoryIncomingInvoicePatchSetPaymentDateV2Params,
+  InventoryIncomingInvoicePatchSetPaymentDateV2Response,
   InventoryIncomingInvoicePostV1Params,
   InventoryIncomingInvoicePostV1Response,
+  InventoryIncomingInvoicePostV2Params,
+  InventoryIncomingInvoicePostV2Response,
+  InventoryIncomingInvoiceRestoreV2Params,
+  InventoryIncomingInvoiceRestoreV2Response,
   InventoryIncomingInvoiceUnpostV1Params,
   InventoryIncomingInvoiceUnpostV1Response,
+  InventoryIncomingInvoiceUnpostV2Params,
+  InventoryIncomingInvoiceUnpostV2Response,
   InventoryIncomingInvoiceUpdateV1Params,
   InventoryIncomingInvoiceUpdateV1Response,
+  InventoryIncomingInvoiceUpdateV2Params,
+  InventoryIncomingInvoiceUpdateV2Response,
   InventoryIncomingReturnedInvoiceCreateV1Params,
   InventoryIncomingReturnedInvoiceCreateV1Response,
+  InventoryIncomingReturnedInvoiceCreateV2Params,
+  InventoryIncomingReturnedInvoiceCreateV2Response,
   InventoryIncomingReturnedInvoiceDeleteV2Params,
   InventoryIncomingReturnedInvoiceDeleteV2Response,
   InventoryIncomingReturnedInvoiceGetV1Params,
   InventoryIncomingReturnedInvoiceGetV1Response,
+  InventoryIncomingReturnedInvoiceGetV2Params,
+  InventoryIncomingReturnedInvoiceGetV2Response,
   InventoryIncomingReturnedInvoiceListV1Params,
   InventoryIncomingReturnedInvoiceListV1Response,
+  InventoryIncomingReturnedInvoiceListV2Params,
+  InventoryIncomingReturnedInvoiceListV2Response,
   InventoryIncomingReturnedInvoicePostV1Params,
   InventoryIncomingReturnedInvoicePostV1Response,
+  InventoryIncomingReturnedInvoicePostV2Params,
+  InventoryIncomingReturnedInvoicePostV2Response,
+  InventoryIncomingReturnedInvoiceRestoreV2Params,
+  InventoryIncomingReturnedInvoiceRestoreV2Response,
   InventoryIncomingReturnedInvoiceUnpostV1Params,
   InventoryIncomingReturnedInvoiceUnpostV1Response,
+  InventoryIncomingReturnedInvoiceUnpostV2Params,
+  InventoryIncomingReturnedInvoiceUnpostV2Response,
   InventoryIncomingReturnedInvoiceUpdateV1Params,
   InventoryIncomingReturnedInvoiceUpdateV1Response,
+  InventoryIncomingReturnedInvoiceUpdateV2Params,
+  InventoryIncomingReturnedInvoiceUpdateV2Response,
   InventoryIndependentPriceListCreateV1Params,
   InventoryIndependentPriceListCreateV1Response,
   InventoryIndependentPriceListDeleteV1Params,
@@ -107,6 +153,8 @@ import type {
   InventoryInternalTransferListV2Response,
   InventoryInternalTransferPostV1Params,
   InventoryInternalTransferPostV1Response,
+  InventoryInternalTransferRestoreV2Params,
+  InventoryInternalTransferRestoreV2Response,
   InventoryInternalTransferUnpostV1Params,
   InventoryInternalTransferUnpostV1Response,
   InventoryInternalTransferUpdateV2Params,
@@ -121,26 +169,46 @@ import type {
   InventoryOrganizationsTreeV2Response,
   InventoryOutgoingInvoiceCreateV1Params,
   InventoryOutgoingInvoiceCreateV1Response,
+  InventoryOutgoingInvoiceCreateV2Params,
+  InventoryOutgoingInvoiceCreateV2Response,
   InventoryOutgoingInvoiceDeleteV2Params,
   InventoryOutgoingInvoiceDeleteV2Response,
   InventoryOutgoingInvoiceGetV1Params,
   InventoryOutgoingInvoiceGetV1Response,
+  InventoryOutgoingInvoiceGetV2Params,
+  InventoryOutgoingInvoiceGetV2Response,
   InventoryOutgoingInvoiceListV1Params,
   InventoryOutgoingInvoiceListV1Response,
+  InventoryOutgoingInvoiceListV2Params,
+  InventoryOutgoingInvoiceListV2Response,
   InventoryOutgoingInvoiceModifyAddPaymentV1Params,
   InventoryOutgoingInvoiceModifyAddPaymentV1Response,
+  InventoryOutgoingInvoiceModifyAddPaymentV2Params,
+  InventoryOutgoingInvoiceModifyAddPaymentV2Response,
   InventoryOutgoingInvoicePatchSetPaymentDateV1Params,
   InventoryOutgoingInvoicePatchSetPaymentDateV1Response,
+  InventoryOutgoingInvoicePatchSetPaymentDateV2Params,
+  InventoryOutgoingInvoicePatchSetPaymentDateV2Response,
   InventoryOutgoingInvoicePostV1Params,
   InventoryOutgoingInvoicePostV1Response,
+  InventoryOutgoingInvoicePostV2Params,
+  InventoryOutgoingInvoicePostV2Response,
+  InventoryOutgoingInvoiceRestoreV2Params,
+  InventoryOutgoingInvoiceRestoreV2Response,
   InventoryOutgoingInvoiceUnpostV1Params,
   InventoryOutgoingInvoiceUnpostV1Response,
+  InventoryOutgoingInvoiceUnpostV2Params,
+  InventoryOutgoingInvoiceUnpostV2Response,
   InventoryOutgoingInvoiceUpdateV1Params,
   InventoryOutgoingInvoiceUpdateV1Response,
+  InventoryOutgoingInvoiceUpdateV2Params,
+  InventoryOutgoingInvoiceUpdateV2Response,
   InventoryPaymentTypesGetV1Params,
   InventoryPaymentTypesGetV1Response,
   InventoryPaymentTypesListV1Params,
   InventoryPaymentTypesListV1Response,
+  InventoryPriceListListV1Params,
+  InventoryPriceListListV1Response,
   InventoryProductionDocumentCreateV2Params,
   InventoryProductionDocumentCreateV2Response,
   InventoryProductionDocumentDeleteV2Params,
@@ -151,58 +219,90 @@ import type {
   InventoryProductionDocumentListV2Response,
   InventoryProductionDocumentPostV1Params,
   InventoryProductionDocumentPostV1Response,
+  InventoryProductionDocumentRestoreV2Params,
+  InventoryProductionDocumentRestoreV2Response,
   InventoryProductionDocumentUnpostV1Params,
   InventoryProductionDocumentUnpostV1Response,
   InventoryProductionDocumentUpdateV2Params,
   InventoryProductionDocumentUpdateV2Response,
   InventoryReturnedInvoiceCreateV1Params,
   InventoryReturnedInvoiceCreateV1Response,
+  InventoryReturnedInvoiceCreateV2Params,
+  InventoryReturnedInvoiceCreateV2Response,
   InventoryReturnedInvoiceDeleteV2Params,
   InventoryReturnedInvoiceDeleteV2Response,
   InventoryReturnedInvoiceGetV1Params,
   InventoryReturnedInvoiceGetV1Response,
+  InventoryReturnedInvoiceGetV2Params,
+  InventoryReturnedInvoiceGetV2Response,
   InventoryReturnedInvoiceListV1Params,
   InventoryReturnedInvoiceListV1Response,
+  InventoryReturnedInvoiceListV2Params,
+  InventoryReturnedInvoiceListV2Response,
   InventoryReturnedInvoicePostV1Params,
   InventoryReturnedInvoicePostV1Response,
+  InventoryReturnedInvoicePostV2Params,
+  InventoryReturnedInvoicePostV2Response,
+  InventoryReturnedInvoiceRestoreV2Params,
+  InventoryReturnedInvoiceRestoreV2Response,
   InventoryReturnedInvoiceUnpostV1Params,
   InventoryReturnedInvoiceUnpostV1Response,
+  InventoryReturnedInvoiceUnpostV2Params,
+  InventoryReturnedInvoiceUnpostV2Response,
   InventoryReturnedInvoiceUpdateV1Params,
   InventoryReturnedInvoiceUpdateV1Response,
+  InventoryReturnedInvoiceUpdateV2Params,
+  InventoryReturnedInvoiceUpdateV2Response,
   InventorySalesDocumentCreateV1Params,
   InventorySalesDocumentCreateV1Response,
+  InventorySalesDocumentCreateV2Params,
+  InventorySalesDocumentCreateV2Response,
   InventorySalesDocumentDeleteV2Params,
   InventorySalesDocumentDeleteV2Response,
   InventorySalesDocumentGetV1Params,
   InventorySalesDocumentGetV1Response,
+  InventorySalesDocumentGetV2Params,
+  InventorySalesDocumentGetV2Response,
   InventorySalesDocumentListV1Params,
   InventorySalesDocumentListV1Response,
+  InventorySalesDocumentListV2Params,
+  InventorySalesDocumentListV2Response,
   InventorySalesDocumentPostV1Params,
   InventorySalesDocumentPostV1Response,
+  InventorySalesDocumentPostV2Params,
+  InventorySalesDocumentPostV2Response,
+  InventorySalesDocumentRestoreV2Params,
+  InventorySalesDocumentRestoreV2Response,
   InventorySalesDocumentUnpostV1Params,
   InventorySalesDocumentUnpostV1Response,
+  InventorySalesDocumentUnpostV2Params,
+  InventorySalesDocumentUnpostV2Response,
   InventorySalesDocumentUpdateV1Params,
   InventorySalesDocumentUpdateV1Response,
+  InventorySalesDocumentUpdateV2Params,
+  InventorySalesDocumentUpdateV2Response,
   InventoryStockBalanceListV1Params,
   InventoryStockBalanceListV1Response,
   InventoryStockOperationsCalculateV1Params,
   InventoryStockOperationsCalculateV1Response,
   InventoryStoragesListV2Params,
   InventoryStoragesListV2Response,
-  InventorySubstitutionRecordCreateV2Params,
-  InventorySubstitutionRecordCreateV2Response,
-  InventorySubstitutionRecordDeleteV2Params,
-  InventorySubstitutionRecordDeleteV2Response,
-  InventorySubstitutionRecordGetV2Params,
-  InventorySubstitutionRecordGetV2Response,
-  InventorySubstitutionRecordListV2Params,
-  InventorySubstitutionRecordListV2Response,
-  InventorySubstitutionRecordPostV2Params,
-  InventorySubstitutionRecordPostV2Response,
-  InventorySubstitutionRecordUnpostV2Params,
-  InventorySubstitutionRecordUnpostV2Response,
-  InventorySubstitutionRecordUpdateV2Params,
-  InventorySubstitutionRecordUpdateV2Response,
+  InventoryTransformationDocumentCreateV2Params,
+  InventoryTransformationDocumentCreateV2Response,
+  InventoryTransformationDocumentDeleteV2Params,
+  InventoryTransformationDocumentDeleteV2Response,
+  InventoryTransformationDocumentGetV2Params,
+  InventoryTransformationDocumentGetV2Response,
+  InventoryTransformationDocumentListV2Params,
+  InventoryTransformationDocumentListV2Response,
+  InventoryTransformationDocumentPostV2Params,
+  InventoryTransformationDocumentPostV2Response,
+  InventoryTransformationDocumentRestoreV2Params,
+  InventoryTransformationDocumentRestoreV2Response,
+  InventoryTransformationDocumentUnpostV2Params,
+  InventoryTransformationDocumentUnpostV2Response,
+  InventoryTransformationDocumentUpdateV2Params,
+  InventoryTransformationDocumentUpdateV2Response,
   InventoryWriteoffDocumentCreateV2Params,
   InventoryWriteoffDocumentCreateV2Response,
   InventoryWriteoffDocumentDeleteV2Params,
@@ -213,6 +313,8 @@ import type {
   InventoryWriteoffDocumentListV2Response,
   InventoryWriteoffDocumentPostV1Params,
   InventoryWriteoffDocumentPostV1Response,
+  InventoryWriteoffDocumentRestoreV2Params,
+  InventoryWriteoffDocumentRestoreV2Response,
   InventoryWriteoffDocumentUnpostV1Params,
   InventoryWriteoffDocumentUnpostV1Response,
   InventoryWriteoffDocumentUpdateV2Params,
@@ -302,6 +404,10 @@ export function createInventoryResource(t: Transport) {
        */
       postV1: (body: InventoryDisassembleDocumentPostV1Params, init?: CallOptions): Promise<InventoryDisassembleDocumentPostV1Response> =>
         t.call("/api/inventory/v1/disassemble_document/post", body, init),
+      /** Restore disassemble document
+       */
+      restoreV2: (body: InventoryDisassembleDocumentRestoreV2Params, init?: CallOptions): Promise<InventoryDisassembleDocumentRestoreV2Response> =>
+        t.call("/api/inventory/v2/disassemble_document/restore", body, init),
       /** Unpost disassemble document
        */
       unpostV1: (body: InventoryDisassembleDocumentUnpostV1Params, init?: CallOptions): Promise<InventoryDisassembleDocumentUnpostV1Response> =>
@@ -316,6 +422,10 @@ export function createInventoryResource(t: Transport) {
        */
       createV1: (body: InventoryIncomingInventoryCreateV1Params, init?: CallOptions): Promise<InventoryIncomingInventoryCreateV1Response> =>
         t.call("/api/inventory/v1/incoming_inventory/create", body, init),
+      /** Create inventory
+       */
+      createV2: (body: InventoryIncomingInventoryCreateV2Params, init?: CallOptions): Promise<InventoryIncomingInventoryCreateV2Response> =>
+        t.call("/api/inventory/v2/incoming_inventory/create", body, init),
       /** Delete inventory document
        */
       deleteV2: (body: InventoryIncomingInventoryDeleteV2Params, init?: CallOptions): Promise<InventoryIncomingInventoryDeleteV2Response> =>
@@ -324,6 +434,10 @@ export function createInventoryResource(t: Transport) {
        */
       getV1: (body: InventoryIncomingInventoryGetV1Params, init?: CallOptions): Promise<InventoryIncomingInventoryGetV1Response> =>
         t.call("/api/inventory/v1/incoming_inventory/get", body, init),
+      /** Get inventory
+       */
+      getV2: (body: InventoryIncomingInventoryGetV2Params, init?: CallOptions): Promise<InventoryIncomingInventoryGetV2Response> =>
+        t.call("/api/inventory/v2/incoming_inventory/get", body, init),
       /** Export inventories
        */
       listV2: (body: InventoryIncomingInventoryListV2Params, init?: CallOptions): Promise<InventoryIncomingInventoryListV2Response> =>
@@ -332,20 +446,40 @@ export function createInventoryResource(t: Transport) {
        */
       postV1: (body: InventoryIncomingInventoryPostV1Params, init?: CallOptions): Promise<InventoryIncomingInventoryPostV1Response> =>
         t.call("/api/inventory/v1/incoming_inventory/post", body, init),
+      /** Post inventory
+       */
+      postV2: (body: InventoryIncomingInventoryPostV2Params, init?: CallOptions): Promise<InventoryIncomingInventoryPostV2Response> =>
+        t.call("/api/inventory/v2/incoming_inventory/post", body, init),
+      /** Restore inventory document
+       */
+      restoreV2: (body: InventoryIncomingInventoryRestoreV2Params, init?: CallOptions): Promise<InventoryIncomingInventoryRestoreV2Response> =>
+        t.call("/api/inventory/v2/incoming_inventory/restore", body, init),
       /** Unpost inventory
        */
       unpostV1: (body: InventoryIncomingInventoryUnpostV1Params, init?: CallOptions): Promise<InventoryIncomingInventoryUnpostV1Response> =>
         t.call("/api/inventory/v1/incoming_inventory/unpost", body, init),
+      /** Unpost inventory
+       */
+      unpostV2: (body: InventoryIncomingInventoryUnpostV2Params, init?: CallOptions): Promise<InventoryIncomingInventoryUnpostV2Response> =>
+        t.call("/api/inventory/v2/incoming_inventory/unpost", body, init),
       /** Edit inventory
        */
       updateV1: (body: InventoryIncomingInventoryUpdateV1Params, init?: CallOptions): Promise<InventoryIncomingInventoryUpdateV1Response> =>
         t.call("/api/inventory/v1/incoming_inventory/update", body, init),
+      /** Edit inventory
+       */
+      updateV2: (body: InventoryIncomingInventoryUpdateV2Params, init?: CallOptions): Promise<InventoryIncomingInventoryUpdateV2Response> =>
+        t.call("/api/inventory/v2/incoming_inventory/update", body, init),
     },
     incomingInvoice: {
       /** Create incoming invoice
        */
       createV1: (body: InventoryIncomingInvoiceCreateV1Params, init?: CallOptions): Promise<InventoryIncomingInvoiceCreateV1Response> =>
         t.call("/api/inventory/v1/incoming_invoice/create", body, init),
+      /** Create incoming invoice
+       */
+      createV2: (body: InventoryIncomingInvoiceCreateV2Params, init?: CallOptions): Promise<InventoryIncomingInvoiceCreateV2Response> =>
+        t.call("/api/inventory/v2/incoming_invoice/create", body, init),
       /** Delete incoming invoice
        */
       deleteV2: (body: InventoryIncomingInvoiceDeleteV2Params, init?: CallOptions): Promise<InventoryIncomingInvoiceDeleteV2Response> =>
@@ -354,36 +488,72 @@ export function createInventoryResource(t: Transport) {
        */
       getV1: (body: InventoryIncomingInvoiceGetV1Params, init?: CallOptions): Promise<InventoryIncomingInvoiceGetV1Response> =>
         t.call("/api/inventory/v1/incoming_invoice/get", body, init),
+      /** Get incoming invoice by identifier
+       */
+      getV2: (body: InventoryIncomingInvoiceGetV2Params, init?: CallOptions): Promise<InventoryIncomingInvoiceGetV2Response> =>
+        t.call("/api/inventory/v2/incoming_invoice/get", body, init),
       /** Export incoming invoices
        */
       listV1: (body: InventoryIncomingInvoiceListV1Params, init?: CallOptions): Promise<InventoryIncomingInvoiceListV1Response> =>
         t.call("/api/inventory/v1/incoming_invoice/list", body, init),
+      /** Export incoming invoices
+       */
+      listV2: (body: InventoryIncomingInvoiceListV2Params, init?: CallOptions): Promise<InventoryIncomingInvoiceListV2Response> =>
+        t.call("/api/inventory/v2/incoming_invoice/list", body, init),
       /** Pay incoming invoice
        */
       modifyAddPaymentV1: (body: InventoryIncomingInvoiceModifyAddPaymentV1Params, init?: CallOptions): Promise<InventoryIncomingInvoiceModifyAddPaymentV1Response> =>
         t.call("/api/inventory/v1/incoming_invoice/modify/add_payment", body, init),
+      /** Pay incoming invoice
+       */
+      modifyAddPaymentV2: (body: InventoryIncomingInvoiceModifyAddPaymentV2Params, init?: CallOptions): Promise<InventoryIncomingInvoiceModifyAddPaymentV2Response> =>
+        t.call("/api/inventory/v2/incoming_invoice/modify/add_payment", body, init),
       /** Set payment date for incoming invoice
        */
       patchSetPaymentDateV1: (body: InventoryIncomingInvoicePatchSetPaymentDateV1Params, init?: CallOptions): Promise<InventoryIncomingInvoicePatchSetPaymentDateV1Response> =>
         t.call("/api/inventory/v1/incoming_invoice/patch/set_payment_date", body, init),
+      /** Set payment date for incoming invoice
+       */
+      patchSetPaymentDateV2: (body: InventoryIncomingInvoicePatchSetPaymentDateV2Params, init?: CallOptions): Promise<InventoryIncomingInvoicePatchSetPaymentDateV2Response> =>
+        t.call("/api/inventory/v2/incoming_invoice/patch/set_payment_date", body, init),
       /** Post incoming invoice
        */
       postV1: (body: InventoryIncomingInvoicePostV1Params, init?: CallOptions): Promise<InventoryIncomingInvoicePostV1Response> =>
         t.call("/api/inventory/v1/incoming_invoice/post", body, init),
+      /** Post incoming invoice
+       */
+      postV2: (body: InventoryIncomingInvoicePostV2Params, init?: CallOptions): Promise<InventoryIncomingInvoicePostV2Response> =>
+        t.call("/api/inventory/v2/incoming_invoice/post", body, init),
+      /** Restore incoming invoice
+       */
+      restoreV2: (body: InventoryIncomingInvoiceRestoreV2Params, init?: CallOptions): Promise<InventoryIncomingInvoiceRestoreV2Response> =>
+        t.call("/api/inventory/v2/incoming_invoice/restore", body, init),
       /** Unpost incoming invoice
        */
       unpostV1: (body: InventoryIncomingInvoiceUnpostV1Params, init?: CallOptions): Promise<InventoryIncomingInvoiceUnpostV1Response> =>
         t.call("/api/inventory/v1/incoming_invoice/unpost", body, init),
+      /** Unpost incoming invoice
+       */
+      unpostV2: (body: InventoryIncomingInvoiceUnpostV2Params, init?: CallOptions): Promise<InventoryIncomingInvoiceUnpostV2Response> =>
+        t.call("/api/inventory/v2/incoming_invoice/unpost", body, init),
       /** Edit incoming invoice
        */
       updateV1: (body: InventoryIncomingInvoiceUpdateV1Params, init?: CallOptions): Promise<InventoryIncomingInvoiceUpdateV1Response> =>
         t.call("/api/inventory/v1/incoming_invoice/update", body, init),
+      /** Edit incoming invoice
+       */
+      updateV2: (body: InventoryIncomingInvoiceUpdateV2Params, init?: CallOptions): Promise<InventoryIncomingInvoiceUpdateV2Response> =>
+        t.call("/api/inventory/v2/incoming_invoice/update", body, init),
     },
     incomingReturnedInvoice: {
       /** Create incoming returned invoice
        */
       createV1: (body: InventoryIncomingReturnedInvoiceCreateV1Params, init?: CallOptions): Promise<InventoryIncomingReturnedInvoiceCreateV1Response> =>
         t.call("/api/inventory/v1/incoming_returned_invoice/create", body, init),
+      /** Create incoming returned invoice
+       */
+      createV2: (body: InventoryIncomingReturnedInvoiceCreateV2Params, init?: CallOptions): Promise<InventoryIncomingReturnedInvoiceCreateV2Response> =>
+        t.call("/api/inventory/v2/incoming_returned_invoice/create", body, init),
       /** Delete incoming returned invoice
        */
       deleteV2: (body: InventoryIncomingReturnedInvoiceDeleteV2Params, init?: CallOptions): Promise<InventoryIncomingReturnedInvoiceDeleteV2Response> =>
@@ -392,22 +562,46 @@ export function createInventoryResource(t: Transport) {
        */
       getV1: (body: InventoryIncomingReturnedInvoiceGetV1Params, init?: CallOptions): Promise<InventoryIncomingReturnedInvoiceGetV1Response> =>
         t.call("/api/inventory/v1/incoming_returned_invoice/get", body, init),
+      /** Get incoming returned invoice by identifier
+       */
+      getV2: (body: InventoryIncomingReturnedInvoiceGetV2Params, init?: CallOptions): Promise<InventoryIncomingReturnedInvoiceGetV2Response> =>
+        t.call("/api/inventory/v2/incoming_returned_invoice/get", body, init),
       /** Export incoming returned invoices
        */
       listV1: (body: InventoryIncomingReturnedInvoiceListV1Params, init?: CallOptions): Promise<InventoryIncomingReturnedInvoiceListV1Response> =>
         t.call("/api/inventory/v1/incoming_returned_invoice/list", body, init),
+      /** Export incoming returned invoices
+       */
+      listV2: (body: InventoryIncomingReturnedInvoiceListV2Params, init?: CallOptions): Promise<InventoryIncomingReturnedInvoiceListV2Response> =>
+        t.call("/api/inventory/v2/incoming_returned_invoice/list", body, init),
       /** Post incoming returned invoice
        */
       postV1: (body: InventoryIncomingReturnedInvoicePostV1Params, init?: CallOptions): Promise<InventoryIncomingReturnedInvoicePostV1Response> =>
         t.call("/api/inventory/v1/incoming_returned_invoice/post", body, init),
+      /** Post incoming returned invoice
+       */
+      postV2: (body: InventoryIncomingReturnedInvoicePostV2Params, init?: CallOptions): Promise<InventoryIncomingReturnedInvoicePostV2Response> =>
+        t.call("/api/inventory/v2/incoming_returned_invoice/post", body, init),
+      /** Restore incoming returned invoice
+       */
+      restoreV2: (body: InventoryIncomingReturnedInvoiceRestoreV2Params, init?: CallOptions): Promise<InventoryIncomingReturnedInvoiceRestoreV2Response> =>
+        t.call("/api/inventory/v2/incoming_returned_invoice/restore", body, init),
       /** Unpost incoming returned invoice
        */
       unpostV1: (body: InventoryIncomingReturnedInvoiceUnpostV1Params, init?: CallOptions): Promise<InventoryIncomingReturnedInvoiceUnpostV1Response> =>
         t.call("/api/inventory/v1/incoming_returned_invoice/unpost", body, init),
+      /** Unpost incoming returned invoice
+       */
+      unpostV2: (body: InventoryIncomingReturnedInvoiceUnpostV2Params, init?: CallOptions): Promise<InventoryIncomingReturnedInvoiceUnpostV2Response> =>
+        t.call("/api/inventory/v2/incoming_returned_invoice/unpost", body, init),
       /** Edit incoming returned invoice
        */
       updateV1: (body: InventoryIncomingReturnedInvoiceUpdateV1Params, init?: CallOptions): Promise<InventoryIncomingReturnedInvoiceUpdateV1Response> =>
         t.call("/api/inventory/v1/incoming_returned_invoice/update", body, init),
+      /** Edit incoming returned invoice
+       */
+      updateV2: (body: InventoryIncomingReturnedInvoiceUpdateV2Params, init?: CallOptions): Promise<InventoryIncomingReturnedInvoiceUpdateV2Response> =>
+        t.call("/api/inventory/v2/incoming_returned_invoice/update", body, init),
     },
     independentPriceList: {
       /** Create an internal price list
@@ -448,6 +642,10 @@ export function createInventoryResource(t: Transport) {
        */
       postV1: (body: InventoryInternalTransferPostV1Params, init?: CallOptions): Promise<InventoryInternalTransferPostV1Response> =>
         t.call("/api/inventory/v1/internal_transfer/post", body, init),
+      /** Restore internal transfer act
+       */
+      restoreV2: (body: InventoryInternalTransferRestoreV2Params, init?: CallOptions): Promise<InventoryInternalTransferRestoreV2Response> =>
+        t.call("/api/inventory/v2/internal_transfer/restore", body, init),
       /** Unpost internal transfer act
        */
       unpostV1: (body: InventoryInternalTransferUnpostV1Params, init?: CallOptions): Promise<InventoryInternalTransferUnpostV1Response> =>
@@ -482,6 +680,10 @@ export function createInventoryResource(t: Transport) {
        */
       createV1: (body: InventoryOutgoingInvoiceCreateV1Params, init?: CallOptions): Promise<InventoryOutgoingInvoiceCreateV1Response> =>
         t.call("/api/inventory/v1/outgoing_invoice/create", body, init),
+      /** Create outgoing invoice
+       */
+      createV2: (body: InventoryOutgoingInvoiceCreateV2Params, init?: CallOptions): Promise<InventoryOutgoingInvoiceCreateV2Response> =>
+        t.call("/api/inventory/v2/outgoing_invoice/create", body, init),
       /** Delete outgoing invoice
        */
       deleteV2: (body: InventoryOutgoingInvoiceDeleteV2Params, init?: CallOptions): Promise<InventoryOutgoingInvoiceDeleteV2Response> =>
@@ -490,30 +692,62 @@ export function createInventoryResource(t: Transport) {
        */
       getV1: (body: InventoryOutgoingInvoiceGetV1Params, init?: CallOptions): Promise<InventoryOutgoingInvoiceGetV1Response> =>
         t.call("/api/inventory/v1/outgoing_invoice/get", body, init),
+      /** Get outgoing invoice by ID
+       */
+      getV2: (body: InventoryOutgoingInvoiceGetV2Params, init?: CallOptions): Promise<InventoryOutgoingInvoiceGetV2Response> =>
+        t.call("/api/inventory/v2/outgoing_invoice/get", body, init),
       /** Export outgoing invoices
        */
       listV1: (body: InventoryOutgoingInvoiceListV1Params, init?: CallOptions): Promise<InventoryOutgoingInvoiceListV1Response> =>
         t.call("/api/inventory/v1/outgoing_invoice/list", body, init),
+      /** Export outgoing invoices
+       */
+      listV2: (body: InventoryOutgoingInvoiceListV2Params, init?: CallOptions): Promise<InventoryOutgoingInvoiceListV2Response> =>
+        t.call("/api/inventory/v2/outgoing_invoice/list", body, init),
       /** Pay outgoing invoice
        */
       modifyAddPaymentV1: (body: InventoryOutgoingInvoiceModifyAddPaymentV1Params, init?: CallOptions): Promise<InventoryOutgoingInvoiceModifyAddPaymentV1Response> =>
         t.call("/api/inventory/v1/outgoing_invoice/modify/add_payment", body, init),
+      /** Pay outgoing invoice
+       */
+      modifyAddPaymentV2: (body: InventoryOutgoingInvoiceModifyAddPaymentV2Params, init?: CallOptions): Promise<InventoryOutgoingInvoiceModifyAddPaymentV2Response> =>
+        t.call("/api/inventory/v2/outgoing_invoice/modify/add_payment", body, init),
       /** Set payment date for outgoing invoice
        */
       patchSetPaymentDateV1: (body: InventoryOutgoingInvoicePatchSetPaymentDateV1Params, init?: CallOptions): Promise<InventoryOutgoingInvoicePatchSetPaymentDateV1Response> =>
         t.call("/api/inventory/v1/outgoing_invoice/patch/set_payment_date", body, init),
+      /** Set payment date for outgoing invoice
+       */
+      patchSetPaymentDateV2: (body: InventoryOutgoingInvoicePatchSetPaymentDateV2Params, init?: CallOptions): Promise<InventoryOutgoingInvoicePatchSetPaymentDateV2Response> =>
+        t.call("/api/inventory/v2/outgoing_invoice/patch/set_payment_date", body, init),
       /** Post outgoing invoice
        */
       postV1: (body: InventoryOutgoingInvoicePostV1Params, init?: CallOptions): Promise<InventoryOutgoingInvoicePostV1Response> =>
         t.call("/api/inventory/v1/outgoing_invoice/post", body, init),
+      /** Post outgoing invoice
+       */
+      postV2: (body: InventoryOutgoingInvoicePostV2Params, init?: CallOptions): Promise<InventoryOutgoingInvoicePostV2Response> =>
+        t.call("/api/inventory/v2/outgoing_invoice/post", body, init),
+      /** Restore outgoing invoice
+       */
+      restoreV2: (body: InventoryOutgoingInvoiceRestoreV2Params, init?: CallOptions): Promise<InventoryOutgoingInvoiceRestoreV2Response> =>
+        t.call("/api/inventory/v2/outgoing_invoice/restore", body, init),
       /** Unpost outgoing invoice
        */
       unpostV1: (body: InventoryOutgoingInvoiceUnpostV1Params, init?: CallOptions): Promise<InventoryOutgoingInvoiceUnpostV1Response> =>
         t.call("/api/inventory/v1/outgoing_invoice/unpost", body, init),
+      /** Unpost outgoing invoice
+       */
+      unpostV2: (body: InventoryOutgoingInvoiceUnpostV2Params, init?: CallOptions): Promise<InventoryOutgoingInvoiceUnpostV2Response> =>
+        t.call("/api/inventory/v2/outgoing_invoice/unpost", body, init),
       /** Edit outgoing invoice
        */
       updateV1: (body: InventoryOutgoingInvoiceUpdateV1Params, init?: CallOptions): Promise<InventoryOutgoingInvoiceUpdateV1Response> =>
         t.call("/api/inventory/v1/outgoing_invoice/update", body, init),
+      /** Edit outgoing invoice
+       */
+      updateV2: (body: InventoryOutgoingInvoiceUpdateV2Params, init?: CallOptions): Promise<InventoryOutgoingInvoiceUpdateV2Response> =>
+        t.call("/api/inventory/v2/outgoing_invoice/update", body, init),
     },
     paymentTypes: {
       /** Get payment type by ID
@@ -524,6 +758,12 @@ export function createInventoryResource(t: Transport) {
        */
       listV1: (body: InventoryPaymentTypesListV1Params = {}, init?: CallOptions): Promise<InventoryPaymentTypesListV1Response> =>
         t.call("/api/inventory/v1/payment_types/list", body, init),
+    },
+    priceList: {
+      /** Price list delta by revision
+       */
+      listV1: (body: InventoryPriceListListV1Params = {}, init?: CallOptions): Promise<InventoryPriceListListV1Response> =>
+        t.call("/api/inventory/v1/price-list/list", body, init),
     },
     productionDocument: {
       /** Create production document
@@ -546,6 +786,10 @@ export function createInventoryResource(t: Transport) {
        */
       postV1: (body: InventoryProductionDocumentPostV1Params, init?: CallOptions): Promise<InventoryProductionDocumentPostV1Response> =>
         t.call("/api/inventory/v1/production_document/post", body, init),
+      /** Restore production document
+       */
+      restoreV2: (body: InventoryProductionDocumentRestoreV2Params, init?: CallOptions): Promise<InventoryProductionDocumentRestoreV2Response> =>
+        t.call("/api/inventory/v2/production_document/restore", body, init),
       /** Unpost production document
        */
       unpostV1: (body: InventoryProductionDocumentUnpostV1Params, init?: CallOptions): Promise<InventoryProductionDocumentUnpostV1Response> =>
@@ -560,6 +804,10 @@ export function createInventoryResource(t: Transport) {
        */
       createV1: (body: InventoryReturnedInvoiceCreateV1Params, init?: CallOptions): Promise<InventoryReturnedInvoiceCreateV1Response> =>
         t.call("/api/inventory/v1/returned_invoice/create", body, init),
+      /** Create returned invoice
+       */
+      createV2: (body: InventoryReturnedInvoiceCreateV2Params, init?: CallOptions): Promise<InventoryReturnedInvoiceCreateV2Response> =>
+        t.call("/api/inventory/v2/returned_invoice/create", body, init),
       /** Delete returned invoice
        */
       deleteV2: (body: InventoryReturnedInvoiceDeleteV2Params, init?: CallOptions): Promise<InventoryReturnedInvoiceDeleteV2Response> =>
@@ -568,28 +816,56 @@ export function createInventoryResource(t: Transport) {
        */
       getV1: (body: InventoryReturnedInvoiceGetV1Params, init?: CallOptions): Promise<InventoryReturnedInvoiceGetV1Response> =>
         t.call("/api/inventory/v1/returned_invoice/get", body, init),
+      /** Get returned invoice by identifier
+       */
+      getV2: (body: InventoryReturnedInvoiceGetV2Params, init?: CallOptions): Promise<InventoryReturnedInvoiceGetV2Response> =>
+        t.call("/api/inventory/v2/returned_invoice/get", body, init),
       /** Export returned invoices
        */
       listV1: (body: InventoryReturnedInvoiceListV1Params, init?: CallOptions): Promise<InventoryReturnedInvoiceListV1Response> =>
         t.call("/api/inventory/v1/returned_invoice/list", body, init),
+      /** Export returned invoices
+       */
+      listV2: (body: InventoryReturnedInvoiceListV2Params, init?: CallOptions): Promise<InventoryReturnedInvoiceListV2Response> =>
+        t.call("/api/inventory/v2/returned_invoice/list", body, init),
       /** Post returned invoice
        */
       postV1: (body: InventoryReturnedInvoicePostV1Params, init?: CallOptions): Promise<InventoryReturnedInvoicePostV1Response> =>
         t.call("/api/inventory/v1/returned_invoice/post", body, init),
+      /** Post returned invoice
+       */
+      postV2: (body: InventoryReturnedInvoicePostV2Params, init?: CallOptions): Promise<InventoryReturnedInvoicePostV2Response> =>
+        t.call("/api/inventory/v2/returned_invoice/post", body, init),
+      /** Restore returned invoice
+       */
+      restoreV2: (body: InventoryReturnedInvoiceRestoreV2Params, init?: CallOptions): Promise<InventoryReturnedInvoiceRestoreV2Response> =>
+        t.call("/api/inventory/v2/returned_invoice/restore", body, init),
       /** Unpost returned invoice
        */
       unpostV1: (body: InventoryReturnedInvoiceUnpostV1Params, init?: CallOptions): Promise<InventoryReturnedInvoiceUnpostV1Response> =>
         t.call("/api/inventory/v1/returned_invoice/unpost", body, init),
+      /** Unpost returned invoice
+       */
+      unpostV2: (body: InventoryReturnedInvoiceUnpostV2Params, init?: CallOptions): Promise<InventoryReturnedInvoiceUnpostV2Response> =>
+        t.call("/api/inventory/v2/returned_invoice/unpost", body, init),
       /** Edit returned invoice
        */
       updateV1: (body: InventoryReturnedInvoiceUpdateV1Params, init?: CallOptions): Promise<InventoryReturnedInvoiceUpdateV1Response> =>
         t.call("/api/inventory/v1/returned_invoice/update", body, init),
+      /** Edit returned invoice
+       */
+      updateV2: (body: InventoryReturnedInvoiceUpdateV2Params, init?: CallOptions): Promise<InventoryReturnedInvoiceUpdateV2Response> =>
+        t.call("/api/inventory/v2/returned_invoice/update", body, init),
     },
     salesDocument: {
       /** Create sales document
        */
       createV1: (body: InventorySalesDocumentCreateV1Params, init?: CallOptions): Promise<InventorySalesDocumentCreateV1Response> =>
         t.call("/api/inventory/v1/sales_document/create", body, init),
+      /** Create sales document
+       */
+      createV2: (body: InventorySalesDocumentCreateV2Params, init?: CallOptions): Promise<InventorySalesDocumentCreateV2Response> =>
+        t.call("/api/inventory/v2/sales_document/create", body, init),
       /** Delete sales document
        */
       deleteV2: (body: InventorySalesDocumentDeleteV2Params, init?: CallOptions): Promise<InventorySalesDocumentDeleteV2Response> =>
@@ -598,22 +874,46 @@ export function createInventoryResource(t: Transport) {
        */
       getV1: (body: InventorySalesDocumentGetV1Params, init?: CallOptions): Promise<InventorySalesDocumentGetV1Response> =>
         t.call("/api/inventory/v1/sales_document/get", body, init),
+      /** Get sales document
+       */
+      getV2: (body: InventorySalesDocumentGetV2Params, init?: CallOptions): Promise<InventorySalesDocumentGetV2Response> =>
+        t.call("/api/inventory/v2/sales_document/get", body, init),
       /** Export sales documents
        */
       listV1: (body: InventorySalesDocumentListV1Params, init?: CallOptions): Promise<InventorySalesDocumentListV1Response> =>
         t.call("/api/inventory/v1/sales_document/list", body, init),
+      /** Export sales documents
+       */
+      listV2: (body: InventorySalesDocumentListV2Params, init?: CallOptions): Promise<InventorySalesDocumentListV2Response> =>
+        t.call("/api/inventory/v2/sales_document/list", body, init),
       /** Post sales document
        */
       postV1: (body: InventorySalesDocumentPostV1Params, init?: CallOptions): Promise<InventorySalesDocumentPostV1Response> =>
         t.call("/api/inventory/v1/sales_document/post", body, init),
+      /** Post sales document
+       */
+      postV2: (body: InventorySalesDocumentPostV2Params, init?: CallOptions): Promise<InventorySalesDocumentPostV2Response> =>
+        t.call("/api/inventory/v2/sales_document/post", body, init),
+      /** Restore sales document
+       */
+      restoreV2: (body: InventorySalesDocumentRestoreV2Params, init?: CallOptions): Promise<InventorySalesDocumentRestoreV2Response> =>
+        t.call("/api/inventory/v2/sales_document/restore", body, init),
       /** Unpost sales document
        */
       unpostV1: (body: InventorySalesDocumentUnpostV1Params, init?: CallOptions): Promise<InventorySalesDocumentUnpostV1Response> =>
         t.call("/api/inventory/v1/sales_document/unpost", body, init),
+      /** Unpost sales document
+       */
+      unpostV2: (body: InventorySalesDocumentUnpostV2Params, init?: CallOptions): Promise<InventorySalesDocumentUnpostV2Response> =>
+        t.call("/api/inventory/v2/sales_document/unpost", body, init),
       /** Edit sales document
        */
       updateV1: (body: InventorySalesDocumentUpdateV1Params, init?: CallOptions): Promise<InventorySalesDocumentUpdateV1Response> =>
         t.call("/api/inventory/v1/sales_document/update", body, init),
+      /** Edit sales document
+       */
+      updateV2: (body: InventorySalesDocumentUpdateV2Params, init?: CallOptions): Promise<InventorySalesDocumentUpdateV2Response> =>
+        t.call("/api/inventory/v2/sales_document/update", body, init),
     },
     stockBalance: {
       /** Get stock balances by stores
@@ -633,35 +933,39 @@ export function createInventoryResource(t: Transport) {
       listV2: (body: InventoryStoragesListV2Params = {}, init?: CallOptions): Promise<InventoryStoragesListV2Response> =>
         t.call("/api/inventory/v2/storages/list", body, init),
     },
-    substitutionRecord: {
+    transformationDocument: {
       /** Create substitution record
        */
-      createV2: (body: InventorySubstitutionRecordCreateV2Params, init?: CallOptions): Promise<InventorySubstitutionRecordCreateV2Response> =>
-        t.call("/api/inventory/v2/substitution_record/create", body, init),
+      createV2: (body: InventoryTransformationDocumentCreateV2Params, init?: CallOptions): Promise<InventoryTransformationDocumentCreateV2Response> =>
+        t.call("/api/inventory/v2/transformation_document/create", body, init),
       /** Delete substitution record
        */
-      deleteV2: (body: InventorySubstitutionRecordDeleteV2Params, init?: CallOptions): Promise<InventorySubstitutionRecordDeleteV2Response> =>
-        t.call("/api/inventory/v2/substitution_record/delete", body, init),
+      deleteV2: (body: InventoryTransformationDocumentDeleteV2Params, init?: CallOptions): Promise<InventoryTransformationDocumentDeleteV2Response> =>
+        t.call("/api/inventory/v2/transformation_document/delete", body, init),
       /** Get substitution record
        */
-      getV2: (body: InventorySubstitutionRecordGetV2Params, init?: CallOptions): Promise<InventorySubstitutionRecordGetV2Response> =>
-        t.call("/api/inventory/v2/substitution_record/get", body, init),
+      getV2: (body: InventoryTransformationDocumentGetV2Params, init?: CallOptions): Promise<InventoryTransformationDocumentGetV2Response> =>
+        t.call("/api/inventory/v2/transformation_document/get", body, init),
       /** List substitution records
        */
-      listV2: (body: InventorySubstitutionRecordListV2Params, init?: CallOptions): Promise<InventorySubstitutionRecordListV2Response> =>
-        t.call("/api/inventory/v2/substitution_record/list", body, init),
+      listV2: (body: InventoryTransformationDocumentListV2Params, init?: CallOptions): Promise<InventoryTransformationDocumentListV2Response> =>
+        t.call("/api/inventory/v2/transformation_document/list", body, init),
       /** Post substitution record
        */
-      postV2: (body: InventorySubstitutionRecordPostV2Params, init?: CallOptions): Promise<InventorySubstitutionRecordPostV2Response> =>
-        t.call("/api/inventory/v2/substitution_record/post", body, init),
+      postV2: (body: InventoryTransformationDocumentPostV2Params, init?: CallOptions): Promise<InventoryTransformationDocumentPostV2Response> =>
+        t.call("/api/inventory/v2/transformation_document/post", body, init),
+      /** Restore substitution record
+       */
+      restoreV2: (body: InventoryTransformationDocumentRestoreV2Params, init?: CallOptions): Promise<InventoryTransformationDocumentRestoreV2Response> =>
+        t.call("/api/inventory/v2/transformation_document/restore", body, init),
       /** Unpost substitution record
        */
-      unpostV2: (body: InventorySubstitutionRecordUnpostV2Params, init?: CallOptions): Promise<InventorySubstitutionRecordUnpostV2Response> =>
-        t.call("/api/inventory/v2/substitution_record/unpost", body, init),
+      unpostV2: (body: InventoryTransformationDocumentUnpostV2Params, init?: CallOptions): Promise<InventoryTransformationDocumentUnpostV2Response> =>
+        t.call("/api/inventory/v2/transformation_document/unpost", body, init),
       /** Edit substitution record
        */
-      updateV2: (body: InventorySubstitutionRecordUpdateV2Params, init?: CallOptions): Promise<InventorySubstitutionRecordUpdateV2Response> =>
-        t.call("/api/inventory/v2/substitution_record/update", body, init),
+      updateV2: (body: InventoryTransformationDocumentUpdateV2Params, init?: CallOptions): Promise<InventoryTransformationDocumentUpdateV2Response> =>
+        t.call("/api/inventory/v2/transformation_document/update", body, init),
     },
     writeoffDocument: {
       /** Create write-off document
@@ -684,6 +988,10 @@ export function createInventoryResource(t: Transport) {
        */
       postV1: (body: InventoryWriteoffDocumentPostV1Params, init?: CallOptions): Promise<InventoryWriteoffDocumentPostV1Response> =>
         t.call("/api/inventory/v1/writeoff_document/post", body, init),
+      /** Restore write-off document
+       */
+      restoreV2: (body: InventoryWriteoffDocumentRestoreV2Params, init?: CallOptions): Promise<InventoryWriteoffDocumentRestoreV2Response> =>
+        t.call("/api/inventory/v2/writeoff_document/restore", body, init),
       /** Unpost write-off document
        */
       unpostV1: (body: InventoryWriteoffDocumentUnpostV1Params, init?: CallOptions): Promise<InventoryWriteoffDocumentUnpostV1Response> =>

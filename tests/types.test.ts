@@ -27,7 +27,15 @@ describe("response types", () => {
     expectTypeOf<ResponseOf<"/api/inventory/v1/incoming_invoice/create">>().toHaveProperty(
       "documentId",
     );
+    expectTypeOf<ResponseOf<"/api/inventory/v2/incoming_invoice/create">>().toHaveProperty(
+      "documentId",
+    );
     expectTypeOf<ResponseOf<"/api/finance/v1/account/create">>().toHaveProperty("id");
+  });
+
+  it("exposes the ingredients added to a sales document response", () => {
+    type Item = NonNullable<ResponseOf<"/api/inventory/v1/sales_document/get">["items"]>[number];
+    expectTypeOf<Item>().toHaveProperty("ingredients");
   });
 
   it("is void for the one operation documented with an empty 200", () => {

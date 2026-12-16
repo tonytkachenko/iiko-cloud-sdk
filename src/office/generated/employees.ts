@@ -31,6 +31,16 @@ import type {
   EmployeesPositionsGetResponse,
   EmployeesPositionsListParams,
   EmployeesPositionsListResponse,
+  EmployeesReportsPersonalParams,
+  EmployeesReportsPersonalResponse,
+  EmployeesReportsTransactionTotalsParams,
+  EmployeesReportsTransactionTotalsResponse,
+  EmployeesSalaryGetParams,
+  EmployeesSalaryGetResponse,
+  EmployeesSalaryListParams,
+  EmployeesSalaryListResponse,
+  EmployeesSalarySetParams,
+  EmployeesSalarySetResponse,
   EmployeesScheduleCreateParams,
   EmployeesScheduleCreateResponse,
   EmployeesScheduleDeleteParams,
@@ -108,6 +118,30 @@ export function createEmployeesResource(t: Transport) {
        */
       list: (body: EmployeesPositionsListParams = {}, init?: CallOptions): Promise<EmployeesPositionsListResponse> =>
         t.call("/api/employees/v1/positions/list", body, init),
+    },
+    reports: {
+      /** Personal report rows
+       */
+      personal: (body: EmployeesReportsPersonalParams, init?: CallOptions): Promise<EmployeesReportsPersonalResponse> =>
+        t.call("/api/employees/v1/reports/personal", body, init),
+      /** Employee transaction totals on date
+       */
+      transactionTotals: (body: EmployeesReportsTransactionTotalsParams, init?: CallOptions): Promise<EmployeesReportsTransactionTotalsResponse> =>
+        t.call("/api/employees/v1/reports/transaction_totals", body, init),
+    },
+    salary: {
+      /** Employee salary on a date
+       */
+      get: (body: EmployeesSalaryGetParams, init?: CallOptions): Promise<EmployeesSalaryGetResponse> =>
+        t.call("/api/employees/v1/salary/get", body, init),
+      /** List of employee salaries
+       */
+      list: (body: EmployeesSalaryListParams = {}, init?: CallOptions): Promise<EmployeesSalaryListResponse> =>
+        t.call("/api/employees/v1/salary/list", body, init),
+      /** Set salary from a date
+       */
+      set: (body: EmployeesSalarySetParams, init?: CallOptions): Promise<EmployeesSalarySetResponse> =>
+        t.call("/api/employees/v1/salary/set", body, init),
     },
     schedule: {
       /** Create schedule

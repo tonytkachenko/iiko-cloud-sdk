@@ -2345,7 +2345,16 @@ export interface paths {
         put?: never;
         /**
          * Create delivery.
-         * @description > This method is a command. Use `api/1/commands/status` method to get the progress status.
+         * @description If you supply `order.deliveryPoint.address` when `orderServiceType` is `DeliveryByCourier` or only `orderTypeId` is specified,
+         *     use the `city` format: set `type` to `city` and provide a non-blank `line1`.
+         *     The address is optional for courier delivery if you supply `order.deliveryPoint.coordinates`.
+         *     The `legacy` address format is deprecated. For such requests, this operation may reject a `legacy` address,
+         *     including an address without the `type` field, with HTTP 400 and the `DELIVERY_ADDRESS_FORMAT_NOT_SUPPORTED` error.
+         *     Integrations that are allowed to keep the `legacy` format for compatibility can continue to send it.
+         *
+         *     For customer pickup, you can omit `deliveryPoint` or pass `null`.
+         *
+         *      > This method is a command. Use `api/1/commands/status` method to get the progress status.
          *
          *      > Restriction group: `Orders: creating`.
          */
@@ -4937,6 +4946,168 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/business_hours_and_mapping/v2/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Get business hours and mapping settings. */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description Authorization token. */
+                    Authorization: string;
+                    /** @description Timeout in seconds. */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.GetDeliveryRestrictionsV2Request"];
+                };
+            };
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.GetDeliveryRestrictionsV2Response"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["iikoTransport.PublicApi.Contracts.Errors.ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["iikoTransport.PublicApi.Contracts.Errors.ErrorResponse"];
+                    };
+                };
+                /** @description Request Timeout */
+                408: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["iikoTransport.PublicApi.Contracts.Errors.ErrorResponse"];
+                    };
+                };
+                /** @description Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["iikoTransport.PublicApi.Contracts.Errors.ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/business_hours_and_mapping/v2/allowed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Get suitable service options. */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description Authorization token. */
+                    Authorization: string;
+                    /** @description Timeout in seconds. */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebAllowedDeliveryRestrictions.GetAllowedRestrictionsV2Request"];
+                };
+            };
+            responses: {
+                /** @description Success */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebAllowedDeliveryRestrictions.GetAllowedRestrictionsV2Response"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["iikoTransport.PublicApi.Contracts.Errors.ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["iikoTransport.PublicApi.Contracts.Errors.ErrorResponse"];
+                    };
+                };
+                /** @description Request Timeout */
+                408: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["iikoTransport.PublicApi.Contracts.Errors.ErrorResponse"];
+                    };
+                };
+                /** @description Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["iikoTransport.PublicApi.Contracts.Errors.ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/1/organizations": {
         parameters: {
             query?: never;
@@ -6530,6 +6701,9 @@ export interface paths {
          * @deprecated
          * @description > Sourced from Web External menu.
          *
+         *     The response is compressed with gzip when the client sends the `Accept-Encoding: gzip`
+         *     header (recommended — menu responses can be tens of megabytes).
+         *
          *      > Restriction group: `Data: menu`.
          *
          *     > Deprecated, use `api/menu/v3/by_id` method instead.
@@ -6637,6 +6811,8 @@ export interface paths {
          *     for the cash register all placements of one productId are the same product.
          *
          *     To create an order, use `productId` (+ `sizePrices[].sizeId` if the product has a size scale).
+         *
+         *     The response is compressed with gzip when the client sends the `Accept-Encoding: gzip` header.
          *
          *      > Restriction group: `Data: menu`.
          */
@@ -13478,7 +13654,7 @@ export interface paths {
         /**
          * Edit disassemble document
          * @deprecated
-         * @description Updates a disassemble document request parameters
+         * @description Updates a disassemble document request parameters. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
          */
         post: {
             parameters: {
@@ -13535,6 +13711,15 @@ export interface paths {
                 };
                 /** @description Access forbidden */
                 403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -14200,7 +14385,7 @@ export interface paths {
         put?: never;
         /**
          * Edit inventory
-         * @description Edits an existing inventory document
+         * @description Edits an existing inventory document. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
          */
         post: {
             parameters: {
@@ -14257,6 +14442,15 @@ export interface paths {
                 };
                 /** @description Method not allowed (POST expected) */
                 405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -14403,7 +14597,7 @@ export interface paths {
         put?: never;
         /**
          * Create incoming invoice
-         * @description Creates an incoming invoice from request parameters
+         * @description Creates an incoming invoice from request parameters. If documentId is provided and a document with this identifier already exists, the existing document is returned and a retry does not create a duplicate
          */
         post: {
             parameters: {
@@ -15092,7 +15286,7 @@ export interface paths {
         put?: never;
         /**
          * Edit incoming invoice
-         * @description Updates an incoming invoice from request parameters
+         * @description Updates an incoming invoice from request parameters. When defaultStore is set, every item store must match it; different stores in items are allowed only without defaultStore. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
          */
         post: {
             parameters: {
@@ -15140,6 +15334,15 @@ export interface paths {
                 };
                 /** @description Unauthorized */
                 401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -15737,7 +15940,7 @@ export interface paths {
         put?: never;
         /**
          * Edit incoming returned invoice
-         * @description Updates an incoming returned invoice from request parameters
+         * @description Updates an incoming returned invoice from request parameters. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
          */
         post: {
             parameters: {
@@ -15794,6 +15997,15 @@ export interface paths {
                 };
                 /** @description Access forbidden */
                 403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -17006,7 +17218,7 @@ export interface paths {
         /**
          * Edit internal transfer act
          * @deprecated
-         * @description Edits an existing internal transfer act
+         * @description Edits an existing internal transfer act. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
          */
         post: {
             parameters: {
@@ -17063,6 +17275,15 @@ export interface paths {
                 };
                 /** @description Method not allowed (POST expected) */
                 405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -18285,7 +18506,7 @@ export interface paths {
         put?: never;
         /**
          * Edit outgoing invoice
-         * @description Updates an outgoing invoice from request parameters
+         * @description Updates an outgoing invoice from request parameters. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
          */
         post: {
             parameters: {
@@ -18342,6 +18563,15 @@ export interface paths {
                 };
                 /** @description Access forbidden */
                 403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -18553,6 +18783,134 @@ export interface paths {
                 };
                 /** @description Internal server error */
                 500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v1/price-list/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Price list delta by revision
+         * @description Returns the restaurant price list (sales prices) for a business day: a full export when knownRevision = -1, or a delta relative to a known revision. The method only reads prices — price list orders are written by a separate method. For incremental sync pass the revision of the previous response as knownRevision and its targetDate as knownDate
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PriceListDeltaRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PriceListDeltaResponse"];
+                    };
+                };
+                /** @description Invalid request data */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Forbidden: the organization is out of the API key scope */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Upstream error */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Upstream timeout */
+                504: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -19190,7 +19548,7 @@ export interface paths {
         /**
          * Edit production document
          * @deprecated
-         * @description Edits an existing production document
+         * @description Edits an existing production document. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
          */
         post: {
             parameters: {
@@ -19247,6 +19605,15 @@ export interface paths {
                 };
                 /** @description Method not allowed (POST expected) */
                 405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -19844,7 +20211,7 @@ export interface paths {
         put?: never;
         /**
          * Edit returned invoice
-         * @description Updates a returned invoice from request parameters
+         * @description Updates a returned invoice from request parameters. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
          */
         post: {
             parameters: {
@@ -19901,6 +20268,15 @@ export interface paths {
                 };
                 /** @description Access forbidden */
                 403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -20561,7 +20937,7 @@ export interface paths {
         put?: never;
         /**
          * Edit sales document
-         * @description Edits an existing sales document
+         * @description Edits an existing sales document. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
          */
         post: {
             parameters: {
@@ -20618,6 +20994,15 @@ export interface paths {
                 };
                 /** @description Method not allowed (POST expected) */
                 405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -21615,7 +22000,7 @@ export interface paths {
         /**
          * Edit transformation document
          * @deprecated
-         * @description Edits an existing transformation document
+         * @description Edits an existing transformation document. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
          */
         post: {
             parameters: {
@@ -21672,6 +22057,15 @@ export interface paths {
                 };
                 /** @description Method not allowed (POST expected) */
                 405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -22363,7 +22757,7 @@ export interface paths {
         /**
          * Edit write-off document
          * @deprecated
-         * @description Edits an existing write-off document
+         * @description Edits an existing write-off document. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
          */
         post: {
             parameters: {
@@ -22420,6 +22814,15 @@ export interface paths {
                 };
                 /** @description Method not allowed (POST expected) */
                 405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -22657,7 +23060,7 @@ export interface paths {
         put?: never;
         /**
          * Delete disassemble document
-         * @description Deletes the document draft: the status changes from NEW to CANCELED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
+         * @description Deletes the document draft: the status changes from NEW to DELETED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
          */
         post: {
             parameters: {
@@ -22931,6 +23334,107 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/inventory/v2/disassemble_document/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore disassemble document
+         * @description Restores a deleted document: the status changes from DELETED to NEW. Only documents in the DELETED status can be restored.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Deleted document restore request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DisassembleDocumentSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/inventory/v2/disassemble_document/update": {
         parameters: {
             query?: never;
@@ -22942,7 +23446,7 @@ export interface paths {
         put?: never;
         /**
          * Edit disassemble document
-         * @description Updates a disassemble document request parameters
+         * @description Updates a disassemble document request parameters. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
          */
         post: {
             parameters: {
@@ -22997,6 +23501,120 @@ export interface paths {
                         "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_inventory/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create inventory
+         * @description Loads an inventory document: records the actual quantity of goods in the store and generates a variance report comparing the recorded and actual balances. It lets the restaurant automate stock reconciliation without manual entry: the integrator submits the actual quantity for each item, and the system compares it with the recorded balances and determines surpluses and shortages.
+         *
+         *     The document is created with the "Draft" status and does not affect balances until it is posted. To record the variances in accounting, post the document with a separate method (`post`); the draft can be edited (`update`) or canceled (`cancel`).
+         *
+         *     <b>Attention!</b> This method loads an already prepared (final) inventory document. The method does not break dishes and preparations down into ingredients: the integrator calculates the composition of the items independently using separate methods and submits the ready-made rows. If a dish is written off using the "Ingredients" method, all ingredients must be loaded manually according to the technical and technological card.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Inventory creation parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["IncomingInventoryCreateRequest"];
+                };
+            };
+            responses: {
+                /** @description Successfully created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingInventorySaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/empty body/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 /** @description Too many requests */
                 429: {
                     headers: {
@@ -23034,7 +23652,7 @@ export interface paths {
         put?: never;
         /**
          * Delete inventory document
-         * @description Deletes the document draft: the status changes from NEW to CANCELED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
+         * @description Deletes the document draft: the status changes from NEW to DELETED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
          */
         post: {
             parameters: {
@@ -23069,6 +23687,107 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["IncomingInventorySaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_inventory/get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get inventory
+         * @description Gets an inventory document by identifier
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Inventory request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingInventoryGetResponse"];
                     };
                 };
                 /** @description Invalid request (validation/invalid JSON) */
@@ -23216,6 +23935,511 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/inventory/v2/incoming_inventory/post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post inventory
+         * @description Changes the inventory status from NEW to PROCESSED
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingInventorySaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_inventory/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore inventory document
+         * @description Restores a deleted document: the status changes from DELETED to NEW. Only documents in the DELETED status can be restored.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Deleted document restore request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingInventorySaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_inventory/unpost": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unpost inventory
+         * @description Changes the inventory status from PROCESSED to NEW
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingInventorySaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_inventory/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Edit inventory
+         * @description Edits an existing inventory document. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Inventory editing parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["IncomingInventoryUpdateRequest"];
+                };
+            };
+            responses: {
+                /** @description Successfully updated */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingInventorySaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/empty body/invalid JSON/document not found) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_invoice/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create incoming invoice
+         * @description Creates an incoming invoice from request parameters. If documentId is provided and a document with this identifier already exists, the existing document is returned and a retry does not create a duplicate
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document creation request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["IncomingInvoiceRequest"];
+                };
+            };
+            responses: {
+                /** @description Successfully created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/empty body/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/inventory/v2/incoming_invoice/delete": {
         parameters: {
             query?: never;
@@ -23227,7 +24451,7 @@ export interface paths {
         put?: never;
         /**
          * Delete incoming invoice
-         * @description Deletes the document draft: the status changes from NEW to CANCELED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
+         * @description Deletes the document draft: the status changes from NEW to DELETED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
          */
         post: {
             parameters: {
@@ -23317,6 +24541,915 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/inventory/v2/incoming_invoice/get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get incoming invoice by identifier
+         * @description Gets an incoming invoice by identifier
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document retrieval by identifier request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingInvoice"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_invoice/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Export incoming invoices
+         * @description Exports incoming invoices for the specified period
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document list retrieval request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ListRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingInvoiceListItem"][];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_invoice/modify/add_payment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pay incoming invoice
+         * @description Creates a payment for an incoming invoice
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Incoming invoice payment parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PayRequest"];
+                };
+            };
+            responses: {
+                /** @description Successfully created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AccountingTransactionUserResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/already paid/empty body/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_invoice/patch/set_payment_date": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Set payment date for incoming invoice
+         * @description Sets the payment date for an incoming invoice. The operation is available only for an already paid invoice (unpaid sum = 0).
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SetPaymentDateRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SetPaymentDateResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON/invoice not paid) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_invoice/post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post incoming invoice
+         * @description Changes the incoming invoice status from NEW to PROCESSED
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document posting request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_invoice/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore incoming invoice
+         * @description Restores a deleted document: the status changes from DELETED to NEW. Only documents in the DELETED status can be restored.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Deleted document restore request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_invoice/unpost": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unpost incoming invoice
+         * @description Changes the incoming invoice status from PROCESSED to NEW
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document unposting request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_invoice/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Edit incoming invoice
+         * @description Updates an incoming invoice from request parameters. When defaultStore is set, every item store must match it; different stores in items are allowed only without defaultStore. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document update request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["IncomingInvoiceRequest"];
+                };
+            };
+            responses: {
+                /** @description Successfully updated */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/empty body/invalid JSON/document not found) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_returned_invoice/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create incoming returned invoice
+         * @description Creates an incoming returned invoice from request parameters
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document creation request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["IncomingReturnedInvoiceCreateRequest"];
+                };
+            };
+            responses: {
+                /** @description Successfully created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingReturnedInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/empty body/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Access forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/inventory/v2/incoming_returned_invoice/delete": {
         parameters: {
             query?: never;
@@ -23328,7 +25461,7 @@ export interface paths {
         put?: never;
         /**
          * Delete incoming returned invoice
-         * @description Deletes the document draft: the status changes from NEW to CANCELED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
+         * @description Deletes the document draft: the status changes from NEW to DELETED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
          */
         post: {
             parameters: {
@@ -23403,6 +25536,567 @@ export interface paths {
                 };
                 /** @description Internal server error */
                 500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_returned_invoice/get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get incoming returned invoice by identifier
+         * @description Returns an incoming returned invoice by identifier
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document retrieval by identifier request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingReturnedInvoiceGetResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_returned_invoice/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Export incoming returned invoices
+         * @description Exports incoming returned invoices for the specified period
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document list retrieval request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ListRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingReturnedInvoiceListItem"][];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_returned_invoice/post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post incoming returned invoice
+         * @description Changes the incoming returned invoice status from NEW to PROCESSED
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document posting request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingReturnedInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_returned_invoice/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore incoming returned invoice
+         * @description Restores a deleted document: the status changes from DELETED to NEW. Only documents in the DELETED status can be restored.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Deleted document restore request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingReturnedInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_returned_invoice/unpost": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unpost incoming returned invoice
+         * @description Changes the incoming returned invoice status from PROCESSED to NEW
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document unposting request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingReturnedInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_returned_invoice/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Edit incoming returned invoice
+         * @description Updates an incoming returned invoice from request parameters. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document update request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["IncomingReturnedInvoiceUpdateRequest"];
+                };
+            };
+            responses: {
+                /** @description Successfully updated */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IncomingReturnedInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/empty body/invalid JSON/document not found) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Access forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                502: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -23521,7 +26215,7 @@ export interface paths {
         put?: never;
         /**
          * Delete internal transfer act
-         * @description Deletes the document draft: the status changes from NEW to CANCELED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
+         * @description Deletes the document draft: the status changes from NEW to DELETED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
          */
         post: {
             parameters: {
@@ -23795,6 +26489,107 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/inventory/v2/internal_transfer/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore internal transfer act
+         * @description Restores a deleted document: the status changes from DELETED to NEW. Only documents in the DELETED status can be restored.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Deleted document restore request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["InternalTransferSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/inventory/v2/internal_transfer/update": {
         parameters: {
             query?: never;
@@ -23806,7 +26601,7 @@ export interface paths {
         put?: never;
         /**
          * Edit internal transfer act
-         * @description Edits an existing internal transfer act
+         * @description Edits an existing internal transfer act. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
          */
         post: {
             parameters: {
@@ -23854,6 +26649,15 @@ export interface paths {
                 };
                 /** @description Unauthorized */
                 401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -23979,6 +26783,107 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/inventory/v2/outgoing_invoice/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create outgoing invoice
+         * @description Creates an outgoing invoice from request parameters
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document creation request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["OutgoingInvoiceRequest"];
+                };
+            };
+            responses: {
+                /** @description Successfully created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OutgoingInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/empty body/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Access forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/inventory/v2/outgoing_invoice/delete": {
         parameters: {
             query?: never;
@@ -23990,7 +26895,7 @@ export interface paths {
         put?: never;
         /**
          * Delete outgoing invoice
-         * @description Deletes the document draft: the status changes from NEW to CANCELED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
+         * @description Deletes the document draft: the status changes from NEW to DELETED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
          */
         post: {
             parameters: {
@@ -24047,6 +26952,814 @@ export interface paths {
                 };
                 /** @description Method not allowed (POST expected) */
                 405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/outgoing_invoice/get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get outgoing invoice by ID
+         * @description Returns an outgoing invoice by identifier
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document retrieval by identifier request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OutgoingInvoice"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/outgoing_invoice/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Export outgoing invoices
+         * @description Exports outgoing invoices for the specified period. Supports incremental synchronization: when revision is provided, only documents with a revision strictly greater than the given value are returned (revision > value). With returnFullDetails=true, document items and the revision are added to every list element. Incremental export example: {"organizationId": "<uuid>", "from": "2026-08-01", "to": "2026-08-31", "revision": 123456}. Without revision no revision filter is applied; without returnFullDetails only document headers are returned. The revision of every document is returned in the revision field.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document list retrieval request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ListRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OutgoingInvoiceListItem"][];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/outgoing_invoice/modify/add_payment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pay outgoing invoice
+         * @description Creates a payment for an outgoing invoice
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Outgoing invoice payment parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PayOutgoingInvoiceRequest"];
+                };
+            };
+            responses: {
+                /** @description Successfully created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AccountingTransactionUserResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/already paid/empty body/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/outgoing_invoice/patch/set_payment_date": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Set payment date for outgoing invoice
+         * @description Sets the payment date for an outgoing invoice. The operation is available only for an already paid invoice.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SetPaymentDateOutgoingRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SetPaymentDateOutgoingResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON/invoice not paid) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/outgoing_invoice/post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post outgoing invoice
+         * @description Changes the outgoing invoice status from NEW to PROCESSED
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document posting request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OutgoingInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/outgoing_invoice/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore outgoing invoice
+         * @description Restores a deleted document: the status changes from DELETED to NEW. Only documents in the DELETED status can be restored.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Deleted document restore request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OutgoingInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/outgoing_invoice/unpost": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unpost outgoing invoice
+         * @description Changes the outgoing invoice status from PROCESSED to NEW
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document unposting request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OutgoingInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/outgoing_invoice/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Edit outgoing invoice
+         * @description Updates an outgoing invoice from request parameters. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document update request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["OutgoingInvoiceRequest"];
+                };
+            };
+            responses: {
+                /** @description Successfully updated */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OutgoingInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/empty body/invalid JSON/document not found) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Access forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -24183,7 +27896,7 @@ export interface paths {
         put?: never;
         /**
          * Delete production document
-         * @description Deletes the document draft: the status changes from NEW to CANCELED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
+         * @description Deletes the document draft: the status changes from NEW to DELETED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
          */
         post: {
             parameters: {
@@ -24457,6 +28170,107 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/inventory/v2/production_document/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore production document
+         * @description Restores a deleted document: the status changes from DELETED to NEW. Only documents in the DELETED status can be restored.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Deleted document restore request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProductionDocumentSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/inventory/v2/production_document/update": {
         parameters: {
             query?: never;
@@ -24468,7 +28282,7 @@ export interface paths {
         put?: never;
         /**
          * Edit production document
-         * @description Edits an existing production document
+         * @description Edits an existing production document. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
          */
         post: {
             parameters: {
@@ -24523,6 +28337,15 @@ export interface paths {
                         "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 /** @description Too many requests */
                 429: {
                     headers: {
@@ -24549,6 +28372,116 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/inventory/v2/returned_invoice/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create returned invoice
+         * @description Creates a returned invoice from request parameters
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document creation request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ReturnedInvoiceCreateRequest"];
+                };
+            };
+            responses: {
+                /** @description Successfully created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReturnedInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/empty body/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Access forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/inventory/v2/returned_invoice/delete": {
         parameters: {
             query?: never;
@@ -24560,7 +28493,7 @@ export interface paths {
         put?: never;
         /**
          * Delete returned invoice
-         * @description Deletes the document draft: the status changes from NEW to CANCELED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
+         * @description Deletes the document draft: the status changes from NEW to DELETED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
          */
         post: {
             parameters: {
@@ -24650,6 +28583,677 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/inventory/v2/returned_invoice/get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get returned invoice by identifier
+         * @description Returns a returned invoice by identifier
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document retrieval by identifier request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReturnedInvoiceGetResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/returned_invoice/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Export returned invoices
+         * @description Exports returned invoices for the specified period
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document list retrieval request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ListRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReturnedInvoiceListItem"][];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/returned_invoice/post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post returned invoice
+         * @description Changes the returned invoice status from NEW to PROCESSED
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document posting request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReturnedInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/returned_invoice/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore returned invoice
+         * @description Restores a deleted document: the status changes from DELETED to NEW. Only documents in the DELETED status can be restored.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Deleted document restore request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReturnedInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/returned_invoice/unpost": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unpost returned invoice
+         * @description Changes the returned invoice status from PROCESSED to NEW
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document unposting request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReturnedInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/returned_invoice/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Edit returned invoice
+         * @description Updates a returned invoice from request parameters. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document update request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ReturnedInvoiceUpdateRequest"];
+                };
+            };
+            responses: {
+                /** @description Successfully updated */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReturnedInvoiceSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/empty body/invalid JSON/document not found) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Access forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/sales_document/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create sales document
+         * @description Creates a new sales document
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document creation request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SalesDocumentCreateRequest"];
+                };
+            };
+            responses: {
+                /** @description Successfully created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SalesDocumentSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/empty body/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal API server error */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/inventory/v2/sales_document/delete": {
         parameters: {
             query?: never;
@@ -24661,7 +29265,7 @@ export interface paths {
         put?: never;
         /**
          * Delete sales document
-         * @description Deletes the document draft: the status changes from NEW to CANCELED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
+         * @description Deletes the document draft: the status changes from NEW to DELETED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
          */
         post: {
             parameters: {
@@ -24736,6 +29340,621 @@ export interface paths {
                 };
                 /** @description Internal server error */
                 500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/sales_document/get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get sales document
+         * @description Gets a sales document by identifier
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document retrieval by identifier request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SalesDocumentGetResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/sales_document/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Export sales documents
+         * @description Exports sales documents for the specified period
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document list retrieval request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ListRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SalesDocumentListItem"][];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/sales_document/post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post sales document
+         * @description Changes the sales document status from NEW to PROCESSED
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document posting request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SalesDocumentSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/sales_document/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore sales document
+         * @description Restores a deleted document: the status changes from DELETED to NEW. Only documents in the DELETED status can be restored.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Deleted document restore request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SalesDocumentSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/sales_document/unpost": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unpost sales document
+         * @description Changes the sales document status from PROCESSED to NEW
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document unposting request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SalesDocumentSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/sales_document/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Edit sales document
+         * @description Edits an existing sales document. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Document update request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SalesDocumentUpdateRequest"];
+                };
+            };
+            responses: {
+                /** @description Successfully updated */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SalesDocumentSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/empty body/invalid JSON/document not found) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal API server error */
+                502: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -24843,7 +30062,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/inventory/v2/substitution_record/create": {
+    "/api/inventory/v2/transformation_document/create": {
         parameters: {
             query?: never;
             header?: never;
@@ -24944,7 +30163,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/inventory/v2/substitution_record/delete": {
+    "/api/inventory/v2/transformation_document/delete": {
         parameters: {
             query?: never;
             header?: never;
@@ -24955,7 +30174,7 @@ export interface paths {
         put?: never;
         /**
          * Delete substitution record
-         * @description Deletes the substitution record draft: the status changes from NEW to CANCELED. Only records in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
+         * @description Deletes the substitution record draft: the status changes from NEW to DELETED. Only records in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
          */
         post: {
             parameters: {
@@ -25045,7 +30264,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/inventory/v2/substitution_record/get": {
+    "/api/inventory/v2/transformation_document/get": {
         parameters: {
             query?: never;
             header?: never;
@@ -25146,7 +30365,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/inventory/v2/substitution_record/list": {
+    "/api/inventory/v2/transformation_document/list": {
         parameters: {
             query?: never;
             header?: never;
@@ -25247,7 +30466,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/inventory/v2/substitution_record/post": {
+    "/api/inventory/v2/transformation_document/post": {
         parameters: {
             query?: never;
             header?: never;
@@ -25348,7 +30567,108 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/inventory/v2/substitution_record/unpost": {
+    "/api/inventory/v2/transformation_document/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore substitution record
+         * @description Restores a deleted substitution record: the status changes from DELETED to NEW. Only records in the DELETED status can be restored.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Deleted document restore request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SubstitutionRecordSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/transformation_document/unpost": {
         parameters: {
             query?: never;
             header?: never;
@@ -25449,7 +30769,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/inventory/v2/substitution_record/update": {
+    "/api/inventory/v2/transformation_document/update": {
         parameters: {
             query?: never;
             header?: never;
@@ -25460,7 +30780,7 @@ export interface paths {
         put?: never;
         /**
          * Edit substitution record
-         * @description Edits an existing substitution record
+         * @description Edits an existing substitution record. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
          */
         post: {
             parameters: {
@@ -25517,6 +30837,15 @@ export interface paths {
                 };
                 /** @description Method not allowed (POST expected) */
                 405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -25653,7 +30982,7 @@ export interface paths {
         put?: never;
         /**
          * Delete write-off document
-         * @description Deletes the document draft: the status changes from NEW to CANCELED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
+         * @description Deletes the document draft: the status changes from NEW to DELETED. Only documents in the NEW status can be deleted. In v1 the operation is available at `/cancel`.
          */
         post: {
             parameters: {
@@ -25927,6 +31256,107 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/inventory/v2/writeoff_document/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore write-off document
+         * @description Restores a deleted document: the status changes from DELETED to NEW. Only documents in the DELETED status can be restored.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Deleted document restore request body */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetByIDRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["WriteoffDocumentSaveResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/inventory/v2/writeoff_document/update": {
         parameters: {
             query?: never;
@@ -25938,7 +31368,7 @@ export interface paths {
         put?: never;
         /**
          * Edit write-off document
-         * @description Edits an existing write-off document
+         * @description Edits an existing write-off document. Only documents in NEW status (draft) can be edited; otherwise unpost the document first
          */
         post: {
             parameters: {
@@ -25993,109 +31423,8 @@ export interface paths {
                         "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
-                /** @description Too many requests */
-                429: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Internal server error */
-                500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/pricing/v1/price-list/list": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Price list delta by revision
-         * @description Returns the restaurant price list (sales prices) for a business day: a full export when knownRevision = -1, or a delta relative to a known revision. The method only reads prices — price list orders are written by a separate method. For incremental sync pass the revision of the previous response as knownRevision and its targetDate as knownDate
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header: {
-                    /**
-                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
-                     *     Authorization token.
-                     */
-                    Authorization: string;
-                    /**
-                     * @description Default: <code>15</code></br>
-                     *     Example: <code>10</code></br>
-                     *     Timeout in seconds.
-                     */
-                    Timeout?: number;
-                };
-                path?: never;
-                cookie?: never;
-            };
-            /** @description Request parameters */
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["PriceListDeltaRequest"];
-                };
-            };
-            responses: {
-                /** @description Successful response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["PriceListDeltaResponse"];
-                    };
-                };
-                /** @description Invalid request data */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Unauthorized */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Forbidden: the organization is out of the API key scope */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Method not allowed */
-                405: {
+                /** @description Document is not in draft status (NEW): only a draft can be edited, otherwise unpost the document first */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -26114,24 +31443,6 @@ export interface paths {
                 };
                 /** @description Internal server error */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Upstream error */
-                502: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Upstream timeout */
-                504: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -39166,6 +44477,619 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/employees/v1/reports/personal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Personal report rows
+         * @description Returns employee personal report rows by day and period totals (analog of EmployeesReportsService.selectPersonalReportRows).
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["internal_reports.PersonalReportRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["internal_reports.PersonalReportResponse"];
+                    };
+                };
+                /** @description Bad request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Bad gateway */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/employees/v1/reports/transaction_totals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Employee transaction totals on date
+         * @description Returns employee account transaction totals on a date (analog of EmployeesReportsService.getEmployeeTransactionTotalsOnDate).
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["internal_reports.TransactionTotalsRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["internal_reports.TransactionTotalsResponse"];
+                    };
+                };
+                /** @description Bad request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Bad gateway */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/employees/v1/salary/get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Employee salary on a date
+         * @description Returns the salary whose validity interval includes the specified date. Without date the current salary is returned. If there is no salary for the date — 404 NO_SALARY_FOR_DATE.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["internal_salary.SalaryGetRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["internal_salary.SalaryResponse"];
+                    };
+                };
+                /** @description Bad request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Bad gateway */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/employees/v1/salary/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * List of employee salaries
+         * @description Returns a paginated list of current employee salaries filtered by organizations, employees and salary validity period.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["internal_salary.SalaryListRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["internal_salary.SalaryListResponse"];
+                    };
+                };
+                /** @description Bad request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Bad gateway */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/employees/v1/salary/set": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Set salary from a date
+         * @description Sets a new salary from the specified date. The previous active interval is closed with dateFrom - 1 day. payment = 0 resets the salary. dateFrom more than 30 days in the past is rejected.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["internal_salary.SalarySetRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["internal_salary.SalaryResponse"];
+                    };
+                };
+                /** @description Bad request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unprocessable entity */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Bad gateway */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/employees/v1/schedule/create": {
         parameters: {
             query?: never;
@@ -39451,7 +45375,7 @@ export interface paths {
         put?: never;
         /**
          * List employee schedules
-         * @description Returns schedules intersecting the period. `dateFrom` and `dateTo` are inclusive boundaries (unlike `availability/list`).
+         * @description Returns schedules intersecting the period. `dateFrom` and `dateTo` are inclusive boundaries (unlike `availability/list`). The period must not exceed 93 days; `dateFrom` must not be later than `dateTo`.
          */
         post: {
             parameters: {
@@ -43038,12 +48962,12 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             documentId?: string;
             /** @description List of document items */
             items: components["schemas"]["DisassembleDocumentCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -43064,12 +48988,12 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             documentId?: string;
             /** @description List of document items */
             items: components["schemas"]["DisassembleDocumentCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -43102,21 +49026,21 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
             /** @description List of document items */
             items?: components["schemas"]["DisassembleDocumentGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Product identifier (GUID) */
             product?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted) */
             status?: string;
@@ -43139,21 +49063,21 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
             /** @description List of document items */
             items?: components["schemas"]["DisassembleDocumentGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Product identifier (GUID) */
             product?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted) */
             status?: string;
@@ -43180,7 +49104,7 @@ export interface components {
             items?: components["schemas"]["DisassembleDocumentGetItem"][];
             number?: string;
             processed?: boolean;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Write-off store identifier (GUID) */
             storeFrom?: string;
@@ -43205,7 +49129,7 @@ export interface components {
             items?: components["schemas"]["DisassembleDocumentGetItem"][];
             number?: string;
             processed?: boolean;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Write-off storage identifier (GUID) */
             storageFrom?: string;
@@ -43235,13 +49159,13 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
             /** @description List of document items */
             items: components["schemas"]["DisassembleDocumentCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -43262,13 +49186,13 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
             /** @description List of document items */
             items: components["schemas"]["DisassembleDocumentCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -44303,6 +50227,8 @@ export interface components {
         GetByIDRequest: {
             /** @description Document identifier (GUID) */
             documentId: string;
+            /** @description Return item ingredients according to the assembly chart effective on the document date. Supported for sales documents only. Defaults to false — ingredients are not returned */
+            includeIngredients?: boolean;
             /** @description Organization identifier (GUID) */
             organizationId: string;
         };
@@ -46431,7 +52357,7 @@ export interface components {
              */
             correlationId: string;
             /** @description List of cities. */
-            cities: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.City, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]"][];
+            cities: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.City, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -46500,7 +52426,7 @@ export interface components {
              */
             correlationId: string;
             /** @description List of districts. */
-            regions: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.Region, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]"][];
+            regions: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.Region, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -46843,7 +52769,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.City, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.City, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -46858,7 +52784,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.Region, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.Region, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -46873,7 +52799,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Discounts.DiscountCardTypeInfo, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Discounts.DiscountCardTypeInfo, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -46888,7 +52814,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.ActiveCourierLocation, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.ActiveCourierLocation, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -46903,7 +52829,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.CourierLocations, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.CourierLocations, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -46918,7 +52844,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.Employee, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.Employee, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -46933,7 +52859,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.EmployeeWithCheckedRole, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.EmployeeWithCheckedRole, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -46948,7 +52874,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.OrderTypes.OrderType, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.OrderTypes.OrderType, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -46963,7 +52889,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.StopLists.TerminalGroupStopList, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.StopLists.TerminalGroupStopList, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -46978,7 +52904,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -47327,8 +53253,9 @@ export interface components {
              */
             orderServiceType?: components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.OrderServiceType"] | null;
             /**
-             * @description Delivery point details.
-             *     > Not required in case of customer pickup. Otherwise, required.
+             * @description Delivery location details for courier orders. The delivery mode is set by `orderServiceType` or `orderTypeId`.
+             *     For courier delivery, provide an address, coordinates, or both. If you know both, send both.
+             *     For customer pickup, set `orderServiceType` to `DeliveryByClient` or use a pickup `orderTypeId`, and omit `deliveryPoint` or pass `null`.
              */
             deliveryPoint?: components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.DeliveryPoint"] | null;
             /** @description Order comment. */
@@ -47826,19 +53753,24 @@ export interface components {
         };
         /**
          *
-         * @description Order delivery address
+         * @description Delivery address.
+         *
+         *     Use `city` for courier delivery addresses in new integrations. The `legacy` address format is deprecated.
          */
         "iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.Address": {
+            /** @description Address format. The property name is `type` and is case-sensitive. For a street address in `line1`, use the value `city`. Set it to `legacy` for a structured street and house address where this format is accepted. The value is matched case-insensitively. */
             type: string;
         };
         /**
          *
-         * @description Order delivery address.
+         * @description Delivery address in the `city` format. Recommended for new integrations.
          */
         "iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.AddressCity": {
             /**
-             * @description Address line 1.
-             *     Contains the primary address information.
+             * @description Street address up to and including the building. Include the locality, street, house number, and building block, if applicable.
+             *     This field must contain at least one non-whitespace character.
+             *     Specify the apartment, entrance, floor, and intercom in separate fields.
+             *     If you omit `coordinates`, the service attempts to geocode this address.
              *
              *      > Allowed from version `8.7.6`.
              */
@@ -47871,13 +53803,14 @@ export interface components {
         });
         /**
          *
-         * @description Order delivery legacy address.
+         * @deprecated
+         * @description Delivery address in the `legacy` format.
+         *
+         *     > Deprecated. Use `city` for courier delivery addresses in new integrations.
+         *     Where this operation accepts `legacy` for compatibility, you can omit the `type` field from a legacy address.
          */
         "iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.AddressLegacy": {
-            /**
-             * @description Street.
-             *     > It's required specify only "classifierId" or "id" or "name" and "city".
-             */
+            /** @description Street. Specify it in one way only: `classifierId`, `id`, or `name` together with `city`. */
             street: components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.Street"];
             /** @description Postcode. */
             index?: string | null;
@@ -48225,8 +54158,9 @@ export interface components {
              */
             orderServiceType?: components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.OrderServiceType"] | null;
             /**
-             * @description Delivery point details.
-             *     > Not required in case of customer pickup. Otherwise, required.
+             * @description Delivery location details for courier orders. The delivery mode is set by `orderServiceType` or `orderTypeId`.
+             *     For courier delivery, provide an address, coordinates, or both. If you know both, send both.
+             *     For customer pickup, set `orderServiceType` to `DeliveryByClient` or use a pickup `orderTypeId`, and omit `deliveryPoint` or pass `null`.
              */
             deliveryPoint?: components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.DeliveryPoint"] | null;
             /** @description Order comment. */
@@ -48320,21 +54254,32 @@ export interface components {
          */
         "iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.DeliveryPoint": {
             /**
-             * @description Delivery address coordinates.
+             * @description Delivery location coordinates. Specify both `latitude` and `longitude`.
+             *
+             *     If you know both the coordinates and the street address, send `coordinates` together with `address.type` set to `city` and `address.line1`.
+             *     The coordinates supplied in the request define the delivery location and are used as supplied.
+             *     If you omit `coordinates`, the service attempts to geocode `address.line1`.
+             *     If you supply only coordinates, this operation does not reverse geocode them or populate `address.line1`.
+             *     The POS may reject a courier order without a street address.
              *     > Allowed from version `7.7.3`.
              */
             coordinates?: components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Common.Coordinates"] | null;
             /**
-             * @description Order delivery address.
+             * @description For courier delivery, use `type: "city"` with a non-blank `line1`. If you only have coordinates, omit `address` or pass `null`.
              *
-             *     > The use of type **City** is allowed if the parameter **addressFormatType == City**.
+             *     > With POS version 9.4.9 or later, you can send `type: "city"` with a non-blank `line1` even if the restaurant's new address
+             *     format setting is disabled. You do not need to look up `addressFormatType` via `/api/1/organizations`
+             *     or `/api/1/organizations/settings` before creating the order.
              *
-             *     > Can be obtained by `/api/1/organizations` or `/api/1/organizations/settings` operations (`addressFormatType` parameter).
+             *     The `legacy` address format is deprecated.
              */
             address?: components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.AddressUnion"] | null;
-            /** @description Delivery location custom code in customer's API system. */
+            /**
+             * @description Delivery location ID in an external mapping system.
+             *     To specify the delivery location, also send an address or coordinates.
+             */
             externalCartographyId?: string | null;
-            /** @description Additional information. */
+            /** @description Hint on how to find the delivery location or get inside, for example `Use the rear entrance`. */
             comment?: string | null;
         };
         /**
@@ -48537,35 +54482,62 @@ export interface components {
         "iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.Modifier": {
             /**
              * Format: uuid
-             * @description Modifier item ID.
+             * @description Modifier ID.
              *
-             *     Can be obtained by `api/menu/v3/by_id` operation (`itemsGroups[].items[].modifierGroups[].items[].id`).
+             *     Taken from the menu: `api/menu/v3/by_id` operation, field `itemsGroups[].items[].modifierGroups[].items[].id`.
              */
             productId: string;
             /**
              * Format: double
-             * @description Quantity.
+             * @description Number of modifier portions, an integer from 1 to 99.
+             *
+             *     If the modifier amount depends on the dish amount (in the menu: `api/menu/v3/by_id` operation,
+             *     field `modifiers[].independentQuantity = false` for the entry with this `id`), the amount is specified per one dish unit:
+             *     the POS multiplies it by the dish amount and recalculates it when the dish amount changes.
+             *     Otherwise, the amount is specified for the whole item.
              */
             amount: number;
             /**
              * Format: uuid
-             * @description Modifiers group ID (for group modifier). Required for a group modifier.
+             * @description Modifier group ID.
              *
-             *     Can be obtained by `api/menu/v3/by_id` operation (`itemsGroups[].items[].modifierGroups[].id`).
+             *     Taken from the menu: `api/menu/v3/by_id` operation, field `itemsGroups[].items[].modifierGroups[].id`.
+             *     Required for a group modifier. Not sent for a single modifier (its group in the menu has no `id`).
              */
             productGroupId?: string | null;
             /**
              * Format: double
-             * @description Unit price.
+             * @description Price of one portion.
+             *
+             *     If sent, the POS uses it instead of the price from the price list, and the order has `pricePredefined = true`.
+             *     If not sent, the price is taken from the price list.
              */
             price?: number | null;
             /**
              * Format: uuid
-             * @description Unique identifier of the item in the order.
-             *     MUST be unique for the whole system. Therefore it must be generated with Guid.NewGuid().
-             *     > If sent null, it generates automatically on iikoTransport side.
+             * @description Unique identifier of the modifier in the order.
+             *
+             *     Must be unique for the whole system, so generate a new GUID.
+             *     If not sent, it is generated automatically.
+             *     The modifier is found by this identifier in responses and webhooks.
              */
             positionId?: string | null;
+            /**
+             * Format: int32
+             * @description Payable amount of the modifier: how many of the `amount` portions are paid.
+             *
+             *     If not sent, the POS calculates free portions according to the modifier settings on the dish.
+             *     If sent, the free-portion setting of this modifier is not applied: exactly `payableAmount` portions are paid.
+             *     Free portions (`amount - payableAmount`) of a group modifier count toward the group's total free-portion limit.
+             *     Within one order item, send `payableAmount` either for all modifiers of a group or for none of them,
+             *     otherwise the request is rejected.
+             *     The unit is the same as for `amount` (per one dish unit if the modifier amount depends on the dish amount).
+             *     A modifier with price 0 is always free; this field does not affect it.
+             *     Valid values: an integer (a fractional value is rejected), 0 <= payableAmount <= amount.
+             *
+             *      > Allowed from version `9.2.6`.
+             */
+            payableAmount?: number | null;
         };
         /**
          *
@@ -48623,8 +54595,9 @@ export interface components {
              */
             orderServiceType?: components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.OrderServiceType"] | null;
             /**
-             * @description Delivery point details.
-             *     > Not required in case of customer pickup. Otherwise, required.
+             * @description Delivery location details for courier orders. The delivery mode is set by `orderServiceType` or `orderTypeId`.
+             *     For courier delivery, provide an address, coordinates, or both. If you know both, send both.
+             *     For customer pickup, set `orderServiceType` to `DeliveryByClient` or use a pickup `orderTypeId`, and omit `deliveryPoint` or pass `null`.
              */
             deliveryPoint?: components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.DeliveryPoint"] | null;
             /** @description Order comment. */
@@ -50438,60 +56411,100 @@ export interface components {
          * @description Order item modifier.
          */
         "iikoTransport.PublicApi.Contracts.Deliveries.Response.Order.OrderItemModifier": {
-            /** @description Item. */
+            /** @description Modifier: ID and name. */
             product: components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Response.Order.Product"];
             /**
              * Format: double
-             * @description Quantity.
+             * @description Number of modifier portions.
+             *
+             *     If `amountIndependentOfParentAmount = false`, the amount per one dish unit, otherwise for the whole item.
              */
             amount: number;
-            /** @description Whether quantity of modifier depends on quantity of item. */
+            /**
+             * @description The modifier amount does not depend on the dish amount.
+             *
+             *     `true`: `amount` is specified for the whole item. `false`: `amount` is specified per one dish unit.
+             */
             amountIndependentOfParentAmount: boolean;
             /**
-             * @description List of product codes. Each outer list item represents a separate product unit;
-             *     each inner list contains codes associated with that unit.
+             * @description Product codes (for example, marking codes).
+             *
+             *     Each item of the outer list is one product unit, the inner list contains the codes of this unit.
              *
              *      > Allowed from version `9.3.6`.
              */
             codes?: components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Response.Order.OrderItemIdentifierCode"][][] | null;
-            /** @description Group of modifiers (in case of a group modifier). */
+            /** @description Modifier group: ID and name. `null` for a single modifier. */
             productGroup?: components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Response.Order.ProductGroup"] | null;
             /**
              * Format: double
-             * @description Price per item unit. Can be sent different from the price in RMS.
+             * @description Price of one portion applied by the POS.
+             *
+             *     Differs from the price list if the price was sent in the request (`pricePredefined = true`).
              */
             price: number;
-            /** @description Whether price is predefined. */
+            /** @description The price was sent in the request and fixed, rather than taken from the price list. */
             pricePredefined: boolean;
             /**
              * Format: double
-             * @description Total amount per item including tax, discounts/surcharges.
+             * @description Total sum of the modifier for the whole item: for all paid portions,
+             *     taking into account the dish amount, discounts, surcharges and taxes.
              */
             resultSum: number;
-            /** @description Item deletion details. If specified, the item is deleted. */
+            /** @description Deletion details. If specified, the modifier is deleted from the order. */
             deleted?: components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Response.Order.ItemDeletedInfo"] | null;
             /**
              * Format: uuid
-             * @description Unique identifier of the item in the order and for the whole system.
+             * @description Unique identifier of the modifier in the order: sent in the request or generated.
              */
             positionId?: string | null;
             /**
              * Format: int32
-             * @description Default amount.
+             * @description Default amount from the modifier settings on the dish, in the same units as `amount`.
+             *
+             *     This is a setting, not a fact of the order.
+             *     In the menu it corresponds to `api/menu/v3/by_id` operation, field
+             *     `itemsGroups[].items[].modifierGroups[].items[].restrictions.defaultQuantity`
+             *     (if the nested entry has no `restrictions`, then `modifiers[].restrictions.defaultQuantity` for the entry with the same `id`),
+             *     but there the value may be overridden in the menu editor.
              */
             defaultAmount?: number | null;
-            /** @description Hide modifier in UI if "amount" equals "defaultAmount". */
+            /**
+             * @description Hide the modifier in the UI if `amount` equals `defaultAmount`.
+             *
+             *     In the menu: `api/menu/v3/by_id` operation, field
+             *     `itemsGroups[].items[].modifierGroups[].items[].restrictions.hideIfDefaultQuantity`
+             *     (if the nested entry has no `restrictions`, then `modifiers[].restrictions.hideIfDefaultQuantity` for the entry with the same `id`).
+             *     Filled only for group modifiers, `null` for single modifiers.
+             */
             hideIfDefaultAmount?: boolean | null;
             /**
              * Format: double
-             * @description Tax rate.
+             * @description Tax rate, percent. `null` if the modifier is not taxed.
              */
             taxPercent?: number | null;
             /**
              * Format: int32
-             * @description Free of charge amount.
+             * @description Free amount from the modifier settings on the dish, in the same units as `amount`.
+             *
+             *     In the menu: `api/menu/v3/by_id` operation, field
+             *     `itemsGroups[].items[].modifierGroups[].items[].restrictions.freeQuantity`
+             *     (if the nested entry has no `restrictions`, then `modifiers[].restrictions.freeQuantity` for the entry with the same `id`).
+             *     This is a setting, not a fact: the number of paid portions is shown by `payableAmount`.
+             *     A group modifier may have fewer free portions: the group has a total free-portion limit
+             *     (in the menu: `api/menu/v3/by_id` operation, field `itemsGroups[].items[].modifierGroups[].restrictions.freeQuantity`),
+             *     and the POS gives it to the most expensive modifiers of the group first.
              */
             freeOfChargeAmount?: number | null;
+            /**
+             * Format: double
+             * @description Payable amount of the modifier as calculated by the POS. The unit is the same as for `amount`.
+             *
+             *     `amount - payableAmount` portions are free. Always 0 for a modifier with price 0.
+             *     May be fractional (a multiple of 0.5) for a common modifier of a pizza split into halves.
+             *     `null` if the value is unknown (the POS version does not support the field).
+             */
+            payableAmount?: number | null;
         };
         /**
          *
@@ -51508,7 +57521,7 @@ export interface components {
              */
             correlationId: string;
             /** @description List of discounts/surcharges. */
-            discounts: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Discounts.DiscountCardTypeInfo, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]"][];
+            discounts: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Discounts.DiscountCardTypeInfo, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -51586,7 +57599,7 @@ export interface components {
              */
             correlationId: string;
             /** @description List of courier's locations. */
-            activeCourierLocations: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.ActiveCourierLocation, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]"][];
+            activeCourierLocations: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.ActiveCourierLocation, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -51690,7 +57703,7 @@ export interface components {
              */
             correlationId: string;
             /** @description List of drivers' coordinates broken down by organizations. */
-            courierLocations: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.CourierLocations, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]"][];
+            courierLocations: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.CourierLocations, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -51804,7 +57817,7 @@ export interface components {
              */
             correlationId: string;
             /** @description List of drivers. */
-            employees: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.Employee, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]"][];
+            employees: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.Employee, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -51817,7 +57830,7 @@ export interface components {
              */
             correlationId: string;
             /** @description List of drivers. */
-            employeesWithCheckRoles: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.EmployeeWithCheckedRole, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]"][];
+            employeesWithCheckRoles: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.EmployeeWithCheckedRole, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -51962,7 +57975,7 @@ export interface components {
          *
          * @enum {string}
          */
-        "iikoTransport.PublicApi.Contracts.Errors.ErrorCode": "Common" | "IllegalDeliveryStatus" | "CustomerNameNotSpecified" | "ProductNotFound" | "MarketingSourceNotFound" | "PaymentTypeNotFound" | "ProductSizeNotFound" | "ProductGroupNotFound" | "OrderNotFound" | "ConceptionNotFound" | "DuplicatedOrderId" | "TerminalGroupIdNotDetermined" | "TerminalGroupUnregistered" | "InvalidPhone" | "ModifierDuplicated" | "ProductCanBuyFromCashdesk" | "DeliveryOpinionMarkInvalid" | "WrongDeliveryStatusForOpinion" | "OpinionCommentTooLong" | "SurveyItemNotFound" | "PaymentTypeCanNotBeUsedAsExternal" | "AddressNotFound" | "HomeNotFound" | "IikonetPaymentAdditionalDataCanNotBeParsed" | "IikonetPaymentExternalIdNotFound" | "IikonetPaymentSumLessThanMarketingDiscount" | "DiscountCardNotFound" | "DiscountCardTypeModeForbidden" | "Iikocard5PaymentAdditionalDataCanNotBeParsed" | "Iikocard5PaymentExternalIdNotFound" | "Iikocard5PaymentSumLessThanMarketingDiscount" | "Iikocard5PaymentCanNotCreateCustomData" | "CourierIdDoesNotExist" | "CourierDoesNotOwnOrder" | "WrongDeliveryStatus" | "CanNotAssignCourierToOrder" | "UserNotFoundByExternalPassword" | "UserNotFound" | "Iikocard51PaymentAdditionalDataCanNotBeParsed" | "Iikocard51PaymentCredentialNotFound" | "Iikocard51PaymentSearchScopeNotFound" | "ComboDuplicated" | "InvalidReferenceToCombo" | "InvalidComboItemsAmount" | "InvalidComboItemsGuest" | "InvalidReferenceToGuest" | "GuestDuplicated" | "GuestNameNotSpecified" | "OrderTypeNotFound" | "OrderServiceTypeDoesNotMatchSelfServiceMode" | "DeliveryDateNotSpecified" | "OrderStatusChangedInIikoFront" | "PaymentAdditionalDataTooLong" | "PaymentSumShouldBePositive" | "DiscountSumNotSpecified" | "InvalidDiscountItem" | "RequestProductPriceIsNotEqualToFrontPrice" | "OrderItemsNotExists" | "EntityAlreadyInUse" | "DiscountItemPositionNotFound" | "DiscountItemDuplicatePositions" | "NonUnqiueOrderItemPosition" | "EmptyOrderItemPosition" | "IncorrectOrderType" | "Incorrect" | "TerminalGroupDisabled" | "OrganizationUnregistered" | "OrganizationDisabled" | "TooSmallDeliveryDate" | "IikoFrontTooOldVersion" | "DuplicatedReserveId" | "TipsTypeNotApplicable" | "AnonymousCustomerDisabled" | "MayBeInconsistentUpdates" | "InconsistentUpdates" | "Line1Disabled" | "InternalServerError" | "UnknownError";
+        "iikoTransport.PublicApi.Contracts.Errors.ErrorCode": "Common" | "IllegalDeliveryStatus" | "CustomerNameNotSpecified" | "ProductNotFound" | "MarketingSourceNotFound" | "PaymentTypeNotFound" | "ProductSizeNotFound" | "ProductGroupNotFound" | "OrderNotFound" | "ConceptionNotFound" | "DuplicatedOrderId" | "TerminalGroupIdNotDetermined" | "TerminalGroupUnregistered" | "InvalidPhone" | "ModifierDuplicated" | "ProductCanBuyFromCashdesk" | "DeliveryOpinionMarkInvalid" | "WrongDeliveryStatusForOpinion" | "OpinionCommentTooLong" | "SurveyItemNotFound" | "PaymentTypeCanNotBeUsedAsExternal" | "AddressNotFound" | "HomeNotFound" | "IikonetPaymentAdditionalDataCanNotBeParsed" | "IikonetPaymentExternalIdNotFound" | "IikonetPaymentSumLessThanMarketingDiscount" | "DiscountCardNotFound" | "DiscountCardTypeModeForbidden" | "Iikocard5PaymentAdditionalDataCanNotBeParsed" | "Iikocard5PaymentExternalIdNotFound" | "Iikocard5PaymentSumLessThanMarketingDiscount" | "Iikocard5PaymentCanNotCreateCustomData" | "CourierIdDoesNotExist" | "CourierDoesNotOwnOrder" | "WrongDeliveryStatus" | "CanNotAssignCourierToOrder" | "UserNotFoundByExternalPassword" | "UserNotFound" | "Iikocard51PaymentAdditionalDataCanNotBeParsed" | "Iikocard51PaymentCredentialNotFound" | "Iikocard51PaymentSearchScopeNotFound" | "ComboDuplicated" | "InvalidReferenceToCombo" | "InvalidComboItemsAmount" | "InvalidComboItemsGuest" | "InvalidReferenceToGuest" | "GuestDuplicated" | "GuestNameNotSpecified" | "OrderTypeNotFound" | "OrderServiceTypeDoesNotMatchSelfServiceMode" | "DeliveryDateNotSpecified" | "OrderStatusChangedInIikoFront" | "PaymentAdditionalDataTooLong" | "PaymentSumShouldBePositive" | "DiscountSumNotSpecified" | "InvalidDiscountItem" | "RequestProductPriceIsNotEqualToFrontPrice" | "OrderItemsNotExists" | "EntityAlreadyInUse" | "DiscountItemPositionNotFound" | "DiscountItemDuplicatePositions" | "NonUnqiueOrderItemPosition" | "EmptyOrderItemPosition" | "IncorrectOrderType" | "Incorrect" | "TerminalGroupDisabled" | "OrganizationUnregistered" | "OrganizationDisabled" | "TooSmallDeliveryDate" | "IikoFrontTooOldVersion" | "DuplicatedReserveId" | "TipsTypeNotApplicable" | "AnonymousCustomerDisabled" | "MayBeInconsistentUpdates" | "InconsistentUpdates" | "Line1Disabled" | "ModifierPayableAmountOutOfRange" | "ModifierPayableAmountMixedInGroup" | "InternalServerError" | "UnknownError";
         /**
          *
          * @description DTO for error details transfer.
@@ -51996,6 +58009,404 @@ export interface components {
             errorDescription: string;
             /** @description Error code. */
             error?: string | null;
+        };
+        /**
+         *
+         * @description Delivery address.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebAllowedDeliveryRestrictions.AddressV2": {
+            /** @description Address line 1: city, street, house and building in one line. */
+            line1: string | null;
+            /** @description Entrance. Used to clarify the location when searching by address. */
+            entrance?: string | null;
+            /** @description Apartment. */
+            flat?: string | null;
+            /** @description Floor. */
+            floor?: string | null;
+            /** @description Intercom. */
+            doorphone?: string | null;
+            /**
+             * Format: uuid
+             * @description Delivery area ID.
+             */
+            regionId?: string | null;
+        };
+        /**
+         *
+         * @description Allowed item.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebAllowedDeliveryRestrictions.AllowedItemV2": {
+            /**
+             * Format: uuid
+             * @description Organization ID.
+             */
+            organizationId: string;
+            /**
+             * Format: uuid
+             * @description Terminal group ID.
+             */
+            terminalGroupId: string;
+            /** @description Settings of the matched delivery zone or pickup point. */
+            zoneSettings: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.ZoneSettings"];
+            /**
+             * Format: int32
+             * @description Default delivery duration of the restaurant (in minutes).
+             *     Omitted for `DeliveryByClient` or if not configured.
+             */
+            defaultDeliveryDuration?: number | null;
+            /**
+             * @description Link to "delivery service payment".
+             *     Omitted for `DeliveryByClient` or if not configured.
+             */
+            deliveryService?: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.DeliveryService"] | null;
+        };
+        /**
+         *
+         * @description Delivery point. If both coordinates and address are specified, coordinates are used.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebAllowedDeliveryRestrictions.DeliveryPointV2": {
+            /**
+             * @description Delivery point coordinates.
+             *     Required for `DeliveryByCourier` if `address` is not specified.
+             */
+            coordinates?: components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Common.Coordinates"] | null;
+            /**
+             * @description Delivery address.
+             *     Required for `DeliveryByCourier` if `coordinates` are not specified.
+             */
+            address?: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebAllowedDeliveryRestrictions.AddressV2"] | null;
+            /** @description Delivery location custom code in customer's API system. */
+            externalCartographyId?: string | null;
+            /** @description Additional information. */
+            comment?: string | null;
+        };
+        /**
+         *
+         * @description Request to find suitable service options without order time and sum checks.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebAllowedDeliveryRestrictions.GetAllowedRestrictionsV2Request": {
+            /**
+             * @description Organization IDs.
+             *     Can be obtained by `/api/1/organizations` operation.
+             */
+            organizationIds?: string[] | null;
+            /** @description Type of delivery service. */
+            orderServiceType: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebAllowedDeliveryRestrictions.OrderServiceTypeV2"];
+            /** @description Delivery point. Required for `DeliveryByCourier`, not used for `DeliveryByClient`. */
+            deliveryPoint?: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebAllowedDeliveryRestrictions.DeliveryPointV2"] | null;
+        };
+        /**
+         *
+         * @description Response with suitable service options.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebAllowedDeliveryRestrictions.GetAllowedRestrictionsV2Response": {
+            /**
+             * Format: uuid
+             * @description Operation ID.
+             */
+            correlationId: string;
+            /** @description Coordinates used to find service options. Omitted for `DeliveryByClient`. */
+            orderLocation?: components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Common.Coordinates"] | null;
+            /**
+             * @description Allowed items, ordered by zone priority (items without priority go last),
+             *     then by organization ID, terminal group ID and zone ID.
+             */
+            allowedItems: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebAllowedDeliveryRestrictions.AllowedItemV2"][];
+            /** @description Reject causes. Empty if at least one allowed item is found. */
+            rejectCauses: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebAllowedDeliveryRestrictions.RejectCauseV2"][];
+        };
+        /**
+         *
+         * @description Order service type.
+         * @enum {string}
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebAllowedDeliveryRestrictions.OrderServiceTypeV2": "DeliveryByCourier" | "DeliveryByClient";
+        /**
+         *
+         * @description Reject cause.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebAllowedDeliveryRestrictions.RejectCauseV2": {
+            /** @description Reject code. */
+            rejectCode: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebAllowedDeliveryRestrictions.RejectCodeV2"];
+            /** @description Reject hint. */
+            rejectHint?: string | null;
+        };
+        /**
+         *
+         * @description Reasons why no service options were found.
+         * @enum {string}
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebAllowedDeliveryRestrictions.RejectCodeV2": "NoServiceConfiguration" | "TerminalGroupNotActive" | "OutOfTerminalZone";
+        /**
+         *
+         * @description Cost rule.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.CostRule": {
+            /**
+             * Format: double
+             * @description Cost.
+             */
+            cost: number;
+            /**
+             * Format: double
+             * @description Max sum.
+             */
+            maxSum?: number | null;
+            /**
+             * Format: double
+             * @description Min sum.
+             */
+            minSum?: number | null;
+        };
+        /**
+         *
+         * @description Delivery service.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.DeliveryService": {
+            /**
+             * Format: uuid
+             * @description Delivery service ID.
+             */
+            id: string;
+            /**
+             * Format: uuid
+             * @deprecated
+             * @description Product Id.
+             */
+            productId: string;
+            /** @description Delivery service type. */
+            type: string;
+            /** @description Delivery service name. */
+            name?: string | null;
+            /**
+             * Format: double
+             * @description Cost.
+             */
+            cost?: number | null;
+            /** @description Tax category. */
+            taxCategory?: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.TaxCategory"] | null;
+        };
+        /**
+         *
+         * @description Delivery zone.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.DeliveryZone": {
+            /** @description Zone name. */
+            name?: string;
+            /** @description Layout. */
+            layout?: string | null;
+            /** @description Zone type. */
+            type: string;
+            /** @description Zone properties. */
+            properties: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.ZoneProperties"];
+        };
+        /**
+         *
+         * @description Coordinates.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.DeliveryZonePoint": {
+            /**
+             * Format: double
+             * @description Latitude.
+             */
+            latitude: number;
+            /**
+             * Format: double
+             * @description Longitude.
+             */
+            longitude: number;
+        };
+        /**
+         *
+         * @description Delivery zone settings.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.DeliveryZoneSettings": {
+            /**
+             * Format: int32
+             * @description Id.
+             */
+            id: number;
+            /** @description Order type. */
+            type: string;
+            /** @description Flag that zone is enabled. */
+            active: boolean;
+            /** @description Work intervals. */
+            workIntervals?: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.WorkInterval"][] | null;
+            /** @description Delivery zone. */
+            deliveryZone?: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.DeliveryZone"] | null;
+            /** @description Zone name. */
+            name?: string | null;
+            /**
+             * Format: int32
+             * @description Zone priority.
+             */
+            priority?: number | null;
+        };
+        /**
+         *
+         * @description Request for business hours and mapping settings.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.GetDeliveryRestrictionsV2Request": {
+            /**
+             * @description Organization IDs.
+             *     Can be obtained by `/api/1/organizations` operation.
+             */
+            organizationIds?: string[] | null;
+        };
+        /**
+         *
+         * @description Response for business hours and mapping settings.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.GetDeliveryRestrictionsV2Response": {
+            /**
+             * Format: uuid
+             * @description Operation ID.
+             */
+            correlationId: string;
+            /** @description Delivery zone type. */
+            deliveryZoneType?: string | null;
+            /** @description Flag of business hours and mapping settings enabled. */
+            enabled: boolean;
+            /** @description Organization settings. */
+            organizationSettings: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.SettingsV2"][];
+        };
+        /**
+         *
+         * @description Delivery terminal groups settings for RMS.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.OrganizationTgDeliverySettings": {
+            /** @description Flag of working with delivery. */
+            enabled: boolean;
+            /**
+             * Format: uuid
+             * @description Terminal group ID.
+             */
+            terminalGroupId?: string | null;
+            /**
+             * Format: int32
+             * @description Default delivery duration.
+             */
+            defaultDeliveryDuration?: number | null;
+            /** @description Delivery zone settings. */
+            zoneSettings?: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.DeliveryZoneSettings"][];
+        };
+        /**
+         *
+         * @description Terminal groups settings for RMS.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.OrganizationTgSettings": {
+            /** @description Flag of working with this order type. */
+            enabled: boolean;
+            /**
+             * Format: uuid
+             * @description Terminal group ID.
+             */
+            terminalGroupId?: string | null;
+            /** @description Zone settings. */
+            zoneSettings?: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.ZoneSettings"] | null;
+        };
+        /**
+         *
+         * @description Organization service settings.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.SettingsV2": {
+            /**
+             * Format: uuid
+             * @description Organization ID.
+             */
+            organizationId: string;
+            /** @description Delivery service. */
+            deliveryService?: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.DeliveryService"] | null;
+            /** @description Delivery settings. */
+            delivery: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.OrganizationTgDeliverySettings"];
+            /** @description Pickup settings. */
+            pickup: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.OrganizationTgSettings"];
+            /** @description Eat in settings. */
+            eatin: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.OrganizationTgSettings"];
+        };
+        /**
+         *
+         * @description Tax category.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.TaxCategory": {
+            /**
+             * Format: uuid
+             * @description Tax category ID.
+             */
+            id: string;
+            /** @description Tax category name. */
+            name: string;
+            /**
+             * Format: double
+             * @description Tax percentage.
+             */
+            percentage: number;
+        };
+        /**
+         *
+         * @description Day of week.
+         * @enum {string}
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.WeekDay": "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday";
+        /**
+         *
+         * @description Work intervals.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.WorkInterval": {
+            /** @description Week days. */
+            weekDays: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.WeekDay"][];
+            /**
+             * Format: date-span
+             * @description Open time.
+             */
+            open: string;
+            /**
+             * Format: date-span
+             * @description Close time.
+             */
+            close: string;
+            /** @description Cost rules. */
+            costRules?: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.CostRule"][] | null;
+            /**
+             * Format: int32
+             * @description Delivery duration.
+             */
+            deliveryDuration?: number | null;
+        };
+        /**
+         *
+         * @description Zone properties.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.ZoneProperties": {
+            /** @description Coordinates. */
+            coordinates: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.DeliveryZonePoint"][];
+            /**
+             * Format: int32
+             * @description Radius (for circle type).
+             */
+            radius?: number | null;
+        };
+        /**
+         *
+         * @description Zone settings.
+         */
+        "iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.ZoneSettings": {
+            /**
+             * Format: int32
+             * @description Zone ID.
+             */
+            id: number;
+            /** @description Zone name. */
+            name?: string | null;
+            /**
+             * Format: int32
+             * @description Zone priority.
+             */
+            priority?: number | null;
+            /** @description Order type. */
+            type: string;
+            /** @description Work intervals. */
+            workIntervals?: components["schemas"]["iikoTransport.PublicApi.Contracts.IikoWebDeliveryRestrictions.WorkInterval"][] | null;
         };
         /**
          *
@@ -54139,7 +60550,7 @@ export interface components {
              */
             correlationId: string;
             /** @description List of order types. */
-            orderTypes: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.OrderTypes.OrderType, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]"][];
+            orderTypes: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.OrderTypes.OrderType, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -55776,7 +62187,7 @@ export interface components {
              */
             correlationId: string;
             /** @description Set of out-of-stock lists */
-            terminalGroupStopLists: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.StopLists.TerminalGroupStopList, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]"][];
+            terminalGroupStopLists: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.StopLists.TerminalGroupStopList, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -56537,13 +62948,13 @@ export interface components {
              */
             correlationId: string;
             /** @description List of terminal groups broken down by organizations. */
-            terminalGroups: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]"][];
+            terminalGroups: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
             /**
              * @description Terminal groups are in sleep mode because they are not active.
              *
              *     Can be awakened by `/api/1/terminal_groups/awake` operation.
              */
-            terminalGroupsInSleep: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.4.2, Culture=neutral, PublicKeyToken=null]]"][];
+            terminalGroupsInSleep: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -56952,7 +63363,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
@@ -56964,7 +63375,7 @@ export interface components {
             items: components["schemas"]["IncomingInventoryCreateItem"][];
             /** @description First step items (dishes, preparations, modifiers). Can be an empty array */
             itemsFirstStep: components["schemas"]["IncomingInventoryCreateFirstStepItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -57035,11 +63446,11 @@ export interface components {
             conception?: string;
             /** @description Current inventory step. Read-only */
             currentStep?: number;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
@@ -57051,11 +63462,11 @@ export interface components {
             items?: components["schemas"]["IncomingInventoryGetItem"][];
             /** @description First step items (dishes, preparations, modifiers). Can be an empty array */
             itemsFirstStep?: components["schemas"]["IncomingInventoryGetFirstItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Flag for tracking product movement over the period. Read-only */
             registerTurnover?: boolean;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted) */
             status?: string;
@@ -57076,11 +63487,11 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Flag indicating that the document is deleted */
             deleted?: boolean;
@@ -57092,11 +63503,11 @@ export interface components {
             items?: components["schemas"]["IncomingInventoryGetItem"][];
             /** @description First step items (dishes, preparations, modifiers). Can be an empty array */
             itemsFirstStep?: components["schemas"]["IncomingInventoryGetFirstItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Flag indicating that the document is processed */
             processed?: boolean;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Shortage sum */
             shortageSum?: number;
@@ -57121,11 +63532,11 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Flag indicating that the document is deleted */
             deleted?: boolean;
@@ -57137,11 +63548,11 @@ export interface components {
             items?: components["schemas"]["IncomingInventoryGetItem"][];
             /** @description First step items (dishes, preparations, modifiers). Can be an empty array */
             itemsFirstStep?: components["schemas"]["IncomingInventoryGetFirstItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Flag indicating that the document is processed */
             processed?: boolean;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Shortage sum */
             shortageSum?: number;
@@ -57175,7 +63586,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -57187,7 +63598,7 @@ export interface components {
             items: components["schemas"]["IncomingInventoryCreateItem"][];
             /** @description First step items (dishes, preparations, modifiers). Can be an empty array */
             itemsFirstStep: components["schemas"]["IncomingInventoryCreateFirstStepItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -57202,11 +63613,11 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -57214,11 +63625,11 @@ export interface components {
             deliveryOnTime?: boolean;
             /** @description Document identifier (GUID) */
             documentId?: string;
-            /** @description Payment due date */
+            /** @description Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dueDate?: string;
             /** @description Charge to employee */
             employeePassToAccount?: string;
-            /** @description Incoming document date (YYYY-MM-DD) */
+            /** @description Incoming document date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             incomingDate?: string;
             /** @description Incoming external document number */
             incomingDocumentNumber?: string;
@@ -57234,11 +63645,11 @@ export interface components {
             items?: components["schemas"]["IncomingInvoiceItem"][];
             /** @description Matches the order */
             matchesToTheOrder?: boolean;
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
-            /** @description Payment date (YYYY-MM-DD) */
+            /** @description Payment date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             paymentDate?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted) */
             status?: string;
@@ -57303,7 +63714,7 @@ export interface components {
             items?: components["schemas"]["IncomingInvoiceItem"][];
             number?: string;
             processed?: boolean;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             sum?: number;
             sumWithoutVat?: number;
@@ -57318,7 +63729,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -57326,11 +63737,11 @@ export interface components {
             deliveryOnTime?: boolean;
             /** @description Document identifier (GUID) */
             documentId?: string;
-            /** @description Payment due date */
+            /** @description Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dueDate?: string;
             /** @description Charge to employee */
             employeePassToAccount?: string;
-            /** @description Incoming document date (YYYY-MM-DD) */
+            /** @description Incoming document date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             incomingDate?: string;
             /** @description Incoming external document number */
             incomingDocumentNumber?: string;
@@ -57344,7 +63755,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["IncomingInvoiceRequestItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -57432,7 +63843,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -57445,7 +63856,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["IncomingReturnedInvoiceCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -57507,11 +63918,11 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -57525,7 +63936,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["IncomingReturnedInvoiceGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Associated outgoing invoice identifier (GUID) */
             outgoingInvoiceId?: string;
@@ -57533,7 +63944,7 @@ export interface components {
             processingMode?: string;
             /** @description Revenue account identifier (GUID) */
             revenueAccount?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted) */
             status?: string;
@@ -57552,11 +63963,11 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Flag indicating that the document is deleted */
             deleted?: boolean;
@@ -57568,13 +63979,13 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["IncomingReturnedInvoiceGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Flag indicating that the document is processed */
             processed?: boolean;
             /** @description Revenue account identifier (GUID) */
             revenueAccount?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Amount including VAT */
             sum?: number;
@@ -57602,7 +64013,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -57616,7 +64027,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["IncomingReturnedInvoiceCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -59510,6 +65921,331 @@ export interface components {
             task_id?: string;
         };
         /**  */
+        "internal_reports.EmployeeTransaction": {
+            /**
+             * Format: uuid
+             * @description Related attendance UUID, if any
+             */
+            attendanceId?: string;
+            /** @description Transaction comment/reason */
+            comment?: string;
+            /**
+             * Format: date-time
+             * @description Transaction date and time
+             */
+            dateTime?: string;
+            /**
+             * Format: uuid
+             * @description Related document UUID, if any
+             */
+            documentId?: string;
+            /**
+             * Format: uuid
+             * @description Transaction UUID
+             */
+            id?: string;
+            /** @description Signed transaction sum (employee perspective) */
+            sum?: number;
+            /**
+             * @description Transaction type: "ACCRUAL", "DEDUCTION", "PAYOUT", "ADVANCE"
+             * @enum {string}
+             */
+            type?: "ACCRUAL" | "DEDUCTION" | "PAYOUT" | "ADVANCE";
+        };
+        /**  */
+        "internal_reports.PersonalReportRequest": {
+            /**
+             * Format: date
+             * @description Report start date (inclusive). YYYY-MM-DD
+             */
+            dateFrom: string;
+            /**
+             * Format: date
+             * @description Report end date (inclusive). YYYY-MM-DD
+             */
+            dateTo: string;
+            /**
+             * Format: uuid
+             * @description Employee UUID
+             */
+            employeeId: string;
+            /** @description true — include money movement details for each day; false — aggregated rows only */
+            includeTransactions?: boolean;
+            /**
+             * Format: uuid
+             * @description Organization UUID (from the API key scope)
+             */
+            organizationId: string;
+        };
+        /**  */
+        "internal_reports.PersonalReportResponse": {
+            /**
+             * Format: date
+             * @description Report start date (inclusive). YYYY-MM-DD
+             */
+            dateFrom?: string;
+            /**
+             * Format: date
+             * @description Report end date (inclusive). YYYY-MM-DD
+             */
+            dateTo?: string;
+            /**
+             * Format: uuid
+             * @description Employee UUID
+             */
+            employeeId?: string;
+            /** @description Employee full name */
+            employeeName?: string;
+            /** @description Report rows by day */
+            rows?: components["schemas"]["internal_reports.PersonalReportRow"][];
+            /** @description Totals for the period */
+            totals?: components["schemas"]["internal_reports.PersonalReportTotals"];
+        };
+        /**  */
+        "internal_reports.PersonalReportRow": {
+            /** @description Accruals (bonuses and other additions) */
+            accrualsSum?: number;
+            /**
+             * Format: date-time
+             * @description Attendance start
+             */
+            attendanceDateFrom?: string;
+            /**
+             * Format: date-time
+             * @description Attendance end
+             */
+            attendanceDateTo?: string;
+            /**
+             * Format: date
+             * @description Business date. YYYY-MM-DD
+             */
+            date?: string;
+            /** @description Deductions */
+            deductionsSum?: number;
+            /** @description Dish sales */
+            dishSalesSum?: number;
+            /** @description Early leave in minutes */
+            earlyLeaveMinutes?: number;
+            /** @description Lateness in minutes */
+            latenessMinutes?: number;
+            /** @description Order sales */
+            orderSalesSum?: number;
+            /** @description Cash payouts */
+            payoutsSum?: number;
+            /**
+             * Format: date-time
+             * @description Scheduled shift start
+             */
+            shiftDateFrom?: string;
+            /**
+             * Format: date-time
+             * @description Scheduled shift end
+             */
+            shiftDateTo?: string;
+            /** @description Short schedule type name */
+            shiftName?: string;
+            /** @description Time-based payment */
+            timePaymentSum?: number;
+            /** @description Employee income for the day */
+            totalSum?: number;
+            /** @description Money movement details; null unless includeTransactions=true */
+            transactions?: components["schemas"]["internal_reports.EmployeeTransaction"][];
+            /** @description Counted attendance minutes */
+            workedMinutes?: number;
+        };
+        /**  */
+        "internal_reports.PersonalReportTotals": {
+            /** @description Total accruals */
+            accrualsTotal?: number;
+            /** @description Total deductions */
+            deductionsTotal?: number;
+            /** @description Total dish sales */
+            dishSalesTotal?: number;
+            /** @description Total early leave in minutes */
+            earlyLeaveTotal?: number;
+            /** @description Total income for the period */
+            grandTotal?: number;
+            /** @description Total lateness in minutes */
+            latenessTotal?: number;
+            /** @description Total order sales */
+            orderSalesTotal?: number;
+            /** @description Total cash payouts */
+            payoutsTotal?: number;
+            /** @description Total time-based payment */
+            timePaymentTotal?: number;
+            /** @description Total counted minutes */
+            workedMinutesTotal?: number;
+        };
+        /**  */
+        "internal_reports.TransactionTotalsRequest": {
+            /**
+             * Format: date
+             * @description Date for which totals are requested. YYYY-MM-DD
+             */
+            date: string;
+            /**
+             * Format: uuid
+             * @description Employee UUID
+             */
+            employeeId: string;
+            /**
+             * Format: uuid
+             * @description Organization UUID (from the API key scope)
+             */
+            organizationId: string;
+        };
+        /**  */
+        "internal_reports.TransactionTotalsResponse": {
+            /** @description Accruals for the date */
+            accrualsSum?: number;
+            /** @description Advances for the date (included in payoutsSum) */
+            advancesSum?: number;
+            /** @description Closing balance at the end of the date */
+            closingBalance?: number;
+            /**
+             * Format: date
+             * @description Date for which totals are requested. YYYY-MM-DD
+             */
+            date?: string;
+            /** @description Deductions for the date */
+            deductionsSum?: number;
+            /**
+             * Format: uuid
+             * @description Employee UUID
+             */
+            employeeId?: string;
+            /** @description Employee full name */
+            employeeName?: string;
+            /** @description Opening account balance at the start of the date */
+            openingBalance?: number;
+            /**
+             * Format: uuid
+             * @description Organization UUID (from the API key scope)
+             */
+            organizationId?: string;
+            /** @description Cash payouts for the date (including advances) */
+            payoutsSum?: number;
+            /** @description Money movements for the date */
+            transactions?: components["schemas"]["internal_reports.EmployeeTransaction"][];
+        };
+        /**  */
+        "internal_salary.SalaryGetRequest": {
+            /**
+             * Format: date
+             * @description Date used to resolve the active salary. Omitted — current server date. YYYY-MM-DD
+             */
+            date?: string;
+            /**
+             * Format: uuid
+             * @description Employee UUID
+             */
+            employeeId: string;
+            /**
+             * Format: uuid
+             * @description Organization UUID
+             */
+            organizationId: string;
+        };
+        /**  */
+        "internal_salary.SalaryListRequest": {
+            /**
+             * Format: date
+             * @description Lower bound of the salary validity period (inclusive). Filters by intersection of the salary interval and the requested period. YYYY-MM-DD
+             */
+            dateFrom?: string;
+            /**
+             * Format: date
+             * @description Upper bound of the salary validity period (inclusive). YYYY-MM-DD
+             */
+            dateTo?: string;
+            /** @description Non-empty unique array of employee UUIDs */
+            employeeIds?: string[];
+            /** @description Page size (1..1000, default 50) */
+            limit?: number;
+            /** @description Offset from the beginning of the list (0-based) */
+            offset?: number;
+            /** @description Non-empty unique array of organization UUIDs. Omitted — all organizations from the API key scope */
+            organizationIds?: string[];
+        };
+        /**  */
+        "internal_salary.SalaryListResponse": {
+            /** @description Salaries */
+            items?: components["schemas"]["internal_salary.SalaryResponse"][];
+            /** @description Page size (1..1000, default 50) */
+            limit?: number;
+            /** @description Offset from the beginning of the list (0-based) */
+            offset?: number;
+            /** @description Total number of records matching the filter */
+            totalCount?: number;
+        };
+        /**  */
+        "internal_salary.SalaryResponse": {
+            /** @description Creation date and time; RMS does not return it — null */
+            created?: string;
+            /**
+             * Format: date
+             * @description Salary validity start date (inclusive). YYYY-MM-DD
+             */
+            dateFrom?: string;
+            /**
+             * Format: date
+             * @description Salary validity end date (inclusive). null — active salary
+             */
+            dateTo?: string;
+            /**
+             * Format: uuid
+             * @description Employee UUID
+             */
+            employeeId?: string;
+            /** @description Employee full name */
+            employeeName?: string;
+            /**
+             * Format: uuid
+             * @description Salary UUID
+             */
+            id?: string;
+            /** @description true when dateTo == null (active salary) */
+            isActive?: boolean;
+            /** @description Last modification date and time; RMS does not return it — null */
+            modified?: string;
+            /**
+             * Format: uuid
+             * @description Organization UUID
+             */
+            organizationId?: string;
+            /** @description Organization name */
+            organizationName?: string;
+            /** @description Monthly salary amount */
+            payment?: number;
+            /**
+             * Format: uuid
+             * @description UUID of the user who modified the salary; RMS does not return it — null
+             */
+            userModified?: string;
+        };
+        /**  */
+        "internal_salary.SalarySetRequest": {
+            /** @description Reason of the salary change (for the audit log) */
+            comment?: string;
+            /**
+             * Format: date
+             * @description Start date of the new salary (inclusive). YYYY-MM-DD
+             */
+            dateFrom: string;
+            /**
+             * Format: uuid
+             * @description Employee UUID
+             */
+            employeeId: string;
+            /**
+             * Format: uuid
+             * @description Organization UUID
+             */
+            organizationId: string;
+            /** @description Monthly salary amount (>= 0). 0 resets the salary */
+            payment: number;
+        };
+        /**  */
         "internal_schedule.ScheduleCreateRequest": {
             /**
              * Format: date-time
@@ -59542,7 +66278,7 @@ export interface components {
              * Format: uuid
              * @description Schedule type UUID
              */
-            scheduleTypeId?: string;
+            scheduleTypeId: string;
         };
         /**  */
         "internal_schedule.ScheduleDeleteRequest": {
@@ -59826,7 +66562,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             documentId?: string;
             /** @description Automatic document creation flag */
@@ -59835,7 +66571,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["InternalTransferCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -59850,7 +66586,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             documentId?: string;
             /** @description Automatic document creation flag */
@@ -59859,7 +66595,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["InternalTransferCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -59887,11 +66623,11 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
@@ -59901,9 +66637,9 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["InternalTransferGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted) */
             status?: string;
@@ -59922,11 +66658,11 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
@@ -59936,9 +66672,9 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["InternalTransferGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted) */
             status?: string;
@@ -59957,11 +66693,11 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Flag indicating that the document is deleted */
             deleted?: boolean;
@@ -59971,11 +66707,11 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["InternalTransferGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Flag indicating that the document is processed */
             processed?: boolean;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Write-off store identifier (GUID) */
             storeFrom?: string;
@@ -59996,11 +66732,11 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Flag indicating that the document is deleted */
             deleted?: boolean;
@@ -60010,11 +66746,11 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["InternalTransferGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Flag indicating that the document is processed */
             processed?: boolean;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Write-off storage identifier (GUID) */
             storageFrom?: string;
@@ -60044,7 +66780,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -60054,7 +66790,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["InternalTransferCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -60069,7 +66805,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -60079,7 +66815,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["InternalTransferCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -60281,6 +67017,8 @@ export interface components {
         ListRequest: {
             /** @description Period start date (YYYY-MM-DD format) */
             from: string;
+            /** @description Return item ingredients according to the assembly chart effective on the document date. Supported for sales documents only and only together with returnFullDetails=true. Defaults to false — ingredients are not returned */
+            includeIngredients?: boolean;
             /** @description Organization identifier (GUID) */
             organizationId: string;
             /** @description Return full document details: when true, document items and the document revision are added to every list element. Defaults to false — only document headers are returned */
@@ -62292,17 +69030,17 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
-            /** @description Payment due date */
+            /** @description Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dueDate?: string;
             /** @description Expense account identifier (GUID) */
             expenseAccount?: string;
@@ -62314,13 +69052,13 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["OutgoingInvoiceItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
-            /** @description Payment date (YYYY-MM-DD) */
+            /** @description Payment date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             paymentDate?: string;
             /** @description Revenue account identifier (GUID) */
             revenueAccount?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted) */
             status?: string;
@@ -62379,7 +69117,7 @@ export interface components {
             items?: components["schemas"]["OutgoingInvoiceItem"][];
             number?: string;
             processed?: boolean;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             sum?: number;
             sumWithoutVat?: number;
@@ -62394,13 +69132,13 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
-            /** @description Payment due date */
+            /** @description Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dueDate?: string;
             /** @description Expense account identifier (GUID) */
             expenseAccount?: string;
@@ -62412,7 +69150,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["OutgoingInvoiceRequestItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -62755,7 +69493,7 @@ export interface components {
             documentId: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
-            /** @description Payment date and time (ISO 8601, e.g. 2026-08-15T12:00:00.00+00:00). The organization's local date and time are used; the offset is not recalculated */
+            /** @description Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             paymentDate: string;
         };
         /**  */
@@ -62770,7 +69508,7 @@ export interface components {
             documentId: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
-            /** @description Payment date and time (ISO 8601, e.g. 2026-08-15T12:00:00.00+00:00). The organization's local date and time are used; the offset is not recalculated */
+            /** @description Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             paymentDate: string;
         };
         /** @description Schedule availability interval */
@@ -63155,7 +69893,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             documentId?: string;
             /** @description Automatic document creation flag */
@@ -63164,7 +69902,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["ProductionDocumentCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -63179,7 +69917,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             documentId?: string;
             /** @description Automatic document creation flag */
@@ -63188,7 +69926,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["ProductionDocumentCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -63220,11 +69958,11 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
@@ -63234,9 +69972,9 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["ProductionDocumentGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted) */
             status?: string;
@@ -63255,11 +69993,11 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
@@ -63269,9 +70007,9 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["ProductionDocumentGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted) */
             status?: string;
@@ -63290,11 +70028,11 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Flag indicating that the document is deleted */
             deleted?: boolean;
@@ -63304,11 +70042,11 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["ProductionDocumentGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Flag indicating that the document is processed */
             processed?: boolean;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Write-off store identifier (GUID) */
             storeFrom?: string;
@@ -63329,11 +70067,11 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Flag indicating that the document is deleted */
             deleted?: boolean;
@@ -63343,11 +70081,11 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["ProductionDocumentGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Flag indicating that the document is processed */
             processed?: boolean;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Write-off storage identifier (GUID) */
             storageFrom?: string;
@@ -63377,7 +70115,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -63387,7 +70125,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["ProductionDocumentCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -63402,7 +70140,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -63412,7 +70150,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["ProductionDocumentCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -63695,7 +70433,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -63706,7 +70444,7 @@ export interface components {
             incomingInvoiceId?: string;
             /** @description List of document items */
             items: components["schemas"]["ReturnedInvoiceCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -63755,11 +70493,11 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -63771,9 +70509,9 @@ export interface components {
             incomingInvoiceId?: string;
             /** @description List of document items */
             items?: components["schemas"]["ReturnedInvoiceGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted) */
             status?: string;
@@ -63792,11 +70530,11 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Flag indicating that the document is deleted */
             deleted?: boolean;
@@ -63808,11 +70546,11 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["ReturnedInvoiceGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Flag indicating that the document is processed */
             processed?: boolean;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Amount including VAT. Required if price is not specified */
             sum?: number;
@@ -63840,7 +70578,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -63852,7 +70590,7 @@ export interface components {
             incomingInvoiceId?: string;
             /** @description List of document items */
             items: components["schemas"]["ReturnedInvoiceCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -63890,7 +70628,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -63903,7 +70641,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["SalesDocumentCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -63917,6 +70655,8 @@ export interface components {
             amountUnit?: string;
             containerId?: string;
             discountSum?: number;
+            /** @description Item ingredients according to the assembly chart effective on the document date. Present when includeIngredients is requested and the dish has an assembly chart */
+            ingredients?: components["schemas"]["SalesDocumentIngredient"][];
             num?: number;
             price?: number;
             priceWithoutVat?: number;
@@ -63944,11 +70684,22 @@ export interface components {
             items?: components["schemas"]["SalesDocumentGetItem"][];
             number?: string;
             revenueAccount?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             status?: string;
             userCreated?: string;
             userModified?: string;
+        };
+        /**  */
+        SalesDocumentIngredient: {
+            /** @description Ingredient quantity for the whole document item */
+            amount?: number;
+            /** @description Ingredient quantity per dish unit including the write-off factor */
+            amountPerUnit?: number;
+            /** @description Ingredient identifier (GUID) */
+            product?: string;
+            /** @description Ingredient size identifier (GUID) when the norm is defined for a size */
+            productSize?: string;
         };
         /**  */
         SalesDocumentListItem: {
@@ -63967,7 +70718,7 @@ export interface components {
             number?: string;
             processed?: boolean;
             revenueAccount?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             sum?: number;
             sumWithoutVat?: number;
@@ -63991,7 +70742,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -64005,7 +70756,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["SalesDocumentCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -64070,7 +70821,7 @@ export interface components {
             documentId: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
-            /** @description Payment date and time (ISO 8601, e.g. 2026-08-15T12:00:00.00+00:00). The organization's local date and time are used; the offset is not recalculated */
+            /** @description Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             paymentDate: string;
         };
         /**  */
@@ -64084,7 +70835,7 @@ export interface components {
             documentId: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
-            /** @description Payment date and time (ISO 8601, e.g. 2026-08-15T12:00:00.00+00:00). The organization's local date and time are used; the offset is not recalculated */
+            /** @description Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             paymentDate: string;
         };
         /**  */
@@ -64474,7 +71225,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             documentId?: string;
             /** @description Automatic document creation flag */
@@ -64483,7 +71234,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["SubstitutionRecordCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -64520,11 +71271,11 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
@@ -64534,11 +71285,11 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["SubstitutionRecordGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Product identifier (GUID) */
             product?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted) */
             status?: string;
@@ -64565,7 +71316,7 @@ export interface components {
             items?: components["schemas"]["SubstitutionRecordGetItem"][];
             number?: string;
             processed?: boolean;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Write-off storage identifier (GUID) */
             storageFrom?: string;
@@ -64596,7 +71347,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -64606,7 +71357,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["SubstitutionRecordCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -64904,7 +71655,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             documentId?: string;
             /** @description Automatic document creation flag */
@@ -64913,7 +71664,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["TransformationDocumentCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -64951,11 +71702,11 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
@@ -64965,11 +71716,11 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["TransformationDocumentGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Product identifier (GUID) */
             product?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted) */
             status?: string;
@@ -64996,7 +71747,7 @@ export interface components {
             items?: components["schemas"]["TransformationDocumentGetItem"][];
             number?: string;
             processed?: boolean;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Write-off store identifier (GUID) */
             storeFrom?: string;
@@ -65028,7 +71779,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -65038,7 +71789,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["TransformationDocumentCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -65200,7 +71951,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
@@ -65212,7 +71963,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["WriteoffDocumentCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -65225,7 +71976,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
@@ -65237,7 +71988,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["WriteoffDocumentCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -65267,11 +72018,11 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
@@ -65283,9 +72034,9 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["WriteoffDocumentGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted) */
             status?: string;
@@ -65302,11 +72053,11 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date?: string;
-            /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
-            /** @description Document last modification date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document last modification date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateModified?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
@@ -65318,9 +72069,9 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["WriteoffDocumentGetItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted) */
             status?: string;
@@ -65346,7 +72097,7 @@ export interface components {
             items?: components["schemas"]["WriteoffDocumentGetItem"][];
             number?: string;
             processed?: boolean;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Write-off store identifier (GUID) */
             storeFrom?: string;
@@ -65370,7 +72121,7 @@ export interface components {
             items?: components["schemas"]["WriteoffDocumentGetItem"][];
             number?: string;
             processed?: boolean;
-            /** @description Document revision — a monotonically increasing version number that grows on every change. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
+            /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
             /** @description Write-off storage identifier (GUID) */
             storageFrom?: string;
@@ -65394,7 +72145,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -65406,7 +72157,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["WriteoffDocumentCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -65419,7 +72170,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -65431,7 +72182,7 @@ export interface components {
             isEditable?: boolean;
             /** @description List of document items */
             items: components["schemas"]["WriteoffDocumentCreateItem"][];
-            /** @description Document number */
+            /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
@@ -65441,7 +72192,7 @@ export interface components {
         "iikoNet.Service.Contracts.Api.iikoTransport.Customer.GetCustomerInfoRequestUnion": components["schemas"]["iikoNet.Service.Contracts.Api.iikoTransport.Customer.GetCustomerInfoByPhoneRequest"] | components["schemas"]["iikoNet.Service.Contracts.Api.iikoTransport.Customer.GetCustomerInfoByCardTrackRequest"] | components["schemas"]["iikoNet.Service.Contracts.Api.iikoTransport.Customer.GetCustomerInfoByCardNumberRequest"] | components["schemas"]["iikoNet.Service.Contracts.Api.iikoTransport.Customer.GetCustomerInfoByEmailRequest"] | components["schemas"]["iikoNet.Service.Contracts.Api.iikoTransport.Customer.GetCustomerInfoByIdRequest"];
         "iikoTransport.PublicApi.Contracts.Commands.GetCommandStatusResponseUnion": components["schemas"]["iikoTransport.PublicApi.Contracts.Commands.InProgressCommandStatus"] | components["schemas"]["iikoTransport.PublicApi.Contracts.Commands.SuccessCommandStatus"] | components["schemas"]["iikoTransport.PublicApi.Contracts.Commands.ErrorCommandStatus"];
         "iikoTransport.PublicApi.Contracts.Deliveries.Common.PaymentAdditionalDataUnion": components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Common.LoyaltyCardPaymentAdditionalData"] | components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Common.CardPaymentAdditionalData"] | components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Common.ExternalPaymentAdditionalData"] | components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Common.CreditPaymentAdditionalData"];
-        "iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.AddressUnion": components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.AddressLegacy"] | components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.AddressCity"];
+        "iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.AddressUnion": components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.AddressCity"] | components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.AddressLegacy"];
         "iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.CustomerUnion": components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.RegularCustomer"] | components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.AnonymousCustomer"];
         "iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.DiscountUnion": components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.RmsDiscount"] | components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.IikoCardDiscount"];
         "iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.OrderItemUnion": components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.ProductOrderItem"] | components["schemas"]["iikoTransport.PublicApi.Contracts.Deliveries.Request.CreateOrder.CompoundOrderItem"];

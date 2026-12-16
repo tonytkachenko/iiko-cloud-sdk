@@ -5,10 +5,14 @@ import type { CallOptions } from "../../core/types.js";
 import type {
   DictionariesAllowedDeliveryRestrictionsParams,
   DictionariesAllowedDeliveryRestrictionsResponse,
+  DictionariesAllowedDeliveryRestrictionsV2Params,
+  DictionariesAllowedDeliveryRestrictionsV2Response,
   DictionariesCancelCausesParams,
   DictionariesCancelCausesResponse,
   DictionariesDeliveryRestrictionsParams,
   DictionariesDeliveryRestrictionsResponse,
+  DictionariesDeliveryRestrictionsV2Params,
+  DictionariesDeliveryRestrictionsV2Response,
   DictionariesDiscountsParams,
   DictionariesDiscountsResponse,
   DictionariesMarketingSourcesParams,
@@ -30,6 +34,10 @@ export function createDictionariesResource(t: Transport) {
      */
     allowedDeliveryRestrictions: (body: DictionariesAllowedDeliveryRestrictionsParams, init?: CallOptions): Promise<DictionariesAllowedDeliveryRestrictionsResponse> =>
       t.call("/api/1/delivery_restrictions/allowed", body, init),
+    /** Get suitable service options.
+     */
+    allowedDeliveryRestrictionsV2: (body: DictionariesAllowedDeliveryRestrictionsV2Params, init?: CallOptions): Promise<DictionariesAllowedDeliveryRestrictionsV2Response> =>
+      t.call("/api/business_hours_and_mapping/v2/allowed", body, init),
     /** Delivery cancel causes.
      *
      * Requires iiko RMS `7.7.1` or newer.
@@ -46,6 +54,10 @@ export function createDictionariesResource(t: Transport) {
      */
     deliveryRestrictions: (body: DictionariesDeliveryRestrictionsParams, init?: CallOptions): Promise<DictionariesDeliveryRestrictionsResponse> =>
       t.call("/api/1/delivery_restrictions", body, init),
+    /** Get business hours and mapping settings.
+     */
+    deliveryRestrictionsV2: (body: DictionariesDeliveryRestrictionsV2Params = {}, init?: CallOptions): Promise<DictionariesDeliveryRestrictionsV2Response> =>
+      t.call("/api/business_hours_and_mapping/v2/list", body, init),
     /** Discounts / surcharges.
      *
      * Restriction group: `Data: dictionaries`.

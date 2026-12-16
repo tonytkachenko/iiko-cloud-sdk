@@ -96,9 +96,21 @@
     {
       "prefix": "/api/1/delivery_restrictions",
       "domain": "dictionaries"
+    },
+    {
+      "prefix": "/api/business_hours_and_mapping/v2",
+      "domain": "dictionaries"
     }
   ],
   "operations": {
+    "/api/business_hours_and_mapping/v2/allowed": {
+      "domain": "dictionaries",
+      "name": "allowedDeliveryRestrictionsV2"
+    },
+    "/api/business_hours_and_mapping/v2/list": {
+      "domain": "dictionaries",
+      "name": "deliveryRestrictionsV2"
+    },
     "/api/1/cancel_causes": {
       "domain": "dictionaries",
       "name": "cancelCauses"

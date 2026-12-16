@@ -7,7 +7,6 @@ import { createInventoryResource } from "./inventory.js";
 import { createLicensesResource } from "./licenses.js";
 import { createNomenclatureResource } from "./nomenclature.js";
 import { createPlatformResource } from "./platform.js";
-import { createPricingResource } from "./pricing.js";
 import { createPurchasingResource } from "./purchasing.js";
 import { createReportingResource } from "./reporting.js";
 import { createTerminalsResource } from "./terminals.js";
@@ -20,7 +19,6 @@ export function createGeneratedOffice(t: Transport) {
     licenses: createLicensesResource(t),
     nomenclature: createNomenclatureResource(t),
     platform: createPlatformResource(t),
-    pricing: createPricingResource(t),
     purchasing: createPurchasingResource(t),
     reporting: createReportingResource(t),
     terminals: createTerminalsResource(t),

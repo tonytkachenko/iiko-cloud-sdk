@@ -25,7 +25,7 @@ scripts/generate.mjs     spec + names -> wrappers, named types, manifest
 - `spec/raw.json` is the only committed source. Updates are deliberate: `pnpm spec:sync` downloads and rebuilds; `pnpm spec:build` rebuilds from the committed document.
 - `normalize-spec.mjs` fixes known OpenAPI defects (`uuid`, `float`, `boolean`, enum-from-example), turns every discriminated base schema into a `oneOf` union at all use sites, and derives filter `op` enums from their descriptions (26 schemas, 11 operators). Unknown defects fail the run.
 - `generate.mjs` never guesses silently: an active Transport operation without a name, a stale table entry, a non-POST operation, a duplicate method or type name, or an unmapped path fails the build.
-- Transport names are curated in `scripts/names/transport.json` (126 operations): mutations are verb-first (`addCustomerCategory`, `holdCustomerWallet`), queries are noun-first (`customerInfo`, `customerCategories`). Office names are derived in `scripts/names/office.json` (domain + subresource + method, version suffixes in multi-version domains) with explicit overrides.
+- Transport names are curated in `scripts/names/transport.json` (128 operations): mutations are verb-first (`addCustomerCategory`, `holdCustomerWallet`), queries are noun-first (`customerInfo`, `customerCategories`). Office names are derived in `scripts/names/office.json` (domain + subresource + method, version suffixes in multi-version domains) with explicit overrides.
 
 ## Runtime
 
@@ -61,7 +61,7 @@ Generated files are never edited by hand. They are excluded from lint, format an
 
 - Unions are closed over today's variants: a new iiko variant is invisible to TypeScript until the spec is regenerated.
 - Types describe structure, not business rules: numeric ranges, dependent fields and terminal-local dates are not validated at runtime.
-- `src/generated/schema.ts` is about 2.4 MB; the shipped `dist/index.d.ts` is 2.58 MB and 67k
+- `src/generated/schema.ts` is about 2.7 MB; the shipped `dist/index.d.ts` is 2.87 MB and 74k
   lines. Each consumer loads it once per project; the package ships one declaration file shared by
   ESM and CJS. Measured cold `tsc` delta: ~0.12 s and ~50 MB with `skipLibCheck: true`. See
   [ADR-0004](adr/0004-declaration-size.md) for why service subpaths are deferred.
