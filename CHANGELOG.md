@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+### Patch Changes
+
+- Publish a patch release through the GitHub Actions trusted publishing workflow.
+
 ## 1.0.0
 
 ### Major Changes
