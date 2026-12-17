@@ -50,10 +50,11 @@ Code uses the wrappers in `.claude/agents/`, which point back to `.agents/`.
 1. `pnpm changeset version` bumps `package.json` and the changelog.
 2. `pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build && npm pack --dry-run`.
 3. Commit, tag `v<version>` and push the tag. `.github/workflows/release.yml` checks that the tag
-   matches `package.json` and publishes with `npm publish --provenance --access public` via npm
-   trusted publishing. `prepublishOnly` rebuilds `dist`.
+   matches `package.json` and stages the release with `npm stage publish --provenance --access public`
+   via npm trusted publishing. Approve the staged version with `npm stage list` and
+   `npm stage approve <stage-id>` (requires 2FA) to publish it. `prepublishOnly` rebuilds `dist`.
 
 Publishing requires the npm Trusted Publisher configured for repository
-`tonytkachenko/iiko-cloud-sdk` and workflow `release.yml`; no `NPM_TOKEN` secret is needed. The
-nightly spec-sync job is not present: run `pnpm spec:sync` manually when the upstream document
-changes.
+`tonytkachenko/iiko-cloud-sdk` and workflow `release.yml`; no `NPM_TOKEN` secret is needed. Staged
+publishing is used, so `allow npm publish` can stay unchecked. The nightly spec-sync job is not
+present: run `pnpm spec:sync` manually when the upstream document changes.
