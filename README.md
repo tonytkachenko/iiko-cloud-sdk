@@ -178,7 +178,7 @@ pnpm check         # tsc + 531 tests, coverage thresholds
 pnpm build         # tsup: ESM + CJS + one shared .d.ts
 ```
 
-GitHub Actions is not used at the moment; run the checks locally.
+The release workflow publishes `v*` tags to npm using trusted publishing; run the checks locally too.
 
 The public API is frozen in `tests/api.snapshot.txt`. Update it only with `pnpm exec vitest run tests/api.test.ts -u` and review the diff: a removed or renamed name is a major version.
 
