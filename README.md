@@ -2,6 +2,8 @@
 
 [![npm version](https://img.shields.io/npm/v/iiko-cloud-sdk.svg)](https://www.npmjs.com/package/iiko-cloud-sdk)
 
+English | [Русский](README.ru.md)
+
 Unofficial TypeScript SDK for the iikoCloud API (`https://api-ru.iiko.services`).
 **Not affiliated with iiko.** It wraps the public iikoCloud Transport and Office APIs, generated from the official OpenAPI document.
 
@@ -174,7 +176,7 @@ The generator fails on an unnamed active operation, a stale naming entry, a non-
 ```bash
 pnpm install
 pnpm spec:build
-pnpm check         # tsc + 531 tests, coverage thresholds
+pnpm check         # tsc + 539 tests, coverage thresholds
 pnpm build         # tsup: ESM + CJS + one shared .d.ts
 ```
 
