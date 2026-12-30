@@ -1,0 +1,10 @@
+{
+  "readWrite": {
+    "/api/1/organizations": "read",
+    "/api/1/commands/status": "read",
+    "/api/menu/v3/by_id": "read",
+    "/api/nomenclature/v2/product/list": "read",
+    "/api/inventory/v2/storages/list": "read",
+    "/api/1/deliveries/create": "write"
+  }
+}

@@ -1,4 +1,5 @@
 import { NO_BODY_PATHS } from "../generated/no-body.js";
+import { OPERATION_METADATA } from "../generated/operation-metadata.js";
 import type { ILogger } from "../logger.js";
 import { AuthService } from "./auth.js";
 import type { ResolvedConfig } from "./config.js";
@@ -30,8 +31,13 @@ export interface AttemptEvent {
 const CLIENT_GRACE_SEC = 5;
 
 /** Only 429 is retried: iiko refuses it before running the operation. */
-function retryDelay(error: unknown, attempt: number, baseMs: number): number | undefined {
-  if (!(error instanceof IikoRateLimitError)) return undefined;
+function isRetryEligible(path: string, error: unknown): error is IikoRateLimitError {
+  if (!(error instanceof IikoRateLimitError)) return false;
+  if (path === "/api/v2/access_token") return true;
+  return OPERATION_METADATA[path]?.retry === "429-only";
+}
+
+function retryDelay(error: IikoRateLimitError, attempt: number, baseMs: number): number {
   if (error.retryAfterMs !== undefined) return error.retryAfterMs;
   const delay = baseMs * 2 ** attempt;
   return delay + Math.random() * delay * 0.2;
@@ -89,8 +95,8 @@ export class Transport {
       try {
         return (await this.#authed(path, body, options ?? {}, attempt)) as ResponseOf<P>;
       } catch (error) {
+        if (!isRetryEligible(path, error) || attempt >= this.#config.retries) throw error;
         const delay = retryDelay(error, attempt, this.#config.retryBaseMs);
-        if (delay === undefined || attempt >= this.#config.retries) throw error;
         this.#logger.warn("iiko: retrying", {
           path,
           attempt,
