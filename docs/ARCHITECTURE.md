@@ -54,6 +54,7 @@ Generated files are never edited by hand. They are excluded from lint, format an
 - [ADR-0003](adr/0003-errors-and-results.md): typed errors are thrown, not returned.
 - [ADR-0004](adr/0004-declaration-size.md): one declaration file; service subpaths deferred.
 - [ADR-0005](adr/0005-auth-replay-402-423.md): 402/423 refresh the token and replay once, like 401.
+- [ADR-0006](adr/0006-runtime-validation.md): optional runtime validation via Ajv + generated JSON Schema.
 
 ## Known limits
 
