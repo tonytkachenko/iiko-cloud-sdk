@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { IikoNetworkError, IikoRateLimitError, IikoTimeoutError } from "../src/index.js";
+import { IikoError, IikoNetworkError, IikoRateLimitError, IikoTimeoutError } from "../src/index.js";
 import { fakeIiko, hang, json, makeClient, ORG } from "./helpers.js";
 
 const organizations = { correlationId: "c", organizations: [] };
@@ -303,6 +303,31 @@ describe("timeouts and cancellation", () => {
 
     await expect(promise).rejects.toMatchObject({ name: "AbortError" });
     await expect(promise).rejects.not.toBeInstanceOf(IikoNetworkError);
+  });
+
+  it("lets the caller abort an in-flight HTTP attempt without wrapping the error", async () => {
+    let requestStarted!: () => void;
+    const started = new Promise<void>((resolve) => {
+      requestStarted = resolve;
+    });
+    let apiCalls = 0;
+    const iiko = fakeIiko((_call, signal) => {
+      apiCalls++;
+      if (apiCalls === 1) return organizations;
+      requestStarted();
+      return hang(signal);
+    });
+    const client = makeClient(iiko.fetch);
+    await client.transport.organizations.list();
+
+    const controller = new AbortController();
+    const promise = client.transport.organizations.list({}, { signal: controller.signal });
+    await started;
+    controller.abort();
+
+    const error = await promise.catch((caught: unknown) => caught);
+    expect(error).toMatchObject({ name: "AbortError" });
+    expect(error).not.toBeInstanceOf(IikoError);
   });
 
   it("stops a 429 backoff as soon as the caller aborts", async () => {

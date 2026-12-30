@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { OPERATION_METADATA } from "../src/generated/operation-metadata.js";
 import { DEPRECATED_OPERATIONS } from "../src/generated/operations.js";
 import { IikoRateLimitError } from "../src/index.js";
-import { fakeIiko, json, makeClient } from "./helpers.js";
+import { fakeIiko, json, jwt, makeClient } from "./helpers.js";
 
 const spec = JSON.parse(
   readFileSync(fileURLToPath(new URL("../spec/raw.json", import.meta.url)), "utf8"),
@@ -89,6 +89,25 @@ describe("operation metadata", () => {
     );
     expect(unknownError).toBeInstanceOf(IikoRateLimitError);
     expect(unknown.api()).toHaveLength(1);
+  });
+
+  it("retries a token endpoint 429 even for an unknown call path", async () => {
+    let tokenCalls = 0;
+    const iiko = fakeIiko(() => ({}), {
+      token: () => {
+        tokenCalls++;
+        return tokenCalls === 1
+          ? json({ message: "slow" }, 429, { "retry-after": "0" })
+          : { correlationId: "t", token: jwt(Date.now() + 3_600_000) };
+      },
+    });
+    const client = makeClient(iiko.fetch, { retries: 2 });
+    const callUnknown = client.call as unknown as (path: string, body: unknown) => Promise<unknown>;
+
+    await callUnknown("/api/1/not_in_metadata", {});
+
+    expect(iiko.tokenRequests()).toBe(2);
+    expect(iiko.api()).toHaveLength(1);
   });
 
   it("keeps retry eligibility for deprecated POST operations", async () => {

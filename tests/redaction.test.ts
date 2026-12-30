@@ -74,14 +74,48 @@ describe("redact", () => {
     expect(result.note).not.toContain("abc.def");
   });
 
-  it("redacts email and phone values inside free text", () => {
+  it("redacts email and phone values inside free text without mangling dates", () => {
     const result = redact({
       contact: "phone +7 999 123-45-67 email a@b.c",
+      note: "born 1990-01-01 00:00:00.000",
     }) as Record<string, unknown>;
 
     expect(result.contact).toContain("[redacted]");
     expect(result.contact).not.toContain("+7 999 123-45-67");
     expect(result.contact).not.toContain("a@b.c");
+    expect(result.note).toBe("born 1990-01-01 00:00:00.000");
+  });
+
+  it("redacts customer request and response fields including root-level name", () => {
+    const result = redact({
+      organizationId: "org-1",
+      phone: "+7 999 123-45-67",
+      name: "Ivan",
+      middleName: "Petrovich",
+      surName: "Petrov",
+      birthday: "1990-01-01 00:00:00.000",
+      cardTrack: "1234567890",
+      cardNumber: "1234567890",
+      email: "a@b.c",
+      comment: "VIP",
+      customers: [{ name: "Anna", surname: "Ivanova" }],
+    }) as Record<string, unknown>;
+
+    expect(result.organizationId).toBe("org-1");
+    for (const key of [
+      "phone",
+      "name",
+      "middleName",
+      "surName",
+      "birthday",
+      "cardTrack",
+      "cardNumber",
+      "email",
+      "comment",
+    ]) {
+      expect(result[key]).toBe("[redacted]");
+    }
+    expect(result.customers).toEqual([{ name: "[redacted]", surname: "[redacted]" }]);
   });
 
   it("keeps PII when pii redaction is explicitly disabled, but still hides secrets", () => {
@@ -237,5 +271,6 @@ describe("safe errors", () => {
       TypeError,
     );
     expect(() => makeClient(fakeIiko().fetch, { redaction: null as never })).toThrow(TypeError);
+    expect(() => makeClient(fakeIiko().fetch, { redaction: [] as never })).toThrow(TypeError);
   });
 });

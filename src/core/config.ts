@@ -119,7 +119,10 @@ export function resolveConfig(options: IikoClientOptions): ResolvedConfig {
   }
 
   const redaction = options.redaction;
-  if (redaction !== undefined && (typeof redaction !== "object" || redaction === null)) {
+  if (
+    redaction !== undefined &&
+    (typeof redaction !== "object" || redaction === null || Array.isArray(redaction))
+  ) {
     throw new TypeError('iiko: option "redaction" must be an object');
   }
   if (redaction?.pii !== undefined && typeof redaction.pii !== "boolean") {

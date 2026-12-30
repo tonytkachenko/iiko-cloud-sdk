@@ -17,6 +17,7 @@ scripts/generate.mjs     spec + names -> wrappers, named types, manifest
         ├─ src/office/generated/*.ts      office.<domain>.<subresource>.<method>
         ├─ src/transport|office/generated/types.ts
         ├─ src/generated/no-body.ts       paths without a documented body
+        ├─ src/generated/operation-metadata.ts   retry/rate-limit metadata per path
         └─ src/generated/operations.ts    active manifest for tests
 ```
 
@@ -31,9 +32,9 @@ scripts/generate.mjs     spec + names -> wrappers, named types, manifest
 
 `src/core/` is hand-written:
 
-- `transport.ts` — `fetch`, JSON, 401/402/423 replay, 429 retry, server-side `Timeout` header with a client grace, `User-Agent`, `onAttempt`, debug logging.
+- `transport.ts` — `fetch`, JSON, 401/402/423 replay, bounded 429 retry gated by operation metadata, per-request deadlines with `AbortSignal` propagation, server-side `Timeout` header with a client grace, `User-Agent`, `onAttempt`, debug logging.
 - `auth.ts` — JWT `exp` with a five-minute margin, one-hour fallback, single-flight token requests.
-- `errors.ts` — eight classes, redacted bodies, `correlationId`, `code`, `retryAfterMs`.
+- `errors.ts` — eight classes, opt-in redacted bodies, `correlationId`, `code`, `retryAfterMs`, `outcome`, `retryable`, `attempt`.
 - `types.ts` — `Path`, `RequestOf`, `ResponseOf` (`void` for an empty 2xx; JSON 200 and 201 are typed), `CallOptions`.
 - `dates.ts` — iiko's UTC date format.
 

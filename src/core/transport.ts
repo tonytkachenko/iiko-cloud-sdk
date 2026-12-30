@@ -39,7 +39,7 @@ interface Deadline {
 /** Only 429 is retried: iiko refuses it before running the operation. */
 function isRetryEligible(path: string, error: unknown): error is IikoRateLimitError {
   if (!(error instanceof IikoRateLimitError)) return false;
-  if (path === "/api/v2/access_token") return true;
+  if (error.endpoint === "/api/v2/access_token") return true;
   return OPERATION_METADATA[path]?.retry === "429-only";
 }
 
