@@ -5,7 +5,7 @@
 Unofficial TypeScript SDK for the iikoCloud API (`https://api-ru.iiko.services`).
 **Not affiliated with iiko.** It wraps the public iikoCloud Transport and Office APIs, generated from the official OpenAPI document.
 
-- 417 active operations: 128 Transport, 289 Office.
+- 423 active operations: 128 Transport, 295 Office.
 - Typed requests and responses, including discriminated unions for payments, customers and order items.
 - JWT auth with a single-flight token cache, 401/402/423 replay, 429 retries and typed errors.
 - Zero runtime dependencies. ESM and CommonJS. Node.js 22.12+.

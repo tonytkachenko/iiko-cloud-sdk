@@ -9045,116 +9045,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/inventory/v1/counteragents/list": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Get counteragents list
-         * @description Gets a list of counteragents with pagination and optional filtering by type, deletion flag and revision
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header: {
-                    /**
-                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
-                     *     Authorization token.
-                     */
-                    Authorization: string;
-                    /**
-                     * @description Default: <code>15</code></br>
-                     *     Example: <code>10</code></br>
-                     *     Timeout in seconds.
-                     */
-                    Timeout?: number;
-                };
-                path?: never;
-                cookie?: never;
-            };
-            /** @description Request parameters */
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["GetCounteragentsRequest"];
-                };
-            };
-            responses: {
-                /** @description Successful response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["GetCounteragentsResponse"];
-                    };
-                };
-                /** @description Invalid input data */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Unauthorized */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Access forbidden */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Method not allowed */
-                405: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Too many requests */
-                429: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-                /** @description Internal server error */
-                500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ErrorResponse"];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/inventory/v1/counteragents/get": {
         parameters: {
             query?: never;
@@ -9387,6 +9277,134 @@ export interface paths {
                 };
                 /** @description Internal API server error */
                 502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v1/costings/sliding_avg/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get sliding weighted average product costs
+         * @description Returns the sliding weighted average cost (SWAC) of products as of the accounting date, aggregated across stores: one cost per product, weighted by the stock balance at each store. Receipts posted on the calculation date itself are not taken into account. The value is informational and intended for reports; the cost written into write-off transactions may differ. Difference from costings/calculate: the cost is calculated per product rather than per store-product pair and without decomposing assembly chart costs into ingredients
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SlidingAvgCostListRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SlidingAvgCostListResponse"];
+                    };
+                };
+                /** @description Invalid request data */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Access to the organization is forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description RMS returned a technical error */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description RMS did not respond within the timeout */
+                504: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -12374,6 +12392,116 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/inventory/v1/counteragents/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get counteragents list
+         * @description Gets a list of counteragents with pagination and optional filtering by type, deletion flag and revision
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GetCounteragentsRequest"];
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GetCounteragentsResponse"];
+                    };
+                };
+                /** @description Invalid input data */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Access forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/inventory/v1/counteragents/pricelist/create": {
         parameters: {
             query?: never;
@@ -13026,6 +13154,134 @@ export interface paths {
                 };
                 /** @description Internal API server error */
                 502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v1/department-un-code/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Department codes
+         * @description Returns departments with their unique codes
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DepartmentUnCodeListRequest"];
+                };
+            };
+            responses: {
+                /** @description Department code list */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DepartmentUnCodeListResponse"];
+                    };
+                };
+                /** @description Invalid request data */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Forbidden: the organization is out of the API key scope */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Upstream error */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Upstream timeout */
+                504: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -13747,6 +14003,134 @@ export interface paths {
                 };
                 /** @description Internal server error */
                 502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v1/hierarchy/get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Corporate hierarchy
+         * @description Returns the corporate hierarchy of legal entities and departments with their unique codes
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["HierarchyGetRequest"];
+                };
+            };
+            responses: {
+                /** @description Corporate hierarchy tree */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HierarchyGetResponse"];
+                    };
+                };
+                /** @description Invalid request data */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Forbidden: the organization is out of the API key scope */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Upstream error */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Upstream timeout */
+                504: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -14882,7 +15266,7 @@ export interface paths {
         put?: never;
         /**
          * Pay incoming invoice
-         * @description Creates a payment for an incoming invoice
+         * @description Creates a payment for an incoming invoice. If the document was just processed and its transactions are not available yet, the method returns 409 — retry later.
          */
         post: {
             parameters: {
@@ -14946,6 +15330,125 @@ export interface paths {
                         "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
+                /** @description Document is not ready for payment yet: no transactions found, retry later */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v1/incoming_invoice/modify/cancel_payment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel incoming invoice payment
+         * @description Cancels manual payment transactions of an incoming invoice. After cancellation the document can be unposted or deleted.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CancelPaymentRequest"];
+                };
+            };
+            responses: {
+                /** @description Payment cancelled */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CancelPaymentResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON/empty body) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description No payment transactions found for the document or they could not be cancelled */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 /** @description Too many requests */
                 429: {
                     headers: {
@@ -14983,7 +15486,7 @@ export interface paths {
         put?: never;
         /**
          * Set payment date for incoming invoice
-         * @description Sets the payment date for an incoming invoice. The operation is available only for an already paid invoice (unpaid sum = 0).
+         * @description Sets a manual payment date for an incoming invoice. Payment transactions are not created — the document must already be paid. Use add_payment to pay the document.
          */
         post: {
             parameters: {
@@ -15040,6 +15543,15 @@ export interface paths {
                 };
                 /** @description Method not allowed (POST expected) */
                 405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not ready yet: no transactions found, retry later */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -18166,6 +18678,15 @@ export interface paths {
                         "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
+                /** @description Document is not ready for payment yet: no transactions found, retry later */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 /** @description Too many requests */
                 429: {
                     headers: {
@@ -18260,6 +18781,15 @@ export interface paths {
                 };
                 /** @description Method not allowed (POST expected) */
                 405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not ready yet: no transactions found, retry later */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -21232,6 +21762,15 @@ export interface paths {
                 };
                 /** @description Forbidden */
                 403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description The document whose contribution is excluded from balances was not found */
+                404: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -24745,7 +25284,7 @@ export interface paths {
         put?: never;
         /**
          * Pay incoming invoice
-         * @description Creates a payment for an incoming invoice
+         * @description Creates a payment for an incoming invoice. If the document was just processed and its transactions are not available yet, the method returns 409 — retry later.
          */
         post: {
             parameters: {
@@ -24809,6 +25348,125 @@ export interface paths {
                         "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
+                /** @description Document is not ready for payment yet: no transactions found, retry later */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/v2/incoming_invoice/modify/cancel_payment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel incoming invoice payment
+         * @description Cancels manual payment transactions of an incoming invoice. After cancellation the document can be unposted or deleted.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Request parameters */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CancelPaymentRequest"];
+                };
+            };
+            responses: {
+                /** @description Payment cancelled */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CancelPaymentResponse"];
+                    };
+                };
+                /** @description Invalid request (validation/invalid JSON/empty body) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Method not allowed (POST expected) */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description No payment transactions found for the document or they could not be cancelled */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 /** @description Too many requests */
                 429: {
                     headers: {
@@ -24846,7 +25504,7 @@ export interface paths {
         put?: never;
         /**
          * Set payment date for incoming invoice
-         * @description Sets the payment date for an incoming invoice. The operation is available only for an already paid invoice (unpaid sum = 0).
+         * @description Sets a manual payment date for an incoming invoice. Payment transactions are not created — the document must already be paid. Use add_payment to pay the document.
          */
         post: {
             parameters: {
@@ -24903,6 +25561,15 @@ export interface paths {
                 };
                 /** @description Method not allowed (POST expected) */
                 405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not ready yet: no transactions found, retry later */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -27253,6 +27920,15 @@ export interface paths {
                         "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
+                /** @description Document is not ready for payment yet: no transactions found, retry later */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
                 /** @description Too many requests */
                 429: {
                     headers: {
@@ -27347,6 +28023,15 @@ export interface paths {
                 };
                 /** @description Method not allowed (POST expected) */
                 405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Document is not ready yet: no transactions found, retry later */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -31486,6 +32171,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -31605,6 +32296,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -31706,6 +32403,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -31843,6 +32546,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -31980,6 +32689,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -32099,6 +32814,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -32209,6 +32930,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -32346,6 +33073,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -32483,6 +33216,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -32539,6 +33278,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -32658,6 +33403,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -32795,6 +33546,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -32932,6 +33689,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -33051,6 +33814,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -33161,6 +33930,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -33298,6 +34073,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -33435,6 +34216,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -33545,6 +34332,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -33601,6 +34394,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -33702,6 +34501,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -33803,6 +34608,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -33904,6 +34715,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -34005,6 +34822,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -34106,6 +34929,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -34207,6 +35036,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -34308,6 +35143,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -34409,6 +35250,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -34510,6 +35357,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -34611,6 +35464,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -34712,6 +35571,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -34813,6 +35678,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -34914,6 +35785,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -35015,6 +35892,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -35116,6 +35999,12 @@ export interface paths {
                      *     Timeout in seconds.
                      */
                     Timeout?: number;
+                    /**
+                     * @description Example: <code>6.3.1136.0</code></br>
+                     *     RMS API v3 protocol version. Passed to RMS unchanged.
+                     *     Required for older RMS versions (minimum version 6.3.1136.0).
+                     */
+                    "X-Resto-Protocol-Version"?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -35851,7 +36740,8 @@ export interface paths {
          * @description Returns the history of assembly charts for a product.
          *     The filter `product eq` is required. The optional `department eq` filter restricts results to a specific department.
          *     Pagination (limit / offset) is applied client-side.
-         *     Data is returned from an asynchronously updated snapshot (eventual consistency): recently created or modified assembly charts may be missing from the response for a short time.
+         *     When a period (from/to) is set, only charts effective within that period are returned, including charts from past periods.
+         *     Without a period, data is returned from an asynchronously updated snapshot (eventual consistency): recently created or modified assembly charts may be missing from the response for a short time.
          */
         post: {
             parameters: {
@@ -38239,6 +39129,112 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/nomenclature/v1/price-category/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get a list of counterparty price categories
+         * @description Returns a list of counterparty price categories with filtering and pagination support.
+         *     Filter fields: `id`, `code`, `name`, `isDeleted`, `revision`.
+         *     Allowed operators: `id` — eq, in; `code` — eq, like; `name` — like; `isDeleted` — eq (boolean); `revision` — eq, gt, gte, lt, lte.
+         *     Both deleted and non-deleted categories are returned by default; the `isDeleted` filter narrows the selection.
+         *     The `revision` field is intended for incremental synchronization: request categories with `revision` greater than the last known one.
+         *     All filters are combined with AND. Pagination via `limit`/`offset`.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /**
+                     * @description Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>
+                     *     Authorization token.
+                     */
+                    Authorization: string;
+                    /**
+                     * @description Default: <code>15</code></br>
+                     *     Example: <code>10</code></br>
+                     *     Timeout in seconds.
+                     */
+                    Timeout?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Parameters for the counterparty price category list request */
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PriceCategoryListRequest"];
+                };
+            };
+            responses: {
+                /** @description List of counterparty price categories */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PriceCategoryListResponse"];
+                    };
+                };
+                /** @description Bad request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Authorisation required */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Access denied */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Too many requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/nomenclature/v1/producer/list": {
         parameters: {
             query?: never;
@@ -39372,7 +40368,7 @@ export interface paths {
          * @description Returns the organisation's nomenclature — the catalogue of items used to build the menu, run warehouse accounting and generate sales reports. Supports filtering and pagination, which speeds up menu and reference synchronisation on the partner side.
          *     By default (when no type filter is set) the method returns nomenclature items of all types available in the organisation's nomenclature. The following base nomenclature types are supported: GOODS (goods/ingredients), DISH (dishes), PREPARED (semi-prepared items), SERVICE (services), MODIFIER (modifiers). To narrow the result to specific types, apply a filter on the type field (for example op: "in").
          *     Nomenclature groups are returned by a separate method /api/nomenclature/v1/group/list.
-         *     The list is read from an asynchronously updated snapshot of the catalogue (eventual consistency): newly created or modified items may be missing from the response for a short time.
+         *     The list is read from an asynchronously updated snapshot of the catalogue (eventual consistency): newly created or modified items may be missing from the response for a short time. Barcodes and the barcode-to-container binding (containerId) in the response also reflect the snapshot state, so changes saved through write methods may appear with the same delay.
          */
         post: {
             parameters: {
@@ -39588,6 +40584,8 @@ export interface paths {
          * @deprecated
          * @description Updates an existing nomenclature product.
          *     The `product` (UUID of the product to update), `name`, `type` and `amountUnit` fields are required.
+         *     The `code` field is optional: if omitted or empty, the current product code is kept; a provided value replaces the current code.
+         *     The write is synchronous, while reads through the list method use an asynchronously updated catalogue snapshot (eventual consistency): changes, including barcodes and the barcode-to-container binding (containerId), do not appear in the list immediately, usually within a few minutes (up to 15 minutes). A 200 response does not guarantee that the changes are already visible when reading.
          */
         post: {
             parameters: {
@@ -39700,6 +40698,7 @@ export interface paths {
          * @deprecated
          * @description Replaces all existing barcodes for a specified nomenclature item with a new set.
          *     <b>Note</b>: This is a full replacement operation. Any previously assigned barcode values are permanently removed and overwritten by the values provided in the request
+         *     The write is synchronous, while reads through the list method use an asynchronously updated catalogue snapshot (eventual consistency): updated barcodes and the container binding (containerId) do not appear in the list immediately, usually within a few minutes (up to 15 minutes).
          */
         post: {
             parameters: {
@@ -40385,7 +41384,8 @@ export interface paths {
          * @description Returns the history of assembly charts for a product.
          *     The filter `product eq` is required. The optional `department eq` filter restricts results to a specific department.
          *     Pagination (limit / offset) is applied client-side.
-         *     Data is returned from an asynchronously updated snapshot (eventual consistency): recently created or modified assembly charts may be missing from the response for a short time.
+         *     When a period (from/to) is set, only charts effective within that period are returned, including charts from past periods.
+         *     Without a period, data is returned from an asynchronously updated snapshot (eventual consistency): recently created or modified assembly charts may be missing from the response for a short time.
          */
         post: {
             parameters: {
@@ -41620,7 +42620,7 @@ export interface paths {
          *     `lastModifyNode` — eq, in, blank, notblank.
          *     All filters are combined with AND. Pagination via `limit`/`offset`.
          *     Nomenclature groups are returned by a separate method /api/nomenclature/v1/group/list.
-         *     The list is read from an asynchronously updated snapshot of the catalogue (eventual consistency): newly created or modified items may be missing from the response for a short time.
+         *     The list is read from an asynchronously updated snapshot of the catalogue (eventual consistency): newly created or modified items may be missing from the response for a short time. Barcodes and the barcode-to-container binding (containerId) in the response also reflect the snapshot state, so changes saved through write methods may appear with the same delay.
          */
         post: {
             parameters: {
@@ -41833,8 +42833,11 @@ export interface paths {
         /**
          * Update a product (v2)
          * @description Updates an existing nomenclature product.
-         *     The `productId` (UUID of the product to update), `name`, `type`, `amountUnitId` and `code` fields are required.
+         *     The `productId` (UUID of the product to update), `name`, `type` and `amountUnitId` fields are required.
+         *     The `code` field is optional: if omitted or empty, the current product code is kept; a provided value replaces the current code.
          *     Fields omitted from the request keep their current values.
+         *     The `nutritionValues` field replaces the whole nutrition value set. If the field is omitted, the current values are kept; an empty array `[]` is rejected with error 400. The set cannot contain two entries with the same `organizationIds` and `productSizeId` — such a request is rejected with error 400.
+         *     The write is synchronous, while reads through the list method use an asynchronously updated catalogue snapshot (eventual consistency): changes, including barcodes and the barcode-to-container binding (containerId), do not appear in the list immediately, usually within a few minutes (up to 15 minutes). A 200 response does not guarantee that the changes are already visible when reading.
          */
         post: {
             parameters: {
@@ -41946,6 +42949,7 @@ export interface paths {
          * Update product barcodes (v2)
          * @description Replaces all existing barcodes for a specified nomenclature item with a new set.
          *     <b>Note</b>: This is a full replacement operation. Any previously assigned barcode values are permanently removed and overwritten by the values provided in the request
+         *     The write is synchronous, while reads through the list method use an asynchronously updated catalogue snapshot (eventual consistency): updated barcodes and the container binding (containerId) do not appear in the list immediately, usually within a few minutes (up to 15 minutes).
          */
         post: {
             parameters: {
@@ -42415,7 +43419,8 @@ export interface paths {
          * Get a list of assembly charts (v3)
          * @description Returns assembly charts in one of three modes derived from the request parameters:
          *     a `product` filter is set — the product's chart history; `knownRevision` is set — only the changes since that revision; otherwise — all charts for the period.
-         *     Data is returned from an asynchronously updated snapshot (eventual consistency): recently created or modified assembly charts may be missing from the response for a short time.
+         *     When a `product` filter and a period (dateFrom/dateTo) are set, only charts effective within that period are returned, including charts from past periods.
+         *     Without a period, data is returned from an asynchronously updated snapshot (eventual consistency): recently created or modified assembly charts may be missing from the response for a short time.
          */
         post: {
             parameters: {
@@ -47703,9 +48708,11 @@ export interface components {
         AccountingTransactionUserResponse: {
             /** @description Transaction identifier */
             accountingTransactionId?: string;
+            /** @description Internal RMS department identifier; read-only, for matching only */
+            departmentId?: string;
             /** @description Operation result message */
             message?: string;
-            /** @description Organization identifier */
+            /** @description UOC organization identifier (cloud GUID), the same as accepted by other methods */
             organizationId?: string;
         };
         /**  */
@@ -47716,6 +48723,8 @@ export interface components {
             from: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
+            /** @description Return full documents in the get response format instead of short list items. Default: false */
+            returnFullDetails?: boolean;
             /** @description Period end date (YYYY-MM-DD format) */
             to: string;
         };
@@ -48089,7 +49098,7 @@ export interface components {
         };
         /**  */
         AssemblyChartListRequest: {
-            /** @description Start of the sample period (YYYY-MM-DD). Required when productId is not set, or when knownRevision is set */
+            /** @description Start of the sample period (YYYY-MM-DD). Required when productId is not set, or when knownRevision is set; together with productId it limits the chart history to the period */
             dateFrom?: string;
             /** @description End of the sample period (YYYY-MM-DD). Optional */
             dateTo?: string;
@@ -48107,7 +49116,7 @@ export interface components {
         };
         /**  */
         AssemblyChartListRequestV3: {
-            /** @description Start of the sample period (YYYY-MM-DD). Required when the product filter is not set */
+            /** @description Start of the sample period (YYYY-MM-DD). Required when the product filter is not set; together with the product filter it limits the chart history to the period */
             dateFrom?: string;
             /** @description End of the sample period (YYYY-MM-DD). Optional */
             dateTo?: string;
@@ -48295,6 +49304,20 @@ export interface components {
         ButtonImageDto: {
             url?: string | null;
             hash?: string | null;
+        };
+        /**  */
+        CancelPaymentRequest: {
+            /** @description Incoming invoice identifier (GUID) */
+            documentId: string;
+            /** @description Organization identifier (GUID) */
+            organizationId: string;
+        };
+        /**  */
+        CancelPaymentResponse: {
+            /** @description Number of cancelled payment transactions */
+            cancelledCount?: number;
+            /** @description Operation result message */
+            message?: string;
         };
         /**  */
         CashRegisterListItem: {
@@ -48941,6 +49964,29 @@ export interface components {
             id?: string;
         };
         /**  */
+        DepartmentUnCode: {
+            /** @description Department identifier in RMS (GUID) */
+            departmentId?: string;
+            /** @description Display name of the department; null if not provided */
+            name?: string;
+            /** @description Parent hierarchy item identifier; null for a root item */
+            parentId?: string;
+            /** @description Department type: DEPARTMENT, STORE, CENTRALSTORE, CENTRALOFFICE, MANUFACTURE, SALEPOINT */
+            type?: string;
+            /** @description Department unique code (UN) */
+            unCode?: string;
+        };
+        /**  */
+        DepartmentUnCodeListRequest: {
+            /** @description Organization identifier (GUID) within which department codes are requested */
+            organizationId?: string;
+        };
+        /**  */
+        DepartmentUnCodeListResponse: {
+            /** @description Departments with unique codes */
+            items?: components["schemas"]["DepartmentUnCode"][];
+        };
+        /**  */
         DisassembleDocumentCreateItem: {
             /** @description Product quantity */
             amount: number;
@@ -48962,7 +50008,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             documentId?: string;
             /** @description List of document items */
@@ -48988,7 +50034,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             documentId?: string;
             /** @description List of document items */
@@ -49026,7 +50072,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -49063,7 +50109,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -49159,7 +50205,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -49186,7 +50232,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -49325,6 +50371,8 @@ export interface components {
             documentId: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
+            /** @description Return full documents in the get response format instead of short list items. Default: false */
+            returnFullDetails?: boolean;
         };
         /**  */
         EmployeePositionDTO: {
@@ -50399,6 +51447,31 @@ export interface components {
              * @description UUID of the assembly chart
              */
             id?: string;
+        };
+        /**  */
+        HierarchyGetRequest: {
+            /** @description Organization identifier (GUID) within which the corporate hierarchy is requested */
+            organizationId?: string;
+        };
+        /**  */
+        HierarchyGetResponse: {
+            /** @description Root items of the corporate hierarchy */
+            items?: components["schemas"]["HierarchyItem"][];
+        };
+        /**  */
+        HierarchyItem: {
+            /** @description Child hierarchy items with the same structure; an empty array for a leaf item */
+            children?: components["schemas"]["HierarchyItem"][];
+            /** @description Department unique code (UN); null if not set */
+            code?: string;
+            /** @description Corporate hierarchy item identifier (GUID) */
+            id?: string;
+            /** @description Display name of the hierarchy item; null if not provided */
+            name?: string;
+            /** @description Parent hierarchy item identifier; null for a root item */
+            parentId?: string;
+            /** @description Hierarchy item type: JURPERSON — legal entity, DEPARTMENT — department, STORE — store, CENTRALSTORE — central store, CENTRALOFFICE — central office, MANUFACTURE — manufacture, SALEPOINT — point of sale */
+            type?: string;
         };
         /**
          *
@@ -52357,7 +53430,7 @@ export interface components {
              */
             correlationId: string;
             /** @description List of cities. */
-            cities: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.City, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
+            cities: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.City, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -52426,7 +53499,7 @@ export interface components {
              */
             correlationId: string;
             /** @description List of districts. */
-            regions: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.Region, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
+            regions: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.Region, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -52769,7 +53842,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.City, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.City, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -52784,7 +53857,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.Region, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.Region, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -52799,7 +53872,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Discounts.DiscountCardTypeInfo, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Discounts.DiscountCardTypeInfo, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -52814,7 +53887,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.ActiveCourierLocation, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.ActiveCourierLocation, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -52829,7 +53902,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.CourierLocations, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.CourierLocations, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -52844,7 +53917,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.Employee, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.Employee, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -52859,7 +53932,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.EmployeeWithCheckedRole, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.EmployeeWithCheckedRole, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -52874,7 +53947,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.OrderTypes.OrderType, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.OrderTypes.OrderType, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -52889,7 +53962,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.StopLists.TerminalGroupStopList, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.StopLists.TerminalGroupStopList, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -52904,7 +53977,7 @@ export interface components {
          *
          * @description RMS pair wrapping - list of response items that belong to this RMS.
          */
-        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+        "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
             /**
              * Format: uuid
              * @description Organization ID.
@@ -57521,7 +58594,7 @@ export interface components {
              */
             correlationId: string;
             /** @description List of discounts/surcharges. */
-            discounts: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Discounts.DiscountCardTypeInfo, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
+            discounts: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Discounts.DiscountCardTypeInfo, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -57599,7 +58672,7 @@ export interface components {
              */
             correlationId: string;
             /** @description List of courier's locations. */
-            activeCourierLocations: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.ActiveCourierLocation, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
+            activeCourierLocations: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.ActiveCourierLocation, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -57703,7 +58776,7 @@ export interface components {
              */
             correlationId: string;
             /** @description List of drivers' coordinates broken down by organizations. */
-            courierLocations: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.CourierLocations, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
+            courierLocations: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.CourierLocations, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -57817,7 +58890,7 @@ export interface components {
              */
             correlationId: string;
             /** @description List of drivers. */
-            employees: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.Employee, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
+            employees: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.Employee, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -57830,7 +58903,7 @@ export interface components {
              */
             correlationId: string;
             /** @description List of drivers. */
-            employeesWithCheckRoles: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.EmployeeWithCheckedRole, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
+            employeesWithCheckRoles: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.EmployeeWithCheckedRole, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -59270,7 +60343,7 @@ export interface components {
              * @description Combo size ID.
              *     Corresponds to product size IDs (Product.sizePrices[].sizeId).
              */
-            sizeId: string;
+            sizeId?: string | null;
             /** @description Size name. IMPORTANT: may be an empty string "" — this is a valid value. */
             name: string;
             /**
@@ -59304,7 +60377,7 @@ export interface components {
              * Format: uuid
              * @description Combo size ID (from ComboSize.sizeId).
              */
-            comboSizeId: string;
+            comboSizeId?: string | null;
             /**
              * Format: uuid
              * @description Product size ID (from Product.sizePrices[].sizeId).
@@ -60550,7 +61623,7 @@ export interface components {
              */
             correlationId: string;
             /** @description List of order types. */
-            orderTypes: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.OrderTypes.OrderType, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
+            orderTypes: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.OrderTypes.OrderType, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -62187,7 +63260,7 @@ export interface components {
              */
             correlationId: string;
             /** @description Set of out-of-stock lists */
-            terminalGroupStopLists: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.StopLists.TerminalGroupStopList, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
+            terminalGroupStopLists: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.StopLists.TerminalGroupStopList, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -62948,13 +64021,13 @@ export interface components {
              */
             correlationId: string;
             /** @description List of terminal groups broken down by organizations. */
-            terminalGroups: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
+            terminalGroups: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"][];
             /**
              * @description Terminal groups are in sleep mode because they are not active.
              *
              *     Can be awakened by `/api/1/terminal_groups/awake` operation.
              */
-            terminalGroupsInSleep: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"][];
+            terminalGroupsInSleep: components["schemas"]["iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"][];
         };
         /**
          *
@@ -63363,7 +64436,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
@@ -63446,7 +64519,7 @@ export interface components {
             conception?: string;
             /** @description Current inventory step. Read-only */
             currentStep?: number;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -63487,7 +64560,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -63532,7 +64605,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -63586,7 +64659,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -63613,7 +64686,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -63625,11 +64698,11 @@ export interface components {
             deliveryOnTime?: boolean;
             /** @description Document identifier (GUID) */
             documentId?: string;
-            /** @description Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
+            /** @description Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset. A date without time (YYYY-MM-DD) is also accepted */
             dueDate?: string;
             /** @description Charge to employee */
             employeePassToAccount?: string;
-            /** @description Incoming document date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
+            /** @description Incoming document date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset. A date without time (YYYY-MM-DD) is also accepted */
             incomingDate?: string;
             /** @description Incoming external document number */
             incomingDocumentNumber?: string;
@@ -63647,7 +64720,7 @@ export interface components {
             matchesToTheOrder?: boolean;
             /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
-            /** @description Payment date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
+            /** @description Payment date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset. A date without time (YYYY-MM-DD) is also accepted */
             paymentDate?: string;
             /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
@@ -63706,9 +64779,15 @@ export interface components {
             date?: string;
             dateCreated?: string;
             dateModified?: string;
+            /** @description Default storage identifier (GUID) */
+            defaultStore?: string;
             deleted?: boolean;
             documentId?: string;
             dueDate?: string;
+            /** @description Incoming external document number */
+            incomingDocumentNumber?: string;
+            /** @description Invoice number */
+            invoice?: string;
             isEditable?: boolean;
             /** @description List of document items */
             items?: components["schemas"]["IncomingInvoiceItem"][];
@@ -63716,8 +64795,12 @@ export interface components {
             processed?: boolean;
             /** @description Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested */
             revision?: number;
+            /** @description Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted) */
+            status?: string;
             sum?: number;
             sumWithoutVat?: number;
+            /** @description Transport invoice number */
+            transportInvoiceNumber?: string;
             userCreated?: string;
             userModified?: string;
         };
@@ -63729,7 +64812,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -63737,11 +64820,11 @@ export interface components {
             deliveryOnTime?: boolean;
             /** @description Document identifier (GUID) */
             documentId?: string;
-            /** @description Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
+            /** @description Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset. A date without time (YYYY-MM-DD) is also accepted */
             dueDate?: string;
             /** @description Charge to employee */
             employeePassToAccount?: string;
-            /** @description Incoming document date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
+            /** @description Incoming document date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset. A date without time (YYYY-MM-DD) is also accepted */
             incomingDate?: string;
             /** @description Incoming external document number */
             incomingDocumentNumber?: string;
@@ -63843,7 +64926,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -63918,7 +65001,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -63963,7 +65046,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -64013,7 +65096,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -64063,20 +65146,20 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm) */
+            /** @description Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD) */
             contractDate?: string;
             /** @description Contract number */
             contractNumber?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm or YYYY-MM-DD) */
             date: string;
             documentId?: string;
-            /** @description Payment due date */
+            /** @description Payment due date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD) */
             dueDate?: string;
             /** @description Charge to employee */
             employeePassToAccount?: string;
-            /** @description Incoming document date (YYYY-MM-DD) */
+            /** @description Incoming document date (YYYY-MM-DD or ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm) */
             incomingDate?: string;
             /** @description Incoming external document number */
             incomingDocumentNumber?: string;
@@ -64126,13 +65209,13 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm) */
+            /** @description Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD) */
             contractDate?: string;
             /** @description Contract number */
             contractNumber?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm or YYYY-MM-DD) */
             date?: string;
             /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
             dateCreated?: string;
@@ -64140,11 +65223,11 @@ export interface components {
             dateModified?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
-            /** @description Payment due date */
+            /** @description Payment due date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD) */
             dueDate?: string;
             /** @description Charge to employee */
             employeePassToAccount?: string;
-            /** @description Incoming document date (YYYY-MM-DD) */
+            /** @description Incoming document date (YYYY-MM-DD or ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm) */
             incomingDate?: string;
             /** @description Incoming external document number */
             incomingDocumentNumber?: string;
@@ -64179,7 +65262,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm or YYYY-MM-DD) */
             date?: string;
             /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
             dateCreated?: string;
@@ -64189,7 +65272,7 @@ export interface components {
             deleted?: boolean;
             /** @description Document identifier (GUID) */
             documentId?: string;
-            /** @description Payment due date */
+            /** @description Payment due date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD) */
             dueDate?: string;
             /** @description Editable flag. true — available for editing */
             isEditable?: boolean;
@@ -64223,21 +65306,21 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm) */
+            /** @description Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD) */
             contractDate?: string;
             /** @description Contract number */
             contractNumber?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm or YYYY-MM-DD) */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
-            /** @description Payment due date */
+            /** @description Payment due date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD) */
             dueDate?: string;
             /** @description Charge to employee */
             employeePassToAccount?: string;
-            /** @description Incoming document date (YYYY-MM-DD) */
+            /** @description Incoming document date (YYYY-MM-DD or ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm) */
             incomingDate?: string;
             /** @description Incoming external document number */
             incomingDocumentNumber?: string;
@@ -65226,6 +66309,20 @@ export interface components {
         };
         /**  */
         "internal_entities_place_type.Filter": {
+            /** @description Field name for filtering */
+            field?: string;
+            /**
+             * @description Comparison operator: "eq" (equal), "ne" (not equal), "gt" (greater than), "gte" (greater than or equal), "lt" (less than), "lte" (less than or equal), "in" (value in list — uses values[]), "nin" (value not in list — uses values[]), "like" (case-insensitive substring), "blank" (null or empty string), "notblank" (not null and not empty string)
+             * @enum {string}
+             */
+            op?: "eq" | "ne" | "gt" | "gte" | "lt" | "lte" | "in" | "nin" | "like" | "blank" | "notblank";
+            /** @description Scalar value for filtering (used with eq, ne, gt, gte, lt, lte, like) */
+            value?: unknown;
+            /** @description Array of values for multi-value filtering (used with "in", "nin") */
+            values?: unknown[];
+        };
+        /**  */
+        "internal_entities_price_category.Filter": {
             /** @description Field name for filtering */
             field?: string;
             /**
@@ -66562,7 +67659,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             documentId?: string;
             /** @description Automatic document creation flag */
@@ -66586,7 +67683,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             documentId?: string;
             /** @description Automatic document creation flag */
@@ -66623,7 +67720,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -66658,7 +67755,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -66693,7 +67790,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -66732,7 +67829,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -66780,7 +67877,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -66805,7 +67902,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -67021,7 +68118,7 @@ export interface components {
             includeIngredients?: boolean;
             /** @description Organization identifier (GUID) */
             organizationId: string;
-            /** @description Return full document details: when true, document items and the document revision are added to every list element. Defaults to false — only document headers are returned */
+            /** @description Return full document details: when true, document items, the document revision and the header fields available for this document type (for example, status, defaultStore, invoice, incomingDocumentNumber, transportInvoiceNumber) are added to every list element. Defaults to false — only document headers are returned */
             returnFullDetails?: boolean;
             /** @description Revision for incremental synchronization: only documents with a revision strictly greater than the given value are returned (revision > value). Accepts both a number and a numeric string. Omit to return all documents of the period. Revision is available only in the full document, so when this parameter is set the method additionally requests the documents; if a document revision is unavailable, the document is not returned. The revision of every document is returned in the revision field */
             revision?: number;
@@ -67724,8 +68821,8 @@ export interface components {
             categoryId?: string;
             /** @description Print on the cheque */
             chequePrintable?: boolean;
-            /** @description Product code: 0–8 digits. Used for quick search on the order editing screen. Required when creating or updating a product */
-            code: string;
+            /** @description Product code: 0–8 digits. Used for quick search on the order editing screen. Optional: if omitted or empty on create, the code is assigned automatically; on update the current code is kept. A provided value replaces the current code */
+            code?: string;
             /** @description Weight loss percentage during cold processing */
             coldLossPercent?: number;
             /** @description Background button colour for POS */
@@ -67742,11 +68839,6 @@ export interface components {
             cookingType?: string;
             /** @description Custom nomenclature categories. Empty array or null - no categories set */
             customCategories?: components["schemas"]["NomenclatureProductCustomCategory"][];
-            /**
-             * Format: uuid
-             * @description UUID of the default container. The list of values can be retrieved via the "Get a list of containers" method in the "Directories" category
-             */
-            defaultContainerId?: string;
             /** @description Default serving course. null - not set; 0 - VIP course; otherwise - course number */
             defaultCourse?: number;
             /** @description Include the product in the menu by default */
@@ -67837,7 +68929,7 @@ export interface components {
             nameEnglish?: string;
             /** @description Name for the kitchen screen/printer */
             nameKitchen?: string;
-            /** @description Nutrition values by organization (structural unit) and dish size */
+            /** @description Nutrition values by organization (structural unit) and dish size. Passing the array replaces the whole set; if the field is omitted, the values are not changed. An empty array is rejected with error 400. The set cannot contain two entries with the same organizationIds and productSizeId */
             nutritionValues?: components["schemas"]["NomenclatureProductNutritionValue"][];
             /** @description Foreign economic activity commodity nomenclature code (TN VED) */
             outerEconomicActivityNomenclatureCode?: string;
@@ -68144,11 +69236,6 @@ export interface components {
             createdByUserId?: string;
             /** @description Custom nomenclature categories. Empty array or null - no categories set */
             customCategories?: components["schemas"]["NomenclatureProductCustomCategory"][];
-            /**
-             * Format: uuid
-             * @description UUID of the default container. The list of values can be retrieved via the "Get a list of containers" method in the "Directories" category
-             */
-            defaultContainerId?: string;
             /** @description Default serving course. null - not set; 0 - VIP course; otherwise - course number */
             defaultCourse?: number;
             /** @description Include the product in the menu by default */
@@ -68267,7 +69354,7 @@ export interface components {
             nameEnglish?: string;
             /** @description Name for the kitchen screen/printer */
             nameKitchen?: string;
-            /** @description Nutrition values by organization (structural unit) and dish size */
+            /** @description Nutrition values by organization (structural unit) and dish size. Passing the array replaces the whole set; if the field is omitted, the values are not changed. An empty array is rejected with error 400. The set cannot contain two entries with the same organizationIds and productSizeId */
             nutritionValues?: components["schemas"]["NomenclatureProductNutritionValue"][];
             /** @description Foreign economic activity commodity nomenclature code (TN VED) */
             outerEconomicActivityNomenclatureCode?: string;
@@ -68440,8 +69527,8 @@ export interface components {
             categoryId?: string;
             /** @description Print on the cheque */
             chequePrintable?: boolean;
-            /** @description Product code: 0–8 digits. Used for quick search on the order editing screen. Required when creating or updating a product */
-            code: string;
+            /** @description Product code: 0–8 digits. Used for quick search on the order editing screen. Optional: if omitted or empty on create, the code is assigned automatically; on update the current code is kept. A provided value replaces the current code */
+            code?: string;
             /** @description Weight loss percentage during cold processing */
             coldLossPercent?: number;
             /** @description Background button colour for POS */
@@ -68458,11 +69545,6 @@ export interface components {
             cookingType?: string;
             /** @description Custom nomenclature categories. Empty array or null - no categories set */
             customCategories?: components["schemas"]["NomenclatureProductCustomCategory"][];
-            /**
-             * Format: uuid
-             * @description UUID of the default container. The list of values can be retrieved via the "Get a list of containers" method in the "Directories" category
-             */
-            defaultContainerId?: string;
             /** @description Default serving course. null - not set; 0 - VIP course; otherwise - course number */
             defaultCourse?: number;
             /** @description Include the product in the menu by default */
@@ -68553,7 +69635,7 @@ export interface components {
             nameEnglish?: string;
             /** @description Name for the kitchen screen/printer */
             nameKitchen?: string;
-            /** @description Nutrition values by organization (structural unit) and dish size */
+            /** @description Nutrition values by organization (structural unit) and dish size. Passing the array replaces the whole set; if the field is omitted, the values are not changed. An empty array is rejected with error 400. The set cannot contain two entries with the same organizationIds and productSizeId */
             nutritionValues?: components["schemas"]["NomenclatureProductNutritionValue"][];
             /** @description Foreign economic activity commodity nomenclature code (TN VED) */
             outerEconomicActivityNomenclatureCode?: string;
@@ -68815,7 +69897,7 @@ export interface components {
             plannedDeliveryDate?: string;
             /** @description Identifier of the related production order */
             productionOrderId?: string;
-            /** @description Flag indicating that the order is saved in iiko */
+            /** @description Flag indicating that the order is saved */
             savedInIiko?: boolean;
             /** @description Identifier of the restaurant configuration for which the order was created */
             storeConfigurationId?: number;
@@ -68946,13 +70028,15 @@ export interface components {
             code?: string;
             /** @description Numeric organization identifier in CRM; null if it is not set */
             crmId?: number;
+            /** @description Internal RMS node identifier (department_id); read-only, for matching only, not accepted in requests */
+            departmentId?: string;
             /** @description Organization identifier in RMS; null if it is not set */
             iikoUid?: string;
             /** @description Flag indicating that the organization runs on cloud infrastructure */
             isCloud?: boolean;
             /** @description Display name of the organization; null if the name is not provided by the source */
             name?: string;
-            /** @description UOC organization identifier */
+            /** @description UOC organization identifier (cloud GUID); the same as id from /api/1/organizations and accepted by documents and stock methods; null if the organization mapping is not found */
             organizationId?: string;
             /** @description UOC identifier of the parent organization; null for the root node */
             parentId?: string;
@@ -68973,13 +70057,15 @@ export interface components {
             code?: string;
             /** @description Numeric organization identifier in CRM; null if it is not set */
             crmId?: number;
+            /** @description Internal RMS node identifier (department_id); read-only, for matching only, not accepted in requests */
+            departmentId?: string;
             /** @description Organization identifier in RMS; null if it is not set */
             iikoUid?: string;
             /** @description Flag indicating that the organization runs on cloud infrastructure */
             isCloud?: boolean;
             /** @description Display name of the organization; null if the name is not provided by the source */
             name?: string;
-            /** @description UOC organization identifier */
+            /** @description UOC organization identifier (cloud GUID); the same as id from /api/1/organizations and accepted by documents and stock methods; null if the organization mapping is not found */
             organizationId?: string;
             /** @description UOC identifier of the parent organization; null for the root node */
             parentId?: string;
@@ -69030,7 +70116,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -69040,7 +70126,7 @@ export interface components {
             defaultStore?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
-            /** @description Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
+            /** @description Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset. A date without time (YYYY-MM-DD) is also accepted */
             dueDate?: string;
             /** @description Expense account identifier (GUID) */
             expenseAccount?: string;
@@ -69054,7 +70140,7 @@ export interface components {
             items?: components["schemas"]["OutgoingInvoiceItem"][];
             /** @description Document number. Optional: on create, if omitted, the number is assigned automatically; on update, if omitted, the document number is left unchanged */
             number?: string;
-            /** @description Payment date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
+            /** @description Payment date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset. A date without time (YYYY-MM-DD) is also accepted */
             paymentDate?: string;
             /** @description Revenue account identifier (GUID) */
             revenueAccount?: string;
@@ -69132,13 +70218,13 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
-            /** @description Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
+            /** @description Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset. A date without time (YYYY-MM-DD) is also accepted */
             dueDate?: string;
             /** @description Expense account identifier (GUID) */
             expenseAccount?: string;
@@ -69218,16 +70304,16 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm) */
+            /** @description Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD) */
             contractDate?: string;
             /** @description Contract number */
             contractNumber?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm or YYYY-MM-DD) */
             date: string;
             documentId?: string;
-            /** @description Payment due date */
+            /** @description Payment due date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD) */
             dueDate?: string;
             /** @description Automatic document creation flag */
             isAutomatic?: boolean;
@@ -69275,13 +70361,13 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm) */
+            /** @description Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD) */
             contractDate?: string;
             /** @description Contract number */
             contractNumber?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm or YYYY-MM-DD) */
             date?: string;
             /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
             dateCreated?: string;
@@ -69289,7 +70375,7 @@ export interface components {
             dateModified?: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
-            /** @description Payment due date */
+            /** @description Payment due date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD) */
             dueDate?: string;
             /** @description Automatic document creation flag */
             isAutomatic?: boolean;
@@ -69320,7 +70406,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent?: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm or YYYY-MM-DD) */
             date?: string;
             /** @description Document creation date (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
             dateCreated?: string;
@@ -69330,7 +70416,7 @@ export interface components {
             deleted?: boolean;
             /** @description Document identifier (GUID) */
             documentId?: string;
-            /** @description Payment due date */
+            /** @description Payment due date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD) */
             dueDate?: string;
             /** @description Editable flag. true — available for editing */
             isEditable?: boolean;
@@ -69364,17 +70450,17 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm) */
+            /** @description Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD) */
             contractDate?: string;
             /** @description Contract number */
             contractNumber?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent: string;
-            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm) */
+            /** @description Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm or YYYY-MM-DD) */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
-            /** @description Payment due date */
+            /** @description Payment due date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD) */
             dueDate?: string;
             /** @description Automatic document creation flag */
             isAutomatic?: boolean;
@@ -69493,7 +70579,7 @@ export interface components {
             documentId: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
-            /** @description Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             paymentDate: string;
         };
         /**  */
@@ -69508,7 +70594,7 @@ export interface components {
             documentId: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
-            /** @description Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             paymentDate: string;
         };
         /** @description Schedule availability interval */
@@ -69668,6 +70754,64 @@ export interface components {
              * @description UUID of the product to retrieve the assembly chart for
              */
             productId?: string;
+        };
+        /**  */
+        PriceCategory: {
+            /** @description Whether the category can be assigned manually in iikoFront */
+            assignableManually?: boolean;
+            /** @description Code of the directory entry */
+            code?: string;
+            /**
+             * Format: uuid
+             * @description UUID of the directory entry
+             */
+            id?: string;
+            /** @description Whether the directory entry is deleted */
+            isDeleted?: boolean;
+            /** @description Name of the directory entry */
+            name?: string;
+            /** @description Default pricing strategy */
+            pricingStrategy?: components["schemas"]["PriceCategoryPricingStrategy"];
+            /** @description Record revision for incremental synchronization */
+            revision?: number;
+        };
+        /**  */
+        PriceCategoryListRequest: {
+            /** @description Request filters. All filters are applied simultaneously (AND). See the method description for the list of supported filter fields */
+            filters?: components["schemas"]["internal_entities_price_category.Filter"][];
+            /** @description Maximum number of records in the response. Allowed values: 1 to 1000 */
+            limit?: number;
+            /** @description Number of records to skip from the beginning of the list (0-based). Use together with limit for pagination */
+            offset?: number;
+        };
+        /**  */
+        PriceCategoryListResponse: {
+            /** @description List of directory entries */
+            items?: components["schemas"]["PriceCategory"][];
+            /** @description Maximum number of records in the response. Allowed values: 1 to 1000 */
+            limit?: number;
+            /** @description Number of records to skip from the beginning of the list (0-based). Use together with limit for pagination */
+            offset?: number;
+            /** @description Total number of directory entries */
+            totalCount?: number;
+        };
+        /**  */
+        PriceCategoryPricingStrategy: {
+            /** @description Absolute price change (for ABSOLUTE_VALUE and ROUNDING_ABSOLUTE_VALUE strategies) */
+            delta?: number;
+            /** @description Percentage price change (for PERCENT and ROUNDING_PERCENT strategies) */
+            percent?: number;
+            /** @description Price rounding rule */
+            roundRule?: components["schemas"]["PriceCategoryRoundRule"];
+            /** @description Pricing strategy type: ABSOLUTE_VALUE, PERCENT, ROUNDING_ABSOLUTE_VALUE, ROUNDING_PERCENT */
+            type?: string;
+        };
+        /**  */
+        PriceCategoryRoundRule: {
+            /** @description Rounding precision */
+            precision?: number;
+            /** @description Rounding mode: UP, DOWN, MATH */
+            roundMode?: string;
         };
         /**  */
         PriceItem: {
@@ -69893,7 +71037,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             documentId?: string;
             /** @description Automatic document creation flag */
@@ -69917,7 +71061,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             documentId?: string;
             /** @description Automatic document creation flag */
@@ -69958,7 +71102,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -69993,7 +71137,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -70028,7 +71172,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -70067,7 +71211,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -70115,7 +71259,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -70140,7 +71284,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -70433,7 +71577,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -70493,7 +71637,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -70530,7 +71674,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -70578,7 +71722,7 @@ export interface components {
             conception?: string;
             /** @description Counteragent identifier (GUID) */
             counteragent: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -70628,7 +71772,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -70742,7 +71886,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Default storage identifier (GUID) */
             defaultStore?: string;
@@ -70821,7 +71965,7 @@ export interface components {
             documentId: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
-            /** @description Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             paymentDate: string;
         };
         /**  */
@@ -70835,7 +71979,7 @@ export interface components {
             documentId: string;
             /** @description Organization identifier (GUID) */
             organizationId: string;
-            /** @description Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             paymentDate: string;
         };
         /**  */
@@ -70862,6 +72006,48 @@ export interface components {
             id?: number;
             /** @description Short name of the workflow */
             name?: string;
+        };
+        /**  */
+        SlidingAvgCostItem: {
+            /** @description Sliding weighted average cost per product unit */
+            costPrice?: number;
+            /** @description true — the value is evaluative (estimated purchase price); false — the cost is calculated from product movements */
+            isEvaluative?: boolean;
+            /**
+             * Format: uuid
+             * @description Product identifier (GUID)
+             */
+            productId?: string;
+        };
+        /**  */
+        SlidingAvgCostListRequest: {
+            /**
+             * Format: date-time
+             * @description Accounting date of the calculation in ISO 8601 format (date-time or calendar date). The cost is returned excluding receipts posted on this date
+             */
+            date?: string;
+            /** @description Maximum number of products per page from 1 to 1000; default 50 */
+            limit?: number;
+            /** @description Number of products to skip; non-negative; default 0 */
+            offset?: number;
+            /**
+             * Format: uuid
+             * @description Organization identifier (GUID); must be within the API key scope
+             */
+            organizationId?: string;
+            /** @description Product identifiers (GUID); if omitted — all products */
+            productIds?: string[];
+            /** @description Store identifiers (GUID) to aggregate over; if omitted — all organization stores, weighted by stock balances */
+            storeIds?: string[];
+            /** @description Take the estimated purchase price into account for products without any receipts; default false — such products are not returned */
+            useEstimatedPurchasePrices?: boolean;
+        };
+        /**  */
+        SlidingAvgCostListResponse: {
+            /** @description Cost per product */
+            items?: components["schemas"]["SlidingAvgCostItem"][];
+            /** @description Total number of products before pagination */
+            totalCount?: number;
         };
         /**  */
         StockBalanceDetails: {
@@ -70925,6 +72111,11 @@ export interface components {
         StockBalanceListRequest: {
             /** @description Balance calculation moment in RFC 3339 format; timezone offset is optional (UTC when absent); returned unchanged in the response */
             balanceAt: string;
+            /**
+             * Format: uuid
+             * @description Identifier of a stock document (GUID) whose quantity contribution is excluded from the balances; when absent — regular balances at balanceAt
+             */
+            excludedDocumentId?: string;
             /** @description Maximum number of rows in the page, from 1 to 1000; default 50 */
             limit?: number;
             /** @description Number of rows to skip; non-negative; default 0 */
@@ -71225,7 +72416,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             documentId?: string;
             /** @description Automatic document creation flag */
@@ -71271,7 +72462,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -71347,7 +72538,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -71655,7 +72846,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             documentId?: string;
             /** @description Automatic document creation flag */
@@ -71702,7 +72893,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -71779,7 +72970,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -71951,7 +73142,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
@@ -71976,7 +73167,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Document identifier (GUID) */
             documentId?: string;
@@ -72018,7 +73209,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -72053,7 +73244,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date?: string;
             /** @description Document creation date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset */
             dateCreated?: string;
@@ -72145,7 +73336,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;
@@ -72170,7 +73361,7 @@ export interface components {
             comment?: string;
             /** @description Concept identifier (GUID) */
             conception?: string;
-            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset */
+            /** @description Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted */
             date: string;
             /** @description Document identifier (GUID) */
             documentId: string;

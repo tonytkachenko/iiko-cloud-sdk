@@ -13,6 +13,8 @@ import type {
   InventoryConceptionsListV1Response,
   InventoryCostingsCalculateV2Params,
   InventoryCostingsCalculateV2Response,
+  InventoryCostingsSlidingAvgListV1Params,
+  InventoryCostingsSlidingAvgListV1Response,
   InventoryCounteragentsCreateV1Params,
   InventoryCounteragentsCreateV1Response,
   InventoryCounteragentsGetV1Params,
@@ -29,6 +31,8 @@ import type {
   InventoryCounteragentsPricelistUpdateV1Response,
   InventoryCounteragentsUpdateV1Params,
   InventoryCounteragentsUpdateV1Response,
+  InventoryDepartmentUnCodeListV1Params,
+  InventoryDepartmentUnCodeListV1Response,
   InventoryDisassembleDocumentCreateV2Params,
   InventoryDisassembleDocumentCreateV2Response,
   InventoryDisassembleDocumentDeleteV2Params,
@@ -45,6 +49,8 @@ import type {
   InventoryDisassembleDocumentUnpostV1Response,
   InventoryDisassembleDocumentUpdateV2Params,
   InventoryDisassembleDocumentUpdateV2Response,
+  InventoryHierarchyGetV1Params,
+  InventoryHierarchyGetV1Response,
   InventoryIncomingInventoryCreateV1Params,
   InventoryIncomingInventoryCreateV1Response,
   InventoryIncomingInventoryCreateV2Params,
@@ -89,6 +95,10 @@ import type {
   InventoryIncomingInvoiceModifyAddPaymentV1Response,
   InventoryIncomingInvoiceModifyAddPaymentV2Params,
   InventoryIncomingInvoiceModifyAddPaymentV2Response,
+  InventoryIncomingInvoiceModifyCancelPaymentV1Params,
+  InventoryIncomingInvoiceModifyCancelPaymentV1Response,
+  InventoryIncomingInvoiceModifyCancelPaymentV2Params,
+  InventoryIncomingInvoiceModifyCancelPaymentV2Response,
   InventoryIncomingInvoicePatchSetPaymentDateV1Params,
   InventoryIncomingInvoicePatchSetPaymentDateV1Response,
   InventoryIncomingInvoicePatchSetPaymentDateV2Params,
@@ -348,6 +358,10 @@ export function createInventoryResource(t: Transport) {
        */
       calculateV2: (body: InventoryCostingsCalculateV2Params, init?: CallOptions): Promise<InventoryCostingsCalculateV2Response> =>
         t.call("/api/inventory/v2/costings/calculate", body, init),
+      /** Get sliding weighted average product costs
+       */
+      slidingAvgListV1: (body: InventoryCostingsSlidingAvgListV1Params = {}, init?: CallOptions): Promise<InventoryCostingsSlidingAvgListV1Response> =>
+        t.call("/api/inventory/v1/costings/sliding_avg/list", body, init),
     },
     counteragents: {
       /** Create counteragent
@@ -383,6 +397,12 @@ export function createInventoryResource(t: Transport) {
       updateV1: (body: InventoryCounteragentsUpdateV1Params, init?: CallOptions): Promise<InventoryCounteragentsUpdateV1Response> =>
         t.call("/api/inventory/v1/counteragents/update", body, init),
     },
+    departmentUnCode: {
+      /** Department codes
+       */
+      listV1: (body: InventoryDepartmentUnCodeListV1Params = {}, init?: CallOptions): Promise<InventoryDepartmentUnCodeListV1Response> =>
+        t.call("/api/inventory/v1/department-un-code/list", body, init),
+    },
     disassembleDocument: {
       /** Create disassemble document
        */
@@ -416,6 +436,12 @@ export function createInventoryResource(t: Transport) {
        */
       updateV2: (body: InventoryDisassembleDocumentUpdateV2Params, init?: CallOptions): Promise<InventoryDisassembleDocumentUpdateV2Response> =>
         t.call("/api/inventory/v2/disassemble_document/update", body, init),
+    },
+    hierarchy: {
+      /** Corporate hierarchy
+       */
+      getV1: (body: InventoryHierarchyGetV1Params = {}, init?: CallOptions): Promise<InventoryHierarchyGetV1Response> =>
+        t.call("/api/inventory/v1/hierarchy/get", body, init),
     },
     incomingInventory: {
       /** Create inventory
@@ -508,6 +534,14 @@ export function createInventoryResource(t: Transport) {
        */
       modifyAddPaymentV2: (body: InventoryIncomingInvoiceModifyAddPaymentV2Params, init?: CallOptions): Promise<InventoryIncomingInvoiceModifyAddPaymentV2Response> =>
         t.call("/api/inventory/v2/incoming_invoice/modify/add_payment", body, init),
+      /** Cancel incoming invoice payment
+       */
+      modifyCancelPaymentV1: (body: InventoryIncomingInvoiceModifyCancelPaymentV1Params, init?: CallOptions): Promise<InventoryIncomingInvoiceModifyCancelPaymentV1Response> =>
+        t.call("/api/inventory/v1/incoming_invoice/modify/cancel_payment", body, init),
+      /** Cancel incoming invoice payment
+       */
+      modifyCancelPaymentV2: (body: InventoryIncomingInvoiceModifyCancelPaymentV2Params, init?: CallOptions): Promise<InventoryIncomingInvoiceModifyCancelPaymentV2Response> =>
+        t.call("/api/inventory/v2/incoming_invoice/modify/cancel_payment", body, init),
       /** Set payment date for incoming invoice
        */
       patchSetPaymentDateV1: (body: InventoryIncomingInvoicePatchSetPaymentDateV1Params, init?: CallOptions): Promise<InventoryIncomingInvoicePatchSetPaymentDateV1Response> =>

@@ -9710,118 +9710,6 @@
         }
       }
     },
-    "/api/inventory/v1/counteragents/list": {
-      "post": {
-        "tags": [
-          "Inventory.Counteragents"
-        ],
-        "summary": "Get counteragents list",
-        "description": "Gets a list of counteragents with pagination and optional filtering by type, deletion flag and revision",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>\nAuthorization token.\n",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "Timeout",
-            "in": "header",
-            "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "requestBody": {
-          "description": "Request parameters",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GetCounteragentsRequest"
-              }
-            }
-          },
-          "required": true,
-          "x-bodyName": "payload"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetCounteragentsResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid input data",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Access forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "405": {
-            "description": "Method not allowed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/inventory/v1/counteragents/get": {
       "post": {
         "tags": [
@@ -10065,6 +9953,138 @@
           },
           "502": {
             "description": "Internal API server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inventory/v1/costings/sliding_avg/list": {
+      "post": {
+        "tags": [
+          "Inventory.CostPrices"
+        ],
+        "summary": "Get sliding weighted average product costs",
+        "description": "Returns the sliding weighted average cost (SWAC) of products as of the accounting date, aggregated across stores: one cost per product, weighted by the stock balance at each store. Receipts posted on the calculation date itself are not taken into account. The value is informational and intended for reports; the cost written into write-off transactions may differ. Difference from costings/calculate: the cost is calculated per product rather than per store-product pair and without decomposing assembly chart costs into ingredients",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>\nAuthorization token.\n",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Timeout",
+            "in": "header",
+            "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Request parameters",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlidingAvgCostListRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-bodyName": "payload"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlidingAvgCostListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access to the organization is forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (POST expected)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "RMS returned a technical error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "RMS did not respond within the timeout",
             "content": {
               "application/json": {
                 "schema": {
@@ -13235,6 +13255,118 @@
         }
       }
     },
+    "/api/inventory/v1/counteragents/list": {
+      "post": {
+        "tags": [
+          "Inventory.Counteragents"
+        ],
+        "summary": "Get counteragents list",
+        "description": "Gets a list of counteragents with pagination and optional filtering by type, deletion flag and revision",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>\nAuthorization token.\n",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Timeout",
+            "in": "header",
+            "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Request parameters",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetCounteragentsRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-bodyName": "payload"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetCounteragentsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/inventory/v1/counteragents/pricelist/create": {
       "post": {
         "tags": [
@@ -13914,6 +14046,138 @@
           },
           "502": {
             "description": "Internal API server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inventory/v1/department-un-code/list": {
+      "post": {
+        "tags": [
+          "Inventory.Organizations"
+        ],
+        "summary": "Department codes",
+        "description": "Returns departments with their unique codes",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>\nAuthorization token.\n",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Timeout",
+            "in": "header",
+            "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Request parameters",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DepartmentUnCodeListRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-bodyName": "payload"
+        },
+        "responses": {
+          "200": {
+            "description": "Department code list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepartmentUnCodeListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: the organization is out of the API key scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Upstream timeout",
             "content": {
               "application/json": {
                 "schema": {
@@ -14655,6 +14919,138 @@
           }
         },
         "deprecated": true
+      }
+    },
+    "/api/inventory/v1/hierarchy/get": {
+      "post": {
+        "tags": [
+          "Inventory.Organizations"
+        ],
+        "summary": "Corporate hierarchy",
+        "description": "Returns the corporate hierarchy of legal entities and departments with their unique codes",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>\nAuthorization token.\n",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Timeout",
+            "in": "header",
+            "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Request parameters",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HierarchyGetRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-bodyName": "payload"
+        },
+        "responses": {
+          "200": {
+            "description": "Corporate hierarchy tree",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HierarchyGetResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: the organization is out of the API key scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Upstream timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/inventory/v1/incoming_inventory/cancel": {
@@ -15784,7 +16180,7 @@
           "Inventory.IncomingInvoices"
         ],
         "summary": "Pay incoming invoice",
-        "description": "Creates a payment for an incoming invoice",
+        "description": "Creates a payment for an incoming invoice. If the document was just processed and its transactions are not available yet, the method returns 409 — retry later.",
         "parameters": [
           {
             "name": "Authorization",
@@ -15857,6 +16253,128 @@
               }
             }
           },
+          "409": {
+            "description": "Document is not ready for payment yet: no transactions found, retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inventory/v1/incoming_invoice/modify/cancel_payment": {
+      "post": {
+        "tags": [
+          "Inventory.IncomingInvoices"
+        ],
+        "summary": "Cancel incoming invoice payment",
+        "description": "Cancels manual payment transactions of an incoming invoice. After cancellation the document can be unposted or deleted.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>\nAuthorization token.\n",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Timeout",
+            "in": "header",
+            "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Request parameters",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelPaymentRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-bodyName": "payload"
+        },
+        "responses": {
+          "200": {
+            "description": "Payment cancelled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancelPaymentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request (validation/invalid JSON/empty body)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (POST expected)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "No payment transactions found for the document or they could not be cancelled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "content": {
@@ -15886,7 +16404,7 @@
           "Inventory.IncomingInvoices"
         ],
         "summary": "Set payment date for incoming invoice",
-        "description": "Sets the payment date for an incoming invoice. The operation is available only for an already paid invoice (unpaid sum = 0).",
+        "description": "Sets a manual payment date for an incoming invoice. Payment transactions are not created — the document must already be paid. Use add_payment to pay the document.",
         "parameters": [
           {
             "name": "Authorization",
@@ -15951,6 +16469,16 @@
           },
           "405": {
             "description": "Method not allowed (POST expected)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Document is not ready yet: no transactions found, retry later",
             "content": {
               "application/json": {
                 "schema": {
@@ -19129,6 +19657,16 @@
               }
             }
           },
+          "409": {
+            "description": "Document is not ready for payment yet: no transactions found, retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "content": {
@@ -19223,6 +19761,16 @@
           },
           "405": {
             "description": "Method not allowed (POST expected)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Document is not ready yet: no transactions found, retry later",
             "content": {
               "application/json": {
                 "schema": {
@@ -22237,6 +22785,16 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The document whose contribution is excluded from balances was not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -25790,7 +26348,7 @@
           "Inventory.IncomingInvoices"
         ],
         "summary": "Pay incoming invoice",
-        "description": "Creates a payment for an incoming invoice",
+        "description": "Creates a payment for an incoming invoice. If the document was just processed and its transactions are not available yet, the method returns 409 — retry later.",
         "parameters": [
           {
             "name": "Authorization",
@@ -25863,6 +26421,128 @@
               }
             }
           },
+          "409": {
+            "description": "Document is not ready for payment yet: no transactions found, retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inventory/v2/incoming_invoice/modify/cancel_payment": {
+      "post": {
+        "tags": [
+          "Inventory.IncomingInvoices"
+        ],
+        "summary": "Cancel incoming invoice payment",
+        "description": "Cancels manual payment transactions of an incoming invoice. After cancellation the document can be unposted or deleted.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>\nAuthorization token.\n",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Timeout",
+            "in": "header",
+            "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Request parameters",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelPaymentRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-bodyName": "payload"
+        },
+        "responses": {
+          "200": {
+            "description": "Payment cancelled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancelPaymentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request (validation/invalid JSON/empty body)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (POST expected)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "No payment transactions found for the document or they could not be cancelled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "content": {
@@ -25892,7 +26572,7 @@
           "Inventory.IncomingInvoices"
         ],
         "summary": "Set payment date for incoming invoice",
-        "description": "Sets the payment date for an incoming invoice. The operation is available only for an already paid invoice (unpaid sum = 0).",
+        "description": "Sets a manual payment date for an incoming invoice. Payment transactions are not created — the document must already be paid. Use add_payment to pay the document.",
         "parameters": [
           {
             "name": "Authorization",
@@ -25957,6 +26637,16 @@
           },
           "405": {
             "description": "Method not allowed (POST expected)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Document is not ready yet: no transactions found, retry later",
             "content": {
               "application/json": {
                 "schema": {
@@ -28335,6 +29025,16 @@
               }
             }
           },
+          "409": {
+            "description": "Document is not ready for payment yet: no transactions found, retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "429": {
             "description": "Too many requests",
             "content": {
@@ -28429,6 +29129,16 @@
           },
           "405": {
             "description": "Method not allowed (POST expected)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Document is not ready yet: no transactions found, retry later",
             "content": {
               "application/json": {
                 "schema": {
@@ -32611,6 +33321,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -32733,6 +33451,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -32837,6 +33563,14 @@
             "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -32980,6 +33714,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -33122,6 +33864,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -33244,6 +33994,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -33355,6 +34113,14 @@
             "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -33498,6 +34264,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -33640,6 +34414,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -33691,6 +34473,14 @@
             "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -33813,6 +34603,14 @@
             "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -33956,6 +34754,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -34098,6 +34904,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -34220,6 +35034,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -34331,6 +35153,14 @@
             "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -34474,6 +35304,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -34616,6 +35454,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -34728,6 +35574,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -34782,6 +35636,14 @@
             "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -34885,6 +35747,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -34987,6 +35857,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -35088,6 +35966,14 @@
             "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -35194,6 +36080,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -35295,6 +36189,14 @@
             "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -35398,6 +36300,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -35499,6 +36409,14 @@
             "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -35602,6 +36520,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -35703,6 +36629,14 @@
             "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -35806,6 +36740,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -35907,6 +36849,14 @@
             "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -36013,6 +36963,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -36114,6 +37072,14 @@
             "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -36217,6 +37183,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -36318,6 +37292,14 @@
             "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "name": "X-Resto-Protocol-Version",
+            "in": "header",
+            "description": "Example: <code>6.3.1136.0</code></br>\nRMS API v3 protocol version. Passed to RMS unchanged.\nRequired for older RMS versions (minimum version 6.3.1136.0).\n",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -37048,7 +38030,7 @@
           "Nomenclature.AssemblyChart"
         ],
         "summary": "Get a list of assembly charts by product",
-        "description": "Returns the history of assembly charts for a product.\nThe filter `product eq` is required. The optional `department eq` filter restricts results to a specific department.\nPagination (limit / offset) is applied client-side.\nData is returned from an asynchronously updated snapshot (eventual consistency): recently created or modified assembly charts may be missing from the response for a short time.\n",
+        "description": "Returns the history of assembly charts for a product.\nThe filter `product eq` is required. The optional `department eq` filter restricts results to a specific department.\nPagination (limit / offset) is applied client-side.\nWhen a period (from/to) is set, only charts effective within that period are returned, including charts from past periods.\nWithout a period, data is returned from an asynchronously updated snapshot (eventual consistency): recently created or modified assembly charts may be missing from the response for a short time.\n",
         "parameters": [
           {
             "name": "Authorization",
@@ -39433,6 +40415,108 @@
         }
       }
     },
+    "/api/nomenclature/v1/price-category/list": {
+      "post": {
+        "tags": [
+          "Nomenclature.Directories"
+        ],
+        "summary": "Get a list of counterparty price categories",
+        "description": "Returns a list of counterparty price categories with filtering and pagination support.\nFilter fields: `id`, `code`, `name`, `isDeleted`, `revision`.\nAllowed operators: `id` — eq, in; `code` — eq, like; `name` — like; `isDeleted` — eq (boolean); `revision` — eq, gt, gte, lt, lte.\nBoth deleted and non-deleted categories are returned by default; the `isDeleted` filter narrows the selection.\nThe `revision` field is intended for incremental synchronization: request categories with `revision` greater than the last known one.\nAll filters are combined with AND. Pagination via `limit`/`offset`.\n",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Example: <code>Bearer nRzIn0dJu1LpbGMbVfnCFDjKM4iwPhDV8tMlh7X5eWBR64iw</code></br>\nAuthorization token.\n",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Timeout",
+            "in": "header",
+            "description": "Default: <code>15</code></br>\nExample: <code>10</code></br>\nTimeout in seconds.\n",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Parameters for the counterparty price category list request",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PriceCategoryListRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-bodyName": "payload"
+        },
+        "responses": {
+          "200": {
+            "description": "List of counterparty price categories",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceCategoryListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorisation required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/nomenclature/v1/producer/list": {
       "post": {
         "tags": [
@@ -40561,7 +41645,7 @@
           "Nomenclature.NomenclatureProduct"
         ],
         "summary": "Get a list of products",
-        "description": "Returns the organisation's nomenclature — the catalogue of items used to build the menu, run warehouse accounting and generate sales reports. Supports filtering and pagination, which speeds up menu and reference synchronisation on the partner side.\nBy default (when no type filter is set) the method returns nomenclature items of all types available in the organisation's nomenclature. The following base nomenclature types are supported: GOODS (goods/ingredients), DISH (dishes), PREPARED (semi-prepared items), SERVICE (services), MODIFIER (modifiers). To narrow the result to specific types, apply a filter on the type field (for example op: \"in\").\nNomenclature groups are returned by a separate method /api/nomenclature/v1/group/list.\nThe list is read from an asynchronously updated snapshot of the catalogue (eventual consistency): newly created or modified items may be missing from the response for a short time.\n",
+        "description": "Returns the organisation's nomenclature — the catalogue of items used to build the menu, run warehouse accounting and generate sales reports. Supports filtering and pagination, which speeds up menu and reference synchronisation on the partner side.\nBy default (when no type filter is set) the method returns nomenclature items of all types available in the organisation's nomenclature. The following base nomenclature types are supported: GOODS (goods/ingredients), DISH (dishes), PREPARED (semi-prepared items), SERVICE (services), MODIFIER (modifiers). To narrow the result to specific types, apply a filter on the type field (for example op: \"in\").\nNomenclature groups are returned by a separate method /api/nomenclature/v1/group/list.\nThe list is read from an asynchronously updated snapshot of the catalogue (eventual consistency): newly created or modified items may be missing from the response for a short time. Barcodes and the barcode-to-container binding (containerId) in the response also reflect the snapshot state, so changes saved through write methods may appear with the same delay.\n",
         "parameters": [
           {
             "name": "Authorization",
@@ -40777,7 +41861,7 @@
           "Nomenclature.NomenclatureProduct"
         ],
         "summary": "Update a product",
-        "description": "Updates an existing nomenclature product.\nThe `product` (UUID of the product to update), `name`, `type` and `amountUnit` fields are required.\n",
+        "description": "Updates an existing nomenclature product.\nThe `product` (UUID of the product to update), `name`, `type` and `amountUnit` fields are required.\nThe `code` field is optional: if omitted or empty, the current product code is kept; a provided value replaces the current code.\nThe write is synchronous, while reads through the list method use an asynchronously updated catalogue snapshot (eventual consistency): changes, including barcodes and the barcode-to-container binding (containerId), do not appear in the list immediately, usually within a few minutes (up to 15 minutes). A 200 response does not guarantee that the changes are already visible when reading.\n",
         "parameters": [
           {
             "name": "Authorization",
@@ -40890,7 +41974,7 @@
           "Nomenclature.NomenclatureProduct"
         ],
         "summary": "Update product barcodes",
-        "description": "Replaces all existing barcodes for a specified nomenclature item with a new set.\n<b>Note</b>: This is a full replacement operation. Any previously assigned barcode values are permanently removed and overwritten by the values provided in the request\n",
+        "description": "Replaces all existing barcodes for a specified nomenclature item with a new set.\n<b>Note</b>: This is a full replacement operation. Any previously assigned barcode values are permanently removed and overwritten by the values provided in the request\nThe write is synchronous, while reads through the list method use an asynchronously updated catalogue snapshot (eventual consistency): updated barcodes and the container binding (containerId) do not appear in the list immediately, usually within a few minutes (up to 15 minutes).\n",
         "parameters": [
           {
             "name": "Authorization",
@@ -41583,7 +42667,7 @@
           "Nomenclature.AssemblyChart"
         ],
         "summary": "Get a list of assembly charts by product (v2)",
-        "description": "Returns the history of assembly charts for a product.\nThe filter `product eq` is required. The optional `department eq` filter restricts results to a specific department.\nPagination (limit / offset) is applied client-side.\nData is returned from an asynchronously updated snapshot (eventual consistency): recently created or modified assembly charts may be missing from the response for a short time.\n",
+        "description": "Returns the history of assembly charts for a product.\nThe filter `product eq` is required. The optional `department eq` filter restricts results to a specific department.\nPagination (limit / offset) is applied client-side.\nWhen a period (from/to) is set, only charts effective within that period are returned, including charts from past periods.\nWithout a period, data is returned from an asynchronously updated snapshot (eventual consistency): recently created or modified assembly charts may be missing from the response for a short time.\n",
         "parameters": [
           {
             "name": "Authorization",
@@ -42805,7 +43889,7 @@
           "Nomenclature.NomenclatureProduct"
         ],
         "summary": "Get a list of products (v2)",
-        "description": "Returns the organisation's nomenclature — the catalogue of items used to build the menu, run warehouse accounting and generate sales reports. Supports filtering and pagination, which speeds up menu and reference synchronisation on the partner side.\nBy default (when no type filter is set) the method returns nomenclature items of all types available in the organisation's nomenclature. The following base nomenclature types are supported: GOODS (goods/ingredients), DISH (dishes), PREPARED (semi-prepared items), SERVICE (services), MODIFIER (modifiers). To narrow the result to specific types, apply a filter on the type field (for example op: \"in\").\nFilter fields: `id` / `productId`, `type`, `name`, `code`, `productArticle`, `description`, `parentId`,\n`categoryId`, `accountingCategoryId`, `taxCategoryId`, `isDeleted`, `system`, `revision`, `deletedAt`,\n`createdAt`, `updatedAt`, `lastModifyNode`, `franchiseUniqueId`, `franchiseMasterId`.\nAllowed operators: `id` / `productId`, `parentId`, `categoryId`, `accountingCategoryId`, `taxCategoryId`,\n`franchiseUniqueId`, `franchiseMasterId` — eq, in; `type` — eq, ne, in, nin; `name`, `code`, `productArticle`,\n`description` — eq, ne, in, nin, like, blank, notblank; `isDeleted`, `system` — eq (boolean); `revision`,\n`createdAt`, `updatedAt` — eq, ne, gt, gte, lt, lte; `deletedAt` — eq, ne, gt, gte, lt, lte, blank, notblank;\n`lastModifyNode` — eq, in, blank, notblank.\nAll filters are combined with AND. Pagination via `limit`/`offset`.\nNomenclature groups are returned by a separate method /api/nomenclature/v1/group/list.\nThe list is read from an asynchronously updated snapshot of the catalogue (eventual consistency): newly created or modified items may be missing from the response for a short time. \n",
+        "description": "Returns the organisation's nomenclature — the catalogue of items used to build the menu, run warehouse accounting and generate sales reports. Supports filtering and pagination, which speeds up menu and reference synchronisation on the partner side.\nBy default (when no type filter is set) the method returns nomenclature items of all types available in the organisation's nomenclature. The following base nomenclature types are supported: GOODS (goods/ingredients), DISH (dishes), PREPARED (semi-prepared items), SERVICE (services), MODIFIER (modifiers). To narrow the result to specific types, apply a filter on the type field (for example op: \"in\").\nFilter fields: `id` / `productId`, `type`, `name`, `code`, `productArticle`, `description`, `parentId`,\n`categoryId`, `accountingCategoryId`, `taxCategoryId`, `isDeleted`, `system`, `revision`, `deletedAt`,\n`createdAt`, `updatedAt`, `lastModifyNode`, `franchiseUniqueId`, `franchiseMasterId`.\nAllowed operators: `id` / `productId`, `parentId`, `categoryId`, `accountingCategoryId`, `taxCategoryId`,\n`franchiseUniqueId`, `franchiseMasterId` — eq, in; `type` — eq, ne, in, nin; `name`, `code`, `productArticle`,\n`description` — eq, ne, in, nin, like, blank, notblank; `isDeleted`, `system` — eq (boolean); `revision`,\n`createdAt`, `updatedAt` — eq, ne, gt, gte, lt, lte; `deletedAt` — eq, ne, gt, gte, lt, lte, blank, notblank;\n`lastModifyNode` — eq, in, blank, notblank.\nAll filters are combined with AND. Pagination via `limit`/`offset`.\nNomenclature groups are returned by a separate method /api/nomenclature/v1/group/list.\nThe list is read from an asynchronously updated snapshot of the catalogue (eventual consistency): newly created or modified items may be missing from the response for a short time. Barcodes and the barcode-to-container binding (containerId) in the response also reflect the snapshot state, so changes saved through write methods may appear with the same delay. \n",
         "parameters": [
           {
             "name": "Authorization",
@@ -43019,7 +44103,7 @@
           "Nomenclature.NomenclatureProduct"
         ],
         "summary": "Update a product (v2)",
-        "description": "Updates an existing nomenclature product.\nThe `productId` (UUID of the product to update), `name`, `type`, `amountUnitId` and `code` fields are required.\nFields omitted from the request keep their current values.\n",
+        "description": "Updates an existing nomenclature product.\nThe `productId` (UUID of the product to update), `name`, `type` and `amountUnitId` fields are required.\nThe `code` field is optional: if omitted or empty, the current product code is kept; a provided value replaces the current code.\nFields omitted from the request keep their current values.\nThe `nutritionValues` field replaces the whole nutrition value set. If the field is omitted, the current values are kept; an empty array `[]` is rejected with error 400. The set cannot contain two entries with the same `organizationIds` and `productSizeId` — such a request is rejected with error 400.\nThe write is synchronous, while reads through the list method use an asynchronously updated catalogue snapshot (eventual consistency): changes, including barcodes and the barcode-to-container binding (containerId), do not appear in the list immediately, usually within a few minutes (up to 15 minutes). A 200 response does not guarantee that the changes are already visible when reading.\n",
         "parameters": [
           {
             "name": "Authorization",
@@ -43131,7 +44215,7 @@
           "Nomenclature.NomenclatureProduct"
         ],
         "summary": "Update product barcodes (v2)",
-        "description": "Replaces all existing barcodes for a specified nomenclature item with a new set.\n<b>Note</b>: This is a full replacement operation. Any previously assigned barcode values are permanently removed and overwritten by the values provided in the request\n",
+        "description": "Replaces all existing barcodes for a specified nomenclature item with a new set.\n<b>Note</b>: This is a full replacement operation. Any previously assigned barcode values are permanently removed and overwritten by the values provided in the request\nThe write is synchronous, while reads through the list method use an asynchronously updated catalogue snapshot (eventual consistency): updated barcodes and the container binding (containerId) do not appear in the list immediately, usually within a few minutes (up to 15 minutes).\n",
         "parameters": [
           {
             "name": "Authorization",
@@ -43609,7 +44693,7 @@
           "Nomenclature.AssemblyChart"
         ],
         "summary": "Get a list of assembly charts (v3)",
-        "description": "Returns assembly charts in one of three modes derived from the request parameters:\na `product` filter is set — the product's chart history; `knownRevision` is set — only the changes since that revision; otherwise — all charts for the period.\nData is returned from an asynchronously updated snapshot (eventual consistency): recently created or modified assembly charts may be missing from the response for a short time.\n",
+        "description": "Returns assembly charts in one of three modes derived from the request parameters:\na `product` filter is set — the product's chart history; `knownRevision` is set — only the changes since that revision; otherwise — all charts for the period.\nWhen a `product` filter and a period (dateFrom/dateTo) are set, only charts effective within that period are returned, including charts from past periods.\nWithout a period, data is returned from an asynchronously updated snapshot (eventual consistency): recently created or modified assembly charts may be missing from the response for a short time.\n",
         "parameters": [
           {
             "name": "Authorization",
@@ -48984,13 +50068,17 @@
             "type": "string",
             "description": "Transaction identifier"
           },
+          "departmentId": {
+            "type": "string",
+            "description": "Internal RMS department identifier; read-only, for matching only"
+          },
           "message": {
             "type": "string",
             "description": "Operation result message"
           },
           "organizationId": {
             "type": "string",
-            "description": "Organization identifier"
+            "description": "UOC organization identifier (cloud GUID), the same as accepted by other methods"
           }
         }
       },
@@ -49015,6 +50103,10 @@
           "organizationId": {
             "type": "string",
             "description": "Organization identifier (GUID)"
+          },
+          "returnFullDetails": {
+            "type": "boolean",
+            "description": "Return full documents in the get response format instead of short list items. Default: false"
           },
           "to": {
             "type": "string",
@@ -49665,7 +50757,7 @@
         "properties": {
           "dateFrom": {
             "type": "string",
-            "description": "Start of the sample period (YYYY-MM-DD). Required when productId is not set, or when knownRevision is set"
+            "description": "Start of the sample period (YYYY-MM-DD). Required when productId is not set, or when knownRevision is set; together with productId it limits the chart history to the period"
           },
           "dateTo": {
             "type": "string",
@@ -49696,7 +50788,7 @@
         "properties": {
           "dateFrom": {
             "type": "string",
-            "description": "Start of the sample period (YYYY-MM-DD). Required when the product filter is not set"
+            "description": "Start of the sample period (YYYY-MM-DD). Required when the product filter is not set; together with the product filter it limits the chart history to the period"
           },
           "dateTo": {
             "type": "string",
@@ -50090,6 +51182,39 @@
           "hash": {
             "type": "string",
             "nullable": true
+          }
+        }
+      },
+      "CancelPaymentRequest": {
+        "title": " ",
+        "required": [
+          "documentId",
+          "organizationId"
+        ],
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "type": "string",
+            "description": "Incoming invoice identifier (GUID)",
+            "x-identifier": "true"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Organization identifier (GUID)"
+          }
+        }
+      },
+      "CancelPaymentResponse": {
+        "title": " ",
+        "type": "object",
+        "properties": {
+          "cancelledCount": {
+            "type": "integer",
+            "description": "Number of cancelled payment transactions"
+          },
+          "message": {
+            "type": "string",
+            "description": "Operation result message"
           }
         }
       },
@@ -51345,6 +52470,55 @@
           }
         }
       },
+      "DepartmentUnCode": {
+        "title": " ",
+        "type": "object",
+        "properties": {
+          "departmentId": {
+            "type": "string",
+            "description": "Department identifier in RMS (GUID)"
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name of the department; null if not provided"
+          },
+          "parentId": {
+            "type": "string",
+            "description": "Parent hierarchy item identifier; null for a root item"
+          },
+          "type": {
+            "type": "string",
+            "description": "Department type: DEPARTMENT, STORE, CENTRALSTORE, CENTRALOFFICE, MANUFACTURE, SALEPOINT"
+          },
+          "unCode": {
+            "type": "string",
+            "description": "Department unique code (UN)"
+          }
+        }
+      },
+      "DepartmentUnCodeListRequest": {
+        "title": " ",
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Organization identifier (GUID) within which department codes are requested"
+          }
+        }
+      },
+      "DepartmentUnCodeListResponse": {
+        "title": " ",
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DepartmentUnCode"
+            },
+            "description": "Departments with unique codes"
+          }
+        }
+      },
       "DisassembleDocumentCreateItem": {
         "title": " ",
         "required": [
@@ -51408,7 +52582,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string"
@@ -51473,7 +52647,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string"
@@ -51555,7 +52729,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -51632,7 +52806,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -51872,7 +53046,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string",
@@ -51940,7 +53114,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string",
@@ -52216,6 +53390,10 @@
           "organizationId": {
             "type": "string",
             "description": "Organization identifier (GUID)"
+          },
+          "returnFullDetails": {
+            "type": "boolean",
+            "description": "Return full documents in the get response format instead of short list items. Default: false"
           }
         }
       },
@@ -54367,6 +55545,62 @@
             "type": "string",
             "description": "UUID of the assembly chart",
             "format": "uuid"
+          }
+        }
+      },
+      "HierarchyGetRequest": {
+        "title": " ",
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "description": "Organization identifier (GUID) within which the corporate hierarchy is requested"
+          }
+        }
+      },
+      "HierarchyGetResponse": {
+        "title": " ",
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HierarchyItem"
+            },
+            "description": "Root items of the corporate hierarchy"
+          }
+        }
+      },
+      "HierarchyItem": {
+        "title": " ",
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HierarchyItem"
+            },
+            "description": "Child hierarchy items with the same structure; an empty array for a leaf item"
+          },
+          "code": {
+            "type": "string",
+            "description": "Department unique code (UN); null if not set"
+          },
+          "id": {
+            "type": "string",
+            "description": "Corporate hierarchy item identifier (GUID)"
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name of the hierarchy item; null if not provided"
+          },
+          "parentId": {
+            "type": "string",
+            "description": "Parent hierarchy item identifier; null for a root item"
+          },
+          "type": {
+            "type": "string",
+            "description": "Hierarchy item type: JURPERSON — legal entity, DEPARTMENT — department, STORE — store, CENTRALSTORE — central store, CENTRALOFFICE — central office, MANUFACTURE — manufacture, SALEPOINT — point of sale"
           }
         }
       },
@@ -57410,7 +58644,7 @@
           "cities": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.City, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"
+              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.City, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"
             },
             "description": "List of cities."
           }
@@ -57527,7 +58761,7 @@
           "regions": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.Region, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"
+              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.Region, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"
             },
             "description": "List of districts."
           }
@@ -58024,7 +59258,7 @@
         "additionalProperties": false,
         "description": "Price category of the order."
       },
-      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.City, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.City, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
         "title": " ",
         "required": [
           "organizationId",
@@ -58048,7 +59282,7 @@
         "additionalProperties": false,
         "description": "RMS pair wrapping - list of response items that belong to this RMS."
       },
-      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.Region, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Address.Region, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
         "title": " ",
         "required": [
           "organizationId",
@@ -58072,7 +59306,7 @@
         "additionalProperties": false,
         "description": "RMS pair wrapping - list of response items that belong to this RMS."
       },
-      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Discounts.DiscountCardTypeInfo, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Discounts.DiscountCardTypeInfo, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
         "title": " ",
         "required": [
           "organizationId",
@@ -58096,7 +59330,7 @@
         "additionalProperties": false,
         "description": "RMS pair wrapping - list of response items that belong to this RMS."
       },
-      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.ActiveCourierLocation, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.ActiveCourierLocation, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
         "title": " ",
         "required": [
           "organizationId",
@@ -58120,7 +59354,7 @@
         "additionalProperties": false,
         "description": "RMS pair wrapping - list of response items that belong to this RMS."
       },
-      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.CourierLocations, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.CourierLocations, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
         "title": " ",
         "required": [
           "organizationId",
@@ -58144,7 +59378,7 @@
         "additionalProperties": false,
         "description": "RMS pair wrapping - list of response items that belong to this RMS."
       },
-      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.Employee, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.Employee, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
         "title": " ",
         "required": [
           "organizationId",
@@ -58168,7 +59402,7 @@
         "additionalProperties": false,
         "description": "RMS pair wrapping - list of response items that belong to this RMS."
       },
-      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.EmployeeWithCheckedRole, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.EmployeeWithCheckedRole, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
         "title": " ",
         "required": [
           "organizationId",
@@ -58192,7 +59426,7 @@
         "additionalProperties": false,
         "description": "RMS pair wrapping - list of response items that belong to this RMS."
       },
-      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.OrderTypes.OrderType, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.OrderTypes.OrderType, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
         "title": " ",
         "required": [
           "organizationId",
@@ -58216,7 +59450,7 @@
         "additionalProperties": false,
         "description": "RMS pair wrapping - list of response items that belong to this RMS."
       },
-      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.StopLists.TerminalGroupStopList, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.StopLists.TerminalGroupStopList, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
         "title": " ",
         "required": [
           "organizationId",
@@ -58240,7 +59474,7 @@
         "additionalProperties": false,
         "description": "RMS pair wrapping - list of response items that belong to this RMS."
       },
-      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]": {
+      "iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]": {
         "title": " ",
         "required": [
           "organizationId",
@@ -65065,7 +66299,7 @@
           "discounts": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Discounts.DiscountCardTypeInfo, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"
+              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Discounts.DiscountCardTypeInfo, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"
             },
             "description": "List of discounts/surcharges."
           }
@@ -65171,7 +66405,7 @@
           "activeCourierLocations": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.ActiveCourierLocation, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"
+              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.ActiveCourierLocation, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"
             },
             "description": "List of courier's locations."
           }
@@ -65321,7 +66555,7 @@
           "courierLocations": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.CourierLocations, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"
+              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.CourierLocations, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"
             },
             "description": "List of drivers' coordinates broken down by organizations."
           }
@@ -65534,7 +66768,7 @@
           "employees": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.Employee, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"
+              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.Employee, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"
             },
             "description": "List of drivers."
           }
@@ -65558,7 +66792,7 @@
           "employeesWithCheckRoles": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.EmployeeWithCheckedRole, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"
+              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Employees.EmployeeWithCheckedRole, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"
             },
             "description": "List of drivers."
           }
@@ -68162,7 +69396,6 @@
       "iikoTransport.PublicApi.Contracts.NomenclatureV3.ComboSize": {
         "title": " ",
         "required": [
-          "sizeId",
           "name"
         ],
         "type": "object",
@@ -68170,7 +69403,8 @@
           "sizeId": {
             "type": "string",
             "description": "Combo size ID.\r\nCorresponds to product size IDs (Product.sizePrices[].sizeId).",
-            "format": "uuid"
+            "format": "uuid",
+            "nullable": true
           },
           "name": {
             "type": "string",
@@ -68210,15 +69444,13 @@
       },
       "iikoTransport.PublicApi.Contracts.NomenclatureV3.ComboSizePrice": {
         "title": " ",
-        "required": [
-          "comboSizeId"
-        ],
         "type": "object",
         "properties": {
           "comboSizeId": {
             "type": "string",
             "description": "Combo size ID (from ComboSize.sizeId).",
-            "format": "uuid"
+            "format": "uuid",
+            "nullable": true
           },
           "productSizeId": {
             "type": "string",
@@ -70007,7 +71239,7 @@
           "orderTypes": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.OrderTypes.OrderType, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"
+              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.OrderTypes.OrderType, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"
             },
             "description": "List of order types."
           }
@@ -72664,7 +73896,7 @@
           "terminalGroupStopLists": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.StopLists.TerminalGroupStopList, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"
+              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.StopLists.TerminalGroupStopList, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"
             },
             "description": "Set of out-of-stock lists"
           }
@@ -73900,14 +75132,14 @@
           "terminalGroups": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"
+              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"
             },
             "description": "List of terminal groups broken down by organizations."
           },
           "terminalGroupsInSleep": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.5.2, Culture=neutral, PublicKeyToken=null]]"
+              "$ref": "#/components/schemas/iikoTransport.PublicApi.Contracts.Common.RmsItemsResponseWrapper`1[[iikoTransport.PublicApi.Contracts.Terminals.TerminalGroup, iikoTransport.PublicApi.Contracts, Version=9.9.5.4, Culture=neutral, PublicKeyToken=null]]"
             },
             "description": "Terminal groups are in sleep mode because they are not active.\r\n\r\nCan be awakened by `/api/1/terminal_groups/awake` operation."
           }
@@ -74519,7 +75751,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string",
@@ -74691,7 +75923,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -74779,7 +76011,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -74875,7 +76107,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -74998,7 +76230,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string",
@@ -75058,7 +76290,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -75082,7 +76314,7 @@
           },
           "dueDate": {
             "type": "string",
-            "description": "Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset"
+            "description": "Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "employeePassToAccount": {
             "type": "string",
@@ -75090,7 +76322,7 @@
           },
           "incomingDate": {
             "type": "string",
-            "description": "Incoming document date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset"
+            "description": "Incoming document date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "incomingDocumentNumber": {
             "type": "string",
@@ -75129,7 +76361,7 @@
           },
           "paymentDate": {
             "type": "string",
-            "description": "Payment date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset"
+            "description": "Payment date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "revision": {
             "type": "integer",
@@ -75255,6 +76487,10 @@
           "dateModified": {
             "type": "string"
           },
+          "defaultStore": {
+            "type": "string",
+            "description": "Default storage identifier (GUID)"
+          },
           "deleted": {
             "type": "boolean"
           },
@@ -75263,6 +76499,14 @@
           },
           "dueDate": {
             "type": "string"
+          },
+          "incomingDocumentNumber": {
+            "type": "string",
+            "description": "Incoming external document number"
+          },
+          "invoice": {
+            "type": "string",
+            "description": "Invoice number"
           },
           "isEditable": {
             "type": "boolean"
@@ -75284,11 +76528,19 @@
             "type": "integer",
             "description": "Document revision — a monotonically increasing version number that grows on every change. Read-only: not accepted in requests. In the list response it appears only when changed documents (revision) or full details (returnFullDetails) are requested"
           },
+          "status": {
+            "type": "string",
+            "description": "Document status (NEW — not processed, PROCESSED — processed, DELETED — deleted)"
+          },
           "sum": {
             "type": "number"
           },
           "sumWithoutVat": {
             "type": "number"
+          },
+          "transportInvoiceNumber": {
+            "type": "string",
+            "description": "Transport invoice number"
           },
           "userCreated": {
             "type": "string"
@@ -75322,7 +76574,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "defaultStore": {
             "type": "string",
@@ -75338,7 +76590,7 @@
           },
           "dueDate": {
             "type": "string",
-            "description": "Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset"
+            "description": "Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "employeePassToAccount": {
             "type": "string",
@@ -75346,7 +76598,7 @@
           },
           "incomingDate": {
             "type": "string",
-            "description": "Incoming document date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset"
+            "description": "Incoming document date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "incomingDocumentNumber": {
             "type": "string",
@@ -75572,7 +76824,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "defaultStore": {
             "type": "string",
@@ -75726,7 +76978,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -75822,7 +77074,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -75934,7 +77186,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "defaultStore": {
             "type": "string",
@@ -76050,7 +77302,7 @@
           },
           "contractDate": {
             "type": "string",
-            "description": "Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm)"
+            "description": "Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD)"
           },
           "contractNumber": {
             "type": "string",
@@ -76062,14 +77314,14 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm)"
+            "description": "Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm or YYYY-MM-DD)"
           },
           "documentId": {
             "type": "string"
           },
           "dueDate": {
             "type": "string",
-            "description": "Payment due date"
+            "description": "Payment due date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD)"
           },
           "employeePassToAccount": {
             "type": "string",
@@ -76077,7 +77329,7 @@
           },
           "incomingDate": {
             "type": "string",
-            "description": "Incoming document date (YYYY-MM-DD)"
+            "description": "Incoming document date (YYYY-MM-DD or ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm)"
           },
           "incomingDocumentNumber": {
             "type": "string",
@@ -76180,7 +77432,7 @@
           },
           "contractDate": {
             "type": "string",
-            "description": "Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm)"
+            "description": "Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD)"
           },
           "contractNumber": {
             "type": "string",
@@ -76192,7 +77444,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm)"
+            "description": "Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm or YYYY-MM-DD)"
           },
           "dateCreated": {
             "type": "string",
@@ -76208,7 +77460,7 @@
           },
           "dueDate": {
             "type": "string",
-            "description": "Payment due date"
+            "description": "Payment due date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD)"
           },
           "employeePassToAccount": {
             "type": "string",
@@ -76216,7 +77468,7 @@
           },
           "incomingDate": {
             "type": "string",
-            "description": "Incoming document date (YYYY-MM-DD)"
+            "description": "Incoming document date (YYYY-MM-DD or ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm)"
           },
           "incomingDocumentNumber": {
             "type": "string",
@@ -76289,7 +77541,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm)"
+            "description": "Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm or YYYY-MM-DD)"
           },
           "dateCreated": {
             "type": "string",
@@ -76309,7 +77561,7 @@
           },
           "dueDate": {
             "type": "string",
-            "description": "Payment due date"
+            "description": "Payment due date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD)"
           },
           "isEditable": {
             "type": "boolean",
@@ -76385,7 +77637,7 @@
           },
           "contractDate": {
             "type": "string",
-            "description": "Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm)"
+            "description": "Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD)"
           },
           "contractNumber": {
             "type": "string",
@@ -76397,7 +77649,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm)"
+            "description": "Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm or YYYY-MM-DD)"
           },
           "documentId": {
             "type": "string",
@@ -76405,7 +77657,7 @@
           },
           "dueDate": {
             "type": "string",
-            "description": "Payment due date"
+            "description": "Payment due date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD)"
           },
           "employeePassToAccount": {
             "type": "string",
@@ -76413,7 +77665,7 @@
           },
           "incomingDate": {
             "type": "string",
-            "description": "Incoming document date (YYYY-MM-DD)"
+            "description": "Incoming document date (YYYY-MM-DD or ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm)"
           },
           "incomingDocumentNumber": {
             "type": "string",
@@ -78196,6 +79448,28 @@
         }
       },
       "internal_entities_place_type.Filter": {
+        "title": " ",
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "description": "Field name for filtering"
+          },
+          "op": {
+            "type": "string",
+            "description": "Comparison operator: \"eq\" (equal), \"ne\" (not equal), \"gt\" (greater than), \"gte\" (greater than or equal), \"lt\" (less than), \"lte\" (less than or equal), \"in\" (value in list — uses values[]), \"nin\" (value not in list — uses values[]), \"like\" (case-insensitive substring), \"blank\" (null or empty string), \"notblank\" (not null and not empty string)"
+          },
+          "value": {
+            "description": "Scalar value for filtering (used with eq, ne, gt, gte, lt, lte, like)"
+          },
+          "values": {
+            "type": "array",
+            "items": { },
+            "description": "Array of values for multi-value filtering (used with \"in\", \"nin\")"
+          }
+        }
+      },
+      "internal_entities_price_category.Filter": {
         "title": " ",
         "type": "object",
         "properties": {
@@ -80554,7 +81828,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string"
@@ -80613,7 +81887,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string"
@@ -80691,7 +81965,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -80764,7 +82038,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -80837,7 +82111,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -80918,7 +82192,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -81026,7 +82300,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string",
@@ -81088,7 +82362,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string",
@@ -81545,7 +82819,7 @@
           },
           "returnFullDetails": {
             "type": "boolean",
-            "description": "Return full document details: when true, document items and the document revision are added to every list element. Defaults to false — only document headers are returned"
+            "description": "Return full document details: when true, document items, the document revision and the header fields available for this document type (for example, status, defaultStore, invoice, incomingDocumentNumber, transportInvoiceNumber) are added to every list element. Defaults to false — only document headers are returned"
           },
           "revision": {
             "type": "integer",
@@ -82807,7 +84081,6 @@
         "title": " ",
         "required": [
           "amountUnitId",
-          "code",
           "name",
           "type"
         ],
@@ -82869,7 +84142,7 @@
           },
           "code": {
             "type": "string",
-            "description": "Product code: 0–8 digits. Used for quick search on the order editing screen. Required when creating or updating a product"
+            "description": "Product code: 0–8 digits. Used for quick search on the order editing screen. Optional: if omitted or empty on create, the code is assigned automatically; on update the current code is kept. A provided value replaces the current code"
           },
           "coldLossPercent": {
             "type": "number",
@@ -82912,11 +84185,6 @@
               "$ref": "#/components/schemas/NomenclatureProductCustomCategory"
             },
             "description": "Custom nomenclature categories. Empty array or null - no categories set"
-          },
-          "defaultContainerId": {
-            "type": "string",
-            "description": "UUID of the default container. The list of values can be retrieved via the \"Get a list of containers\" method in the \"Directories\" category",
-            "format": "uuid"
           },
           "defaultCourse": {
             "type": "integer",
@@ -83113,7 +84381,7 @@
             "items": {
               "$ref": "#/components/schemas/NomenclatureProductNutritionValue"
             },
-            "description": "Nutrition values by organization (structural unit) and dish size"
+            "description": "Nutrition values by organization (structural unit) and dish size. Passing the array replaces the whole set; if the field is omitted, the values are not changed. An empty array is rejected with error 400. The set cannot contain two entries with the same organizationIds and productSizeId"
           },
           "outerEconomicActivityNomenclatureCode": {
             "type": "string",
@@ -83713,11 +84981,6 @@
             },
             "description": "Custom nomenclature categories. Empty array or null - no categories set"
           },
-          "defaultContainerId": {
-            "type": "string",
-            "description": "UUID of the default container. The list of values can be retrieved via the \"Get a list of containers\" method in the \"Directories\" category",
-            "format": "uuid"
-          },
           "defaultCourse": {
             "type": "integer",
             "description": "Default serving course. null - not set; 0 - VIP course; otherwise - course number"
@@ -83952,7 +85215,7 @@
             "items": {
               "$ref": "#/components/schemas/NomenclatureProductNutritionValue"
             },
-            "description": "Nutrition values by organization (structural unit) and dish size"
+            "description": "Nutrition values by organization (structural unit) and dish size. Passing the array replaces the whole set; if the field is omitted, the values are not changed. An empty array is rejected with error 400. The set cannot contain two entries with the same organizationIds and productSizeId"
           },
           "outerEconomicActivityNomenclatureCode": {
             "type": "string",
@@ -84225,7 +85488,6 @@
         "title": " ",
         "required": [
           "amountUnitId",
-          "code",
           "name",
           "productId",
           "type"
@@ -84288,7 +85550,7 @@
           },
           "code": {
             "type": "string",
-            "description": "Product code: 0–8 digits. Used for quick search on the order editing screen. Required when creating or updating a product"
+            "description": "Product code: 0–8 digits. Used for quick search on the order editing screen. Optional: if omitted or empty on create, the code is assigned automatically; on update the current code is kept. A provided value replaces the current code"
           },
           "coldLossPercent": {
             "type": "number",
@@ -84331,11 +85593,6 @@
               "$ref": "#/components/schemas/NomenclatureProductCustomCategory"
             },
             "description": "Custom nomenclature categories. Empty array or null - no categories set"
-          },
-          "defaultContainerId": {
-            "type": "string",
-            "description": "UUID of the default container. The list of values can be retrieved via the \"Get a list of containers\" method in the \"Directories\" category",
-            "format": "uuid"
           },
           "defaultCourse": {
             "type": "integer",
@@ -84532,7 +85789,7 @@
             "items": {
               "$ref": "#/components/schemas/NomenclatureProductNutritionValue"
             },
-            "description": "Nutrition values by organization (structural unit) and dish size"
+            "description": "Nutrition values by organization (structural unit) and dish size. Passing the array replaces the whole set; if the field is omitted, the values are not changed. An empty array is rejected with error 400. The set cannot contain two entries with the same organizationIds and productSizeId"
           },
           "outerEconomicActivityNomenclatureCode": {
             "type": "string",
@@ -85041,7 +86298,7 @@
           },
           "savedInIiko": {
             "type": "boolean",
-            "description": "Flag indicating that the order is saved in iiko",
+            "description": "Flag indicating that the order is saved",
             "x-nullable": true
           },
           "storeConfigurationId": {
@@ -85360,6 +86617,10 @@
             "type": "integer",
             "description": "Numeric organization identifier in CRM; null if it is not set"
           },
+          "departmentId": {
+            "type": "string",
+            "description": "Internal RMS node identifier (department_id); read-only, for matching only, not accepted in requests"
+          },
           "iikoUid": {
             "type": "string",
             "description": "Organization identifier in RMS; null if it is not set"
@@ -85374,7 +86635,7 @@
           },
           "organizationId": {
             "type": "string",
-            "description": "UOC organization identifier"
+            "description": "UOC organization identifier (cloud GUID); the same as id from /api/1/organizations and accepted by documents and stock methods; null if the organization mapping is not found"
           },
           "parentId": {
             "type": "string",
@@ -85417,6 +86678,10 @@
             "type": "integer",
             "description": "Numeric organization identifier in CRM; null if it is not set"
           },
+          "departmentId": {
+            "type": "string",
+            "description": "Internal RMS node identifier (department_id); read-only, for matching only, not accepted in requests"
+          },
           "iikoUid": {
             "type": "string",
             "description": "Organization identifier in RMS; null if it is not set"
@@ -85431,7 +86696,7 @@
           },
           "organizationId": {
             "type": "string",
-            "description": "UOC organization identifier"
+            "description": "UOC organization identifier (cloud GUID); the same as id from /api/1/organizations and accepted by documents and stock methods; null if the organization mapping is not found"
           },
           "parentId": {
             "type": "string",
@@ -85526,7 +86791,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -85546,7 +86811,7 @@
           },
           "dueDate": {
             "type": "string",
-            "description": "Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset"
+            "description": "Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "expenseAccount": {
             "type": "string",
@@ -85577,7 +86842,7 @@
           },
           "paymentDate": {
             "type": "string",
-            "description": "Payment date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset"
+            "description": "Payment date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "revenueAccount": {
             "type": "string",
@@ -85762,7 +87027,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "defaultStore": {
             "type": "string",
@@ -85774,7 +87039,7 @@
           },
           "dueDate": {
             "type": "string",
-            "description": "Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset"
+            "description": "Payment due date (ISO 8601). In v1 a time zone offset is allowed; in v2 the organization's local time is used without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "expenseAccount": {
             "type": "string",
@@ -85956,7 +87221,7 @@
           },
           "contractDate": {
             "type": "string",
-            "description": "Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm)"
+            "description": "Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD)"
           },
           "contractNumber": {
             "type": "string",
@@ -85968,14 +87233,14 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm)"
+            "description": "Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm or YYYY-MM-DD)"
           },
           "documentId": {
             "type": "string"
           },
           "dueDate": {
             "type": "string",
-            "description": "Payment due date"
+            "description": "Payment due date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD)"
           },
           "isAutomatic": {
             "type": "boolean",
@@ -86074,7 +87339,7 @@
           },
           "contractDate": {
             "type": "string",
-            "description": "Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm)"
+            "description": "Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD)"
           },
           "contractNumber": {
             "type": "string",
@@ -86086,7 +87351,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm)"
+            "description": "Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm or YYYY-MM-DD)"
           },
           "dateCreated": {
             "type": "string",
@@ -86102,7 +87367,7 @@
           },
           "dueDate": {
             "type": "string",
-            "description": "Payment due date"
+            "description": "Payment due date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD)"
           },
           "isAutomatic": {
             "type": "boolean",
@@ -86167,7 +87432,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm)"
+            "description": "Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm or YYYY-MM-DD)"
           },
           "dateCreated": {
             "type": "string",
@@ -86187,7 +87452,7 @@
           },
           "dueDate": {
             "type": "string",
-            "description": "Payment due date"
+            "description": "Payment due date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD)"
           },
           "isEditable": {
             "type": "boolean",
@@ -86263,7 +87528,7 @@
           },
           "contractDate": {
             "type": "string",
-            "description": "Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm)"
+            "description": "Contract date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD)"
           },
           "contractNumber": {
             "type": "string",
@@ -86275,7 +87540,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm)"
+            "description": "Document date and time (ISO 8601 YYYY-MM-DDThh:mm:ss.sss±hh:mm or YYYY-MM-DD)"
           },
           "documentId": {
             "type": "string",
@@ -86283,7 +87548,7 @@
           },
           "dueDate": {
             "type": "string",
-            "description": "Payment due date"
+            "description": "Payment due date (ISO 8601 YYYY-MM-DDThh:mm:ss±hh:mm or YYYY-MM-DD)"
           },
           "isAutomatic": {
             "type": "boolean",
@@ -86519,7 +87784,7 @@
           },
           "paymentDate": {
             "type": "string",
-            "description": "Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           }
         }
       },
@@ -86557,7 +87822,7 @@
           },
           "paymentDate": {
             "type": "string",
-            "description": "Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           }
         }
       },
@@ -86840,6 +88105,131 @@
             "type": "string",
             "description": "UUID of the product to retrieve the assembly chart for",
             "format": "uuid"
+          }
+        }
+      },
+      "PriceCategory": {
+        "title": " ",
+        "type": "object",
+        "properties": {
+          "assignableManually": {
+            "type": "boolean",
+            "description": "Whether the category can be assigned manually in iikoFront"
+          },
+          "code": {
+            "type": "string",
+            "description": "Code of the directory entry"
+          },
+          "id": {
+            "type": "string",
+            "description": "UUID of the directory entry",
+            "format": "uuid"
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "description": "Whether the directory entry is deleted"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the directory entry"
+          },
+          "pricingStrategy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PriceCategoryPricingStrategy"
+              }
+            ],
+            "description": "Default pricing strategy"
+          },
+          "revision": {
+            "type": "integer",
+            "description": "Record revision for incremental synchronization"
+          }
+        }
+      },
+      "PriceCategoryListRequest": {
+        "title": " ",
+        "type": "object",
+        "properties": {
+          "filters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/internal_entities_price_category.Filter"
+            },
+            "description": "Request filters. All filters are applied simultaneously (AND). See the method description for the list of supported filter fields"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of records in the response. Allowed values: 1 to 1000"
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Number of records to skip from the beginning of the list (0-based). Use together with limit for pagination"
+          }
+        }
+      },
+      "PriceCategoryListResponse": {
+        "title": " ",
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PriceCategory"
+            },
+            "description": "List of directory entries"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of records in the response. Allowed values: 1 to 1000"
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Number of records to skip from the beginning of the list (0-based). Use together with limit for pagination"
+          },
+          "totalCount": {
+            "type": "integer",
+            "description": "Total number of directory entries"
+          }
+        }
+      },
+      "PriceCategoryPricingStrategy": {
+        "title": " ",
+        "type": "object",
+        "properties": {
+          "delta": {
+            "type": "number",
+            "description": "Absolute price change (for ABSOLUTE_VALUE and ROUNDING_ABSOLUTE_VALUE strategies)"
+          },
+          "percent": {
+            "type": "number",
+            "description": "Percentage price change (for PERCENT and ROUNDING_PERCENT strategies)"
+          },
+          "roundRule": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PriceCategoryRoundRule"
+              }
+            ],
+            "description": "Price rounding rule"
+          },
+          "type": {
+            "type": "string",
+            "description": "Pricing strategy type: ABSOLUTE_VALUE, PERCENT, ROUNDING_ABSOLUTE_VALUE, ROUNDING_PERCENT"
+          }
+        }
+      },
+      "PriceCategoryRoundRule": {
+        "title": " ",
+        "type": "object",
+        "properties": {
+          "precision": {
+            "type": "number",
+            "description": "Rounding precision"
+          },
+          "roundMode": {
+            "type": "string",
+            "description": "Rounding mode: UP, DOWN, MATH"
           }
         }
       },
@@ -87250,7 +88640,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string"
@@ -87309,7 +88699,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string"
@@ -87395,7 +88785,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -87468,7 +88858,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -87541,7 +88931,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -87622,7 +89012,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -87730,7 +89120,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string",
@@ -87792,7 +89182,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string",
@@ -88352,7 +89742,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "defaultStore": {
             "type": "string",
@@ -88478,7 +89868,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -88558,7 +89948,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -88665,7 +90055,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "defaultStore": {
             "type": "string",
@@ -88778,7 +90168,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "defaultStore": {
             "type": "string",
@@ -89078,7 +90468,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "defaultStore": {
             "type": "string",
@@ -89242,7 +90632,7 @@
           },
           "paymentDate": {
             "type": "string",
-            "description": "Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           }
         }
       },
@@ -89276,7 +90666,7 @@
           },
           "paymentDate": {
             "type": "string",
-            "description": "Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Payment date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           }
         }
       },
@@ -89332,6 +90722,86 @@
             "type": "string",
             "description": "Short name of the workflow",
             "x-nullable": true
+          }
+        }
+      },
+      "SlidingAvgCostItem": {
+        "title": " ",
+        "type": "object",
+        "properties": {
+          "costPrice": {
+            "type": "number",
+            "description": "Sliding weighted average cost per product unit"
+          },
+          "isEvaluative": {
+            "type": "boolean",
+            "description": "true — the value is evaluative (estimated purchase price); false — the cost is calculated from product movements"
+          },
+          "productId": {
+            "type": "string",
+            "description": "Product identifier (GUID)",
+            "format": "uuid"
+          }
+        }
+      },
+      "SlidingAvgCostListRequest": {
+        "title": " ",
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Accounting date of the calculation in ISO 8601 format (date-time or calendar date). The cost is returned excluding receipts posted on this date",
+            "format": "date-time"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of products per page from 1 to 1000; default 50"
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Number of products to skip; non-negative; default 0"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Organization identifier (GUID); must be within the API key scope",
+            "format": "uuid"
+          },
+          "productIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Product identifiers (GUID); if omitted — all products"
+          },
+          "storeIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Store identifiers (GUID) to aggregate over; if omitted — all organization stores, weighted by stock balances"
+          },
+          "useEstimatedPurchasePrices": {
+            "type": "boolean",
+            "description": "Take the estimated purchase price into account for products without any receipts; default false — such products are not returned"
+          }
+        }
+      },
+      "SlidingAvgCostListResponse": {
+        "title": " ",
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SlidingAvgCostItem"
+            },
+            "description": "Cost per product"
+          },
+          "totalCount": {
+            "type": "integer",
+            "description": "Total number of products before pagination"
           }
         }
       },
@@ -89435,6 +90905,11 @@
           "balanceAt": {
             "type": "string",
             "description": "Balance calculation moment in RFC 3339 format; timezone offset is optional (UTC when absent); returned unchanged in the response"
+          },
+          "excludedDocumentId": {
+            "type": "string",
+            "description": "Identifier of a stock document (GUID) whose quantity contribution is excluded from the balances; when absent — regular balances at balanceAt",
+            "format": "uuid"
           },
           "limit": {
             "type": "integer",
@@ -90059,7 +91534,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string"
@@ -90157,7 +91632,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -90343,7 +91818,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string",
@@ -90906,7 +92381,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string"
@@ -91004,7 +92479,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -91190,7 +92665,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string",
@@ -91550,7 +93025,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string",
@@ -91610,7 +93085,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string",
@@ -91697,7 +93172,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -91770,7 +93245,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "dateCreated": {
             "type": "string",
@@ -92002,7 +93477,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string",
@@ -92064,7 +93539,7 @@
           },
           "date": {
             "type": "string",
-            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset"
+            "description": "Document date and time (ISO 8601). In v1 a time zone offset is allowed; in v2 the value is passed in the organization's local time without an offset. A date without time (YYYY-MM-DD) is also accepted"
           },
           "documentId": {
             "type": "string",
@@ -92285,7 +93760,7 @@
     },
     {
       "name": "Inventory.TransformationDocument",
-      "description": "A transformation document is a document used by a restaurant to record the production of a specific product from a set of explicitly specified ingredients. This is the document known in iiko as a Substitution Record.\nOnce processed, the ingredients are written off from the source storage and the finished product is credited to the destination storage. Storages can be the same.\nThe key difference from a production document: all ingredients are listed explicitly (rather than being taken from a recipe card automatically). No financial fields.\n",
+      "description": "A transformation document is a document used by a restaurant to record the production of a specific product from a set of explicitly specified ingredients.\nOnce processed, the ingredients are written off from the source storage and the finished product is credited to the destination storage. Storages can be the same.\nThe key difference from a production document: all ingredients are listed explicitly (rather than being taken from a recipe card automatically). No financial fields.\n",
       "x-displayName": "Transformation Documents"
     },
     {

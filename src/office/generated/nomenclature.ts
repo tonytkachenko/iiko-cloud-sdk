@@ -77,6 +77,8 @@ import type {
   NomenclaturePayInOutTypeListV1Response,
   NomenclaturePlaceTypeListV1Params,
   NomenclaturePlaceTypeListV1Response,
+  NomenclaturePriceCategoryListV1Params,
+  NomenclaturePriceCategoryListV1Response,
   NomenclatureProducerListV1Params,
   NomenclatureProducerListV1Response,
   NomenclatureProductCreateV2Params,
@@ -288,6 +290,12 @@ export function createNomenclatureResource(t: Transport) {
        */
       listV1: (body: NomenclaturePlaceTypeListV1Params = {}, init?: CallOptions): Promise<NomenclaturePlaceTypeListV1Response> =>
         t.call("/api/nomenclature/v1/place-type/list", body, init),
+    },
+    priceCategory: {
+      /** Get a list of counterparty price categories
+       */
+      listV1: (body: NomenclaturePriceCategoryListV1Params = {}, init?: CallOptions): Promise<NomenclaturePriceCategoryListV1Response> =>
+        t.call("/api/nomenclature/v1/price-category/list", body, init),
     },
     producer: {
       /** Get a list of producers

@@ -38,6 +38,25 @@ describe("response types", () => {
     expectTypeOf<Item>().toHaveProperty("ingredients");
   });
 
+  it("exposes the new inventory, nomenclature and payment responses", () => {
+    expectTypeOf<ResponseOf<"/api/inventory/v1/costings/sliding_avg/list">>().toHaveProperty(
+      "items",
+    );
+    expectTypeOf<ResponseOf<"/api/inventory/v1/department-un-code/list">>().toHaveProperty("items");
+    expectTypeOf<ResponseOf<"/api/inventory/v1/hierarchy/get">>().toHaveProperty("items");
+    expectTypeOf<
+      ResponseOf<"/api/inventory/v1/incoming_invoice/modify/cancel_payment">
+    >().toHaveProperty("cancelledCount");
+    expectTypeOf<ResponseOf<"/api/nomenclature/v1/price-category/list">>().toHaveProperty("items");
+  });
+
+  it("exposes the fields added to existing responses", () => {
+    type Invoice = ResponseOf<"/api/inventory/v1/incoming_invoice/list">[number];
+    type Payment = ResponseOf<"/api/inventory/v1/incoming_invoice/modify/add_payment">;
+    expectTypeOf<Invoice>().toHaveProperty("status");
+    expectTypeOf<Payment>().toHaveProperty("departmentId");
+  });
+
   it("is void for the one operation documented with an empty 200", () => {
     expectTypeOf<ResponseOf<"/api/1/deliveries/update_tracking_link">>().toEqualTypeOf<void>();
   });

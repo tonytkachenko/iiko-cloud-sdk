@@ -250,6 +250,8 @@ type  InventoryConceptionsListV1Params
 type  InventoryConceptionsListV1Response
 type  InventoryCostingsCalculateV2Params
 type  InventoryCostingsCalculateV2Response
+type  InventoryCostingsSlidingAvgListV1Params
+type  InventoryCostingsSlidingAvgListV1Response
 type  InventoryCounteragentsCreateV1Params
 type  InventoryCounteragentsCreateV1Response
 type  InventoryCounteragentsGetV1Params
@@ -266,6 +268,8 @@ type  InventoryCounteragentsPricelistUpdateV1Params
 type  InventoryCounteragentsPricelistUpdateV1Response
 type  InventoryCounteragentsUpdateV1Params
 type  InventoryCounteragentsUpdateV1Response
+type  InventoryDepartmentUnCodeListV1Params
+type  InventoryDepartmentUnCodeListV1Response
 type  InventoryDisassembleDocumentCreateV2Params
 type  InventoryDisassembleDocumentCreateV2Response
 type  InventoryDisassembleDocumentDeleteV2Params
@@ -282,6 +286,8 @@ type  InventoryDisassembleDocumentUnpostV1Params
 type  InventoryDisassembleDocumentUnpostV1Response
 type  InventoryDisassembleDocumentUpdateV2Params
 type  InventoryDisassembleDocumentUpdateV2Response
+type  InventoryHierarchyGetV1Params
+type  InventoryHierarchyGetV1Response
 type  InventoryIncomingInventoryCreateV1Params
 type  InventoryIncomingInventoryCreateV1Response
 type  InventoryIncomingInventoryCreateV2Params
@@ -326,6 +332,10 @@ type  InventoryIncomingInvoiceModifyAddPaymentV1Params
 type  InventoryIncomingInvoiceModifyAddPaymentV1Response
 type  InventoryIncomingInvoiceModifyAddPaymentV2Params
 type  InventoryIncomingInvoiceModifyAddPaymentV2Response
+type  InventoryIncomingInvoiceModifyCancelPaymentV1Params
+type  InventoryIncomingInvoiceModifyCancelPaymentV1Response
+type  InventoryIncomingInvoiceModifyCancelPaymentV2Params
+type  InventoryIncomingInvoiceModifyCancelPaymentV2Response
 type  InventoryIncomingInvoicePatchSetPaymentDateV1Params
 type  InventoryIncomingInvoicePatchSetPaymentDateV1Response
 type  InventoryIncomingInvoicePatchSetPaymentDateV2Params
@@ -693,6 +703,8 @@ type  NomenclaturePayInOutTypeListV1Params
 type  NomenclaturePayInOutTypeListV1Response
 type  NomenclaturePlaceTypeListV1Params
 type  NomenclaturePlaceTypeListV1Response
+type  NomenclaturePriceCategoryListV1Params
+type  NomenclaturePriceCategoryListV1Response
 type  NomenclatureProducerListV1Params
 type  NomenclatureProducerListV1Response
 type  NomenclatureProductCreateV2Params
