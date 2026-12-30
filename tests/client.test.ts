@@ -177,6 +177,19 @@ describe("config", () => {
     expect(() => createIikoClient({ ...valid, retryBaseMs: 0 })).toThrow(TypeError);
   });
 
+  it("validates retry bounds and deadline", () => {
+    expect(() => createIikoClient({ ...valid, retries: 11 })).toThrow(TypeError);
+    expect(() => createIikoClient({ ...valid, retryMaxDelayMs: 0 })).toThrow(TypeError);
+    expect(() => createIikoClient({ ...valid, retryMaxDelayMs: 300_001 })).toThrow(TypeError);
+    expect(() =>
+      createIikoClient({ ...valid, retryBaseMs: 2_000, retryMaxDelayMs: 1_000 }),
+    ).toThrow(TypeError);
+    expect(() => createIikoClient({ ...valid, deadlineMs: 0 })).toThrow(TypeError);
+    expect(() => createIikoClient({ ...valid, deadlineMs: -1 })).toThrow(TypeError);
+    expect(() => createIikoClient({ ...valid, deadlineMs: 3_600_001 })).toThrow(TypeError);
+    expect(() => createIikoClient({ ...valid, deadlineMs: Number.NaN })).toThrow(TypeError);
+  });
+
   it("rejects a baseUrl with a query string", () => {
     expect(() => createIikoClient({ ...valid, baseUrl: "https://proxy.test/?key=x" })).toThrow(
       /query/,
@@ -204,6 +217,8 @@ describe("config", () => {
     expect(config.timeoutSec).toBe(15);
     expect(config.retries).toBe(3);
     expect(config.retryBaseMs).toBe(1000);
+    expect(config.retryMaxDelayMs).toBe(30_000);
+    expect(config.deadlineMs).toBeUndefined();
     expect(config.debug).toBe(false);
     expect(config.userAgent).toBe(`iiko-cloud-sdk/${pkg.version}`);
   });

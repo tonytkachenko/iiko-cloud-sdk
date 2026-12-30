@@ -18,6 +18,10 @@ export interface IikoClientOptions {
   retries?: number;
   /** First retry delay in ms, doubled each time. Defaults to 1000. */
   retryBaseMs?: number;
+  /** Maximum delay between retries in ms. Defaults to 30000. */
+  retryMaxDelayMs?: number;
+  /** Overall request deadline in ms, including token fetch, retries and backoff. */
+  deadlineMs?: number;
   /** Receives sanitized request metadata. Logging is off by default. */
   logger?: ILogger;
   /** Custom fetch implementation for tests or proxies. */
@@ -35,9 +39,10 @@ export interface IikoClientOptions {
 }
 
 export interface ResolvedConfig extends Required<
-  Omit<IikoClientOptions, "onAttempt" | "redaction">
+  Omit<IikoClientOptions, "onAttempt" | "redaction" | "deadlineMs">
 > {
   redaction: Required<RedactionOptions>;
+  deadlineMs?: number;
   onAttempt?: (event: AttemptEvent) => void;
 }
 
@@ -45,6 +50,10 @@ export const DEFAULT_BASE_URL = "https://api-ru.iiko.services";
 export const DEFAULT_TIMEOUT_SEC = 15;
 export const DEFAULT_RETRIES = 3;
 export const DEFAULT_RETRY_BASE_MS = 1000;
+export const DEFAULT_RETRY_MAX_DELAY_MS = 30_000;
+export const MAX_RETRIES = 10;
+export const MAX_RETRY_DELAY_MS = 300_000;
+export const MAX_DEADLINE_MS = 3_600_000;
 export const DEFAULT_USER_AGENT = `iiko-cloud-sdk/${pkg.version}`;
 
 function required(options: IikoClientOptions, key: "appId" | "clientSecret" | "apiKey"): string {
@@ -77,13 +86,36 @@ export function resolveConfig(options: IikoClientOptions): ResolvedConfig {
   }
 
   const retries = options.retries ?? DEFAULT_RETRIES;
-  if (!Number.isInteger(retries) || retries < 0) {
-    throw new TypeError('iiko: option "retries" must be a non-negative integer');
+  if (!Number.isInteger(retries) || retries < 0 || retries > MAX_RETRIES) {
+    throw new TypeError(`iiko: option "retries" must be an integer between 0 and ${MAX_RETRIES}`);
+  }
+
+  const retryMaxDelayMs = options.retryMaxDelayMs ?? DEFAULT_RETRY_MAX_DELAY_MS;
+  if (
+    !Number.isFinite(retryMaxDelayMs) ||
+    retryMaxDelayMs <= 0 ||
+    retryMaxDelayMs > MAX_RETRY_DELAY_MS
+  ) {
+    throw new TypeError(
+      `iiko: option "retryMaxDelayMs" must be a positive number no greater than ${MAX_RETRY_DELAY_MS}`,
+    );
   }
 
   const retryBaseMs = options.retryBaseMs ?? DEFAULT_RETRY_BASE_MS;
   if (!Number.isFinite(retryBaseMs) || retryBaseMs <= 0) {
     throw new TypeError('iiko: option "retryBaseMs" must be a positive number');
+  }
+  if (retryBaseMs > retryMaxDelayMs) {
+    throw new TypeError('iiko: option "retryBaseMs" must not be greater than "retryMaxDelayMs"');
+  }
+
+  const deadlineMs = options.deadlineMs;
+  if (deadlineMs !== undefined) {
+    if (!Number.isFinite(deadlineMs) || deadlineMs <= 0 || deadlineMs > MAX_DEADLINE_MS) {
+      throw new TypeError(
+        `iiko: option "deadlineMs" must be a positive number no greater than ${MAX_DEADLINE_MS}`,
+      );
+    }
   }
 
   const redaction = options.redaction;
@@ -102,6 +134,8 @@ export function resolveConfig(options: IikoClientOptions): ResolvedConfig {
     timeoutSec,
     retries,
     retryBaseMs,
+    retryMaxDelayMs,
+    deadlineMs,
     logger: options.logger ?? noopLogger,
     fetch: options.fetch ?? globalThis.fetch,
     debug: options.debug ?? false,

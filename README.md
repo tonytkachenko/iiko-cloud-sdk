@@ -67,8 +67,10 @@ try {
 | `appId`, `clientSecret`, `apiKey` | required | iiko app credentials and the organization API key |
 | `baseUrl` | `https://api-ru.iiko.services` | HTTP(S) API host; a query string is rejected |
 | `timeoutSec` | `15` | Positive integer seconds, sent as the `Timeout` header; the client waits five seconds longer |
-| `retries` | `3` | Retries for HTTP 429 only |
-| `retryBaseMs` | `1000` | First backoff delay; doubled with jitter |
+| `retries` | `3` | Retries for HTTP 429 only; integer from 0 to 10 |
+| `retryBaseMs` | `1000` | First backoff delay; doubled with jitter, must not exceed `retryMaxDelayMs` |
+| `retryMaxDelayMs` | `30000` | Maximum retry delay in ms (up to `300000`); a larger `Retry-After` stops retrying |
+| `deadlineMs` | — | Overall deadline in ms (up to `3600000`) for token fetch, retries and backoff; `CallOptions.deadlineMs` overrides it per call |
 | `fetch` | global `fetch` | Custom fetch for tests or proxies |
 | `logger`, `debug` | off, `false` | Debug logging; bodies are redacted for credentials and PII |
 | `redaction` | `{ pii: true }` | Redact PII in bodies, logs and error messages; disabling requires `{ pii: false }` |
@@ -107,7 +109,9 @@ optional; pass at least one parameter, such as `["Name"]`.
 - 5xx, network errors and timeouts are never retried: the operation may have run.
 - 401, 402 and 423 invalidate the token and replay once; 403 does not replay. An auth error from
   the token endpoint is not replayed.
-- Aborting the caller's signal cancels a pending 429 backoff immediately.
+- `Retry-After` above `retryMaxDelayMs` or the remaining `deadlineMs` is not slept through; the 429 error is returned with `retryAfterMs`.
+- `deadlineMs` is one budget for token fetch, all attempts and backoff. Expiry throws `IikoTimeoutError` with `outcome: "unknown"`; a per-call `deadlineMs` overrides the client value.
+- Aborting the caller's signal cancels a pending 429 backoff and token wait immediately; a shared token request is cancelled only when its last waiter aborts.
 - Timeouts use iiko's `Timeout` header; the client gives up five seconds later.
 
 ## Commands
