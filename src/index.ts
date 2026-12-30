@@ -10,6 +10,8 @@ export type { CommandStatus, WaitOptions } from "./extensions/commands.js";
 
 export { fromIikoDateUtc, toIikoDateUtc } from "./core/dates.js";
 
+export type { IikoRequestOutcome } from "./core/errors.js";
+
 export {
   IikoError,
   IikoApiError,

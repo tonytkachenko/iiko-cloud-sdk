@@ -120,6 +120,9 @@ export class Transport {
         endpoint: "/api/v2/access_token",
         method: "POST",
         responseBody: body,
+        attempt: 0,
+        retryable: false,
+        outcome: "rejected",
         redaction: this.#config.redaction,
         includeErrorBodies: this.#config.includeErrorBodies,
       });
@@ -208,6 +211,7 @@ export class Transport {
           endpoint: path,
           method: "POST",
           requestBody: body,
+          attempt,
           redaction: this.#config.redaction,
           includeErrorBodies: this.#config.includeErrorBodies,
         });
@@ -217,6 +221,9 @@ export class Transport {
           status: response.status,
           endpoint: path,
           method: "POST",
+          attempt,
+          retryable: false,
+          outcome: "unknown",
         });
       }
       if (this.#config.debug) {
@@ -242,6 +249,9 @@ export class Transport {
               endpoint: path,
               method: "POST",
               requestBody: body,
+              attempt,
+              retryable: false,
+              outcome: "unknown",
               redaction: this.#config.redaction,
               includeErrorBodies: this.#config.includeErrorBodies,
               cause: error,
@@ -255,6 +265,9 @@ export class Transport {
         endpoint: path,
         method: "POST",
         requestBody: body,
+        attempt,
+        retryable: false,
+        outcome: "unknown",
         redaction: this.#config.redaction,
         includeErrorBodies: this.#config.includeErrorBodies,
         cause: error,

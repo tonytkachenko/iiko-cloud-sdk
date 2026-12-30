@@ -1,5 +1,7 @@
 import { redact, redactText, type RedactionOptions } from "./redact.js";
 
+export type IikoRequestOutcome = "rejected" | "unknown";
+
 export interface IikoErrorOptions {
   status?: number;
   code?: string;
@@ -9,6 +11,9 @@ export interface IikoErrorOptions {
   requestBody?: unknown;
   responseBody?: unknown;
   retryAfterMs?: number;
+  attempt?: number;
+  retryable?: boolean;
+  outcome?: IikoRequestOutcome;
   redaction?: RedactionOptions;
   includeErrorBodies?: boolean;
   cause?: unknown;
@@ -23,6 +28,9 @@ export class IikoError extends Error {
   readonly requestBody?: unknown;
   readonly responseBody?: unknown;
   readonly retryAfterMs?: number;
+  readonly attempt?: number;
+  readonly retryable: boolean;
+  readonly outcome?: IikoRequestOutcome;
 
   constructor(message: string, options: IikoErrorOptions = {}) {
     super(
@@ -44,6 +52,9 @@ export class IikoError extends Error {
       }
     }
     if (options.retryAfterMs !== undefined) this.retryAfterMs = options.retryAfterMs;
+    if (options.attempt !== undefined) this.attempt = options.attempt;
+    this.retryable = options.retryable ?? false;
+    if (options.outcome !== undefined) this.outcome = options.outcome;
   }
 }
 
@@ -109,6 +120,7 @@ export interface ErrorContext {
   endpoint: string;
   method: string;
   requestBody?: unknown;
+  attempt?: number;
   redaction?: RedactionOptions;
   includeErrorBodies?: boolean;
 }
@@ -130,6 +142,9 @@ export function responseError(response: Response, body: unknown, context: ErrorC
     requestBody: context.requestBody,
     responseBody: body,
     retryAfterMs: retryAfterMs(response),
+    attempt: context.attempt,
+    retryable: status === 429,
+    outcome: status === 408 || status >= 500 ? "unknown" : "rejected",
     redaction: context.redaction,
     includeErrorBodies: context.includeErrorBodies,
   });

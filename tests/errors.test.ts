@@ -1,13 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
   IikoAuthError,
+  IikoCommandError,
   IikoError,
+  IikoNetworkError,
   IikoRateLimitError,
   IikoServerError,
   IikoTimeoutError,
   IikoValidationError,
 } from "../src/index.js";
-import { fakeIiko, json, makeClient } from "./helpers.js";
+import { fakeIiko, json, makeClient, ORG } from "./helpers.js";
 
 const cases: [number, typeof IikoError][] = [
   [400, IikoValidationError],
@@ -32,7 +34,101 @@ describe("error mapping", () => {
     const error = await client.transport.organizations.list().catch((caught: unknown) => caught);
 
     expect(error).toBeInstanceOf(expected);
-    expect(error).toMatchObject({ status });
+    expect(error).toMatchObject({
+      status,
+      outcome: status === 408 || status >= 500 ? "unknown" : "rejected",
+      retryable: status === 429,
+      attempt: 0,
+    });
+  });
+
+  it("marks network failures as unknown and unrecoverable by retry", async () => {
+    const iiko = fakeIiko(() => {
+      throw new TypeError("fetch failed");
+    });
+    const error = (await makeClient(iiko.fetch)
+      .transport.organizations.list()
+      .catch((caught: unknown) => caught)) as IikoNetworkError;
+
+    expect(error).toBeInstanceOf(IikoNetworkError);
+    expect(error).toMatchObject({ outcome: "unknown", retryable: false, attempt: 0 });
+  });
+
+  it("marks invalid JSON on a 2xx response as unknown", async () => {
+    const iiko = fakeIiko(() => new Response("<html>ok</html>", { status: 200 }));
+    const error = (await makeClient(iiko.fetch)
+      .transport.organizations.list()
+      .catch((caught: unknown) => caught)) as IikoError;
+
+    expect(error).toBeInstanceOf(IikoError);
+    expect(error).toMatchObject({
+      status: 200,
+      outcome: "unknown",
+      retryable: false,
+      attempt: 0,
+    });
+  });
+
+  it("keeps attempt and outcome on a network error after a 429 retry", async () => {
+    let attempts = 0;
+    const iiko = fakeIiko(() => {
+      if (++attempts === 1) return json({ message: "slow down" }, 429, { "retry-after": "0" });
+      throw new TypeError("fetch failed");
+    });
+    const error = (await makeClient(iiko.fetch, { retries: 1 })
+      .transport.organizations.list()
+      .catch((caught: unknown) => caught)) as IikoNetworkError;
+
+    expect(error).toBeInstanceOf(IikoNetworkError);
+    expect(error).toMatchObject({ outcome: "unknown", retryable: false, attempt: 1 });
+  });
+
+  it("keeps attempt 0 on auth replay errors", async () => {
+    for (const status of [401, 402, 423]) {
+      const iiko = fakeIiko(() => json({ message: "token rejected" }, status));
+      const error = (await makeClient(iiko.fetch)
+        .transport.organizations.list()
+        .catch((caught: unknown) => caught)) as IikoError;
+
+      expect(error).toMatchObject({
+        status,
+        outcome: "rejected",
+        retryable: false,
+        attempt: 0,
+      });
+    }
+  });
+
+  it("marks a token endpoint 429 as retryable with attempt 0", async () => {
+    const iiko = fakeIiko(() => ({}), {
+      token: () => json({ message: "slow down" }, 429, { "retry-after": "0" }),
+    });
+    const error = (await makeClient(iiko.fetch, { retries: 2 })
+      .transport.organizations.list()
+      .catch((caught: unknown) => caught)) as IikoRateLimitError;
+
+    expect(error).toBeInstanceOf(IikoRateLimitError);
+    expect(error).toMatchObject({
+      status: 429,
+      outcome: "rejected",
+      retryable: true,
+      attempt: 0,
+    });
+  });
+
+  it("does not attach outcome or attempt metadata to command errors", async () => {
+    const iiko = fakeIiko(() => ({ state: "Error", errorReason: "front rejected" }));
+    const error = (await makeClient(iiko.fetch)
+      .transport.commands.wait(
+        { organizationId: ORG, correlationId: "cmd-1" },
+        { intervalMs: 1, timeoutMs: 50 },
+      )
+      .catch((caught: unknown) => caught)) as IikoCommandError;
+
+    expect(error).toBeInstanceOf(IikoCommandError);
+    expect(error.retryable).toBe(false);
+    expect(error.outcome).toBeUndefined();
+    expect(error.attempt).toBeUndefined();
   });
 
   it("reads both iiko and Office error envelopes", async () => {

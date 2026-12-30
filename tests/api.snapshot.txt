@@ -240,6 +240,7 @@ type  FinanceTaxCategoryListResponse
 type  ILogger
 type  IikoClient
 type  IikoClientOptions
+type  IikoRequestOutcome
 type  InventoryAccountingCategoriesGetV1Params
 type  InventoryAccountingCategoriesGetV1Response
 type  InventoryAccountingCategoriesListV1Params

@@ -80,7 +80,7 @@ Credentials are kept in memory and never logged. Debug output, error messages an
 
 ## Errors
 
-Errors are thrown, not returned. Every error has `status`, `code`, `correlationId`, `endpoint` and `retryAfterMs` where applicable. Request and response bodies are not attached by default; enable `includeErrorBodies: true` to receive them redacted.
+Errors are thrown, not returned. Every error has `status`, `code`, `correlationId`, `endpoint`, `retryable`, `attempt` and `retryAfterMs` where applicable. `retryable` is true only for HTTP 429; `attempt` is the 0-based attempt number that produced the error. `outcome` is either `rejected` (the API refused the request; 4xx, including 429) or `unknown` (5xx, 408, timeout, network failure or invalid JSON on a 2xx response — the server may have executed the request). Do not auto-retry a write with `outcome: "unknown"`; reconcile through read endpoints such as `deliveries.byId` or `commands.status`. Request and response bodies are not attached by default; enable `includeErrorBodies: true` to receive them redacted.
 
 | Class | When |
 |---|---|
