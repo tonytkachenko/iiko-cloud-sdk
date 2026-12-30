@@ -120,6 +120,8 @@ export class Transport {
         endpoint: "/api/v2/access_token",
         method: "POST",
         responseBody: body,
+        redaction: this.#config.redaction,
+        includeErrorBodies: this.#config.includeErrorBodies,
       });
     }
     return token;
@@ -186,7 +188,7 @@ export class Transport {
     let failure: unknown;
 
     if (this.#config.debug) {
-      this.#logger.debug("iiko: request", { path, body: redact(body) });
+      this.#logger.debug("iiko: request", { path, body: redact(body, this.#config.redaction) });
     }
 
     try {
@@ -202,7 +204,13 @@ export class Transport {
       event.correlationId = correlationOf(data);
 
       if (!response.ok) {
-        throw responseError(response, data, { endpoint: path, method: "POST", requestBody: body });
+        throw responseError(response, data, {
+          endpoint: path,
+          method: "POST",
+          requestBody: body,
+          redaction: this.#config.redaction,
+          includeErrorBodies: this.#config.includeErrorBodies,
+        });
       }
       if (text && data === undefined) {
         throw new IikoError("iiko: response is not valid JSON", {
@@ -215,7 +223,7 @@ export class Transport {
         this.#logger.debug("iiko: response body", {
           path,
           status: response.status,
-          body: redact(data),
+          body: redact(data, this.#config.redaction),
         });
       }
       return data;
@@ -234,6 +242,8 @@ export class Transport {
               endpoint: path,
               method: "POST",
               requestBody: body,
+              redaction: this.#config.redaction,
+              includeErrorBodies: this.#config.includeErrorBodies,
               cause: error,
             })
           : undefined;
@@ -245,6 +255,8 @@ export class Transport {
         endpoint: path,
         method: "POST",
         requestBody: body,
+        redaction: this.#config.redaction,
+        includeErrorBodies: this.#config.includeErrorBodies,
         cause: error,
       });
       failure = network;

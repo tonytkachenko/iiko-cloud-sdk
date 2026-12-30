@@ -770,6 +770,7 @@ type  PurchasingWorkflowsGetParams
 type  PurchasingWorkflowsGetResponse
 type  PurchasingWorkflowsListParams
 type  PurchasingWorkflowsListResponse
+type  RedactionOptions
 type  ReportingIncomePlanListParams
 type  ReportingIncomePlanListResponse
 type  ReportingOlapColumnsGetParams

@@ -1,5 +1,6 @@
 import pkg from "../../package.json" with { type: "json" };
 import { noopLogger, type ILogger } from "../logger.js";
+import type { RedactionOptions } from "./redact.js";
 import type { AttemptEvent } from "./transport.js";
 
 export interface IikoClientOptions {
@@ -27,9 +28,16 @@ export interface IikoClientOptions {
   userAgent?: string;
   /** Called after every HTTP attempt, token requests and retries included. */
   onAttempt?: (event: AttemptEvent) => void;
+  /** PII redaction controls. PII is redacted unless explicitly disabled. */
+  redaction?: RedactionOptions;
+  /** Attach redacted request and response bodies to errors. Defaults to false. */
+  includeErrorBodies?: boolean;
 }
 
-export interface ResolvedConfig extends Required<Omit<IikoClientOptions, "onAttempt">> {
+export interface ResolvedConfig extends Required<
+  Omit<IikoClientOptions, "onAttempt" | "redaction">
+> {
+  redaction: Required<RedactionOptions>;
   onAttempt?: (event: AttemptEvent) => void;
 }
 
@@ -78,6 +86,14 @@ export function resolveConfig(options: IikoClientOptions): ResolvedConfig {
     throw new TypeError('iiko: option "retryBaseMs" must be a positive number');
   }
 
+  const redaction = options.redaction;
+  if (redaction !== undefined && (typeof redaction !== "object" || redaction === null)) {
+    throw new TypeError('iiko: option "redaction" must be an object');
+  }
+  if (redaction?.pii !== undefined && typeof redaction.pii !== "boolean") {
+    throw new TypeError('iiko: option "redaction.pii" must be a boolean');
+  }
+
   return {
     appId: required(options, "appId"),
     clientSecret: required(options, "clientSecret"),
@@ -91,5 +107,7 @@ export function resolveConfig(options: IikoClientOptions): ResolvedConfig {
     debug: options.debug ?? false,
     userAgent: options.userAgent ?? DEFAULT_USER_AGENT,
     onAttempt: options.onAttempt,
+    redaction: { pii: redaction?.pii ?? true },
+    includeErrorBodies: options.includeErrorBodies ?? false,
   };
 }

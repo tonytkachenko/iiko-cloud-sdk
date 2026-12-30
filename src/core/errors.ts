@@ -1,4 +1,4 @@
-import { redact } from "./redact.js";
+import { redact, redactText, type RedactionOptions } from "./redact.js";
 
 export interface IikoErrorOptions {
   status?: number;
@@ -9,6 +9,8 @@ export interface IikoErrorOptions {
   requestBody?: unknown;
   responseBody?: unknown;
   retryAfterMs?: number;
+  redaction?: RedactionOptions;
+  includeErrorBodies?: boolean;
   cause?: unknown;
 }
 
@@ -23,15 +25,24 @@ export class IikoError extends Error {
   readonly retryAfterMs?: number;
 
   constructor(message: string, options: IikoErrorOptions = {}) {
-    super(message, options.cause === undefined ? undefined : { cause: options.cause });
+    super(
+      redactText(message, options.redaction),
+      options.cause === undefined ? undefined : { cause: options.cause },
+    );
     this.name = new.target.name;
     if (options.status !== undefined) this.status = options.status;
     if (options.code !== undefined) this.code = options.code;
     if (options.correlationId !== undefined) this.correlationId = options.correlationId;
     if (options.endpoint !== undefined) this.endpoint = options.endpoint;
     if (options.method !== undefined) this.method = options.method;
-    if (options.requestBody !== undefined) this.requestBody = redact(options.requestBody);
-    if (options.responseBody !== undefined) this.responseBody = redact(options.responseBody);
+    if (options.includeErrorBodies === true) {
+      if (options.requestBody !== undefined) {
+        this.requestBody = redact(options.requestBody, options.redaction);
+      }
+      if (options.responseBody !== undefined) {
+        this.responseBody = redact(options.responseBody, options.redaction);
+      }
+    }
     if (options.retryAfterMs !== undefined) this.retryAfterMs = options.retryAfterMs;
   }
 }
@@ -47,12 +58,22 @@ export class IikoTimeoutError extends IikoError {}
 
 /** An asynchronous command finished in state `Error`. */
 export class IikoCommandError extends IikoError {
+  readonly reason?: string;
+  readonly exception?: unknown;
+
   constructor(
     correlationId: string,
-    readonly reason?: string,
-    readonly exception?: unknown,
+    reason?: string,
+    exception?: unknown,
+    options: { redaction?: RedactionOptions } = {},
   ) {
-    super(`iiko command ${correlationId} failed${reason ? `: ${reason}` : ""}`, { correlationId });
+    const safeReason = reason === undefined ? undefined : redactText(reason, options.redaction);
+    super(`iiko command ${correlationId} failed${safeReason ? `: ${safeReason}` : ""}`, {
+      correlationId,
+      redaction: options.redaction,
+    });
+    if (safeReason !== undefined) this.reason = safeReason;
+    if (exception !== undefined) this.exception = redact(exception, options.redaction);
   }
 }
 
@@ -88,6 +109,8 @@ export interface ErrorContext {
   endpoint: string;
   method: string;
   requestBody?: unknown;
+  redaction?: RedactionOptions;
+  includeErrorBodies?: boolean;
 }
 
 /** Builds the typed error for a non-2xx response. */
@@ -107,5 +130,7 @@ export function responseError(response: Response, body: unknown, context: ErrorC
     requestBody: context.requestBody,
     responseBody: body,
     retryAfterMs: retryAfterMs(response),
+    redaction: context.redaction,
+    includeErrorBodies: context.includeErrorBodies,
   });
 }

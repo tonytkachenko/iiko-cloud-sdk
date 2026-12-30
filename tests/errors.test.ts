@@ -118,7 +118,7 @@ describe("error mapping", () => {
       seoKeywords: "keep-keywords",
     };
     const iiko = fakeIiko(() => json({ errorDescription: "rejected", ...request }, 500));
-    const client = makeClient(iiko.fetch, { logger, debug: true });
+    const client = makeClient(iiko.fetch, { logger, debug: true, includeErrorBodies: true });
 
     const error = (await client.transport.organizations
       .list(request as never)

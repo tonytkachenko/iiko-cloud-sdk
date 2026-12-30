@@ -19,9 +19,10 @@ export interface IikoClient {
  * API errors are thrown as typed `IikoError` subclasses.
  */
 export function createIikoClient(options: IikoClientOptions): IikoClient {
-  const core = new CoreTransport(resolveConfig(options));
+  const config = resolveConfig(options);
+  const core = new CoreTransport(config);
   return {
-    transport: createTransport(core),
+    transport: createTransport(core, config.redaction),
     office: createOffice(core),
     call: core.call.bind(core) as CoreTransport["call"],
   };

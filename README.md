@@ -70,15 +70,17 @@ try {
 | `retries` | `3` | Retries for HTTP 429 only |
 | `retryBaseMs` | `1000` | First backoff delay; doubled with jitter |
 | `fetch` | global `fetch` | Custom fetch for tests or proxies |
-| `logger`, `debug` | off, `false` | Debug logging; bodies are redacted for credentials only |
+| `logger`, `debug` | off, `false` | Debug logging; bodies are redacted for credentials and PII |
+| `redaction` | `{ pii: true }` | Redact PII in bodies, logs and error messages; disabling requires `{ pii: false }` |
+| `includeErrorBodies` | `false` | Attach redacted request and response bodies to errors |
 | `userAgent` | `iiko-cloud-sdk/<version>` | Override the User-Agent |
 | `onAttempt` | — | Called after every HTTP attempt: path, attempt, status, duration, correlationId, error |
 
-Credentials are kept in memory and never logged. Debug output and error bodies pass through `redact()`, which removes keys ending in `token`, `secret`, `password`, `credential`, `authorization`, `apiKey`, `apiLogin` or `appId`, and any `Bearer` value. It does not remove customer data: names, phones and addresses remain in debug bodies, so do not enable `debug` in production without a data policy. Use `onAttempt` for metadata without bodies.
+Credentials are kept in memory and never logged. Debug output, error messages and (when opted in) error bodies pass through `redact()`, which removes credentials such as `token`, `secret`, `password`, `credential`, `authorization`, `apiKey`, `apiLogin` or `appId`, any `Bearer` value, and by default PII including phone numbers, emails, customer names, addresses and comments. Set `redaction: { pii: false }` only when an explicit data policy allows it. Error bodies are omitted by default; use `onAttempt` for metadata without bodies.
 
 ## Errors
 
-Errors are thrown, not returned. Every error has `status`, `code`, `correlationId`, `endpoint` and `retryAfterMs` where applicable.
+Errors are thrown, not returned. Every error has `status`, `code`, `correlationId`, `endpoint` and `retryAfterMs` where applicable. Request and response bodies are not attached by default; enable `includeErrorBodies: true` to receive them redacted.
 
 | Class | When |
 |---|---|
