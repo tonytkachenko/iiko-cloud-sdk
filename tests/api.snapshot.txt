@@ -873,6 +873,7 @@ value IikoApiError
 value IikoAuthError
 value IikoCommandError
 value IikoError
+value IikoForbiddenError
 value IikoNetworkError
 value IikoRateLimitError
 value IikoServerError

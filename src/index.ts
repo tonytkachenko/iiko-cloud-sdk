@@ -16,6 +16,7 @@ export {
   IikoError,
   IikoApiError,
   IikoAuthError,
+  IikoForbiddenError,
   IikoValidationError,
   IikoRateLimitError,
   IikoServerError,

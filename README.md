@@ -86,7 +86,8 @@ Errors are thrown, not returned. Every error has `status`, `code`, `correlationI
 
 | Class | When |
 |---|---|
-| `IikoAuthError` | 401, 402, 403 or 423 from the API or the token endpoint |
+| `IikoAuthError` | 401, 402 or 423 from the API or the token endpoint |
+| `IikoForbiddenError` | 403; subclass of `IikoAuthError`, not replayed |
 | `IikoValidationError` | 400, 404, 409, 422 |
 | `IikoRateLimitError` | 429, with `retryAfterMs` |
 | `IikoServerError` | 5xx |
@@ -96,7 +97,7 @@ Errors are thrown, not returned. Every error has `status`, `code`, `correlationI
 | `IikoApiError`, `IikoError` | generic bases |
 
 A token request that fails with 429, 5xx, a network error or a timeout keeps that class; only
-401, 402, 403 or 423 from the token endpoint are `IikoAuthError`.
+401, 402, 403 or 423 from the token endpoint are `IikoAuthError` (`IikoForbiddenError` for 403).
 
 `organizations.settings` answers 500 when `parameters` is empty, even though the spec marks it
 optional; pass at least one parameter, such as `["Name"]`.

@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { tokenExpiryMs } from "../src/core/auth.js";
 import {
   IikoAuthError,
+  IikoForbiddenError,
   IikoNetworkError,
   IikoRateLimitError,
   IikoServerError,
@@ -177,11 +178,15 @@ describe("auth", () => {
     }
   });
 
-  it("does not replay a 403", async () => {
+  it("does not replay a 403 and keeps it an IikoAuthError", async () => {
     const iiko = fakeIiko(() => json({ errorDescription: "forbidden" }, 403));
     const client = makeClient(iiko.fetch);
 
-    await expect(client.transport.organizations.list()).rejects.toMatchObject({ status: 403 });
+    const error = await client.transport.organizations.list().catch((caught: unknown) => caught);
+
+    expect(error).toBeInstanceOf(IikoForbiddenError);
+    expect(error).toBeInstanceOf(IikoAuthError);
+    expect(error).toMatchObject({ name: "IikoForbiddenError", status: 403 });
     expect(iiko.tokenRequests()).toBe(1);
     expect(iiko.api()).toHaveLength(1);
   });

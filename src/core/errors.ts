@@ -61,6 +61,7 @@ export class IikoError extends Error {
 /** Any non-2xx answer that does not fit a more specific class. */
 export class IikoApiError extends IikoError {}
 export class IikoAuthError extends IikoApiError {}
+export class IikoForbiddenError extends IikoAuthError {}
 export class IikoValidationError extends IikoApiError {}
 export class IikoRateLimitError extends IikoApiError {}
 export class IikoServerError extends IikoApiError {}
@@ -106,7 +107,8 @@ export function retryAfterMs(response: Response): number | undefined {
 }
 
 function errorClass(status: number): typeof IikoError {
-  if (status === 401 || status === 402 || status === 403 || status === 423) return IikoAuthError;
+  if (status === 403) return IikoForbiddenError;
+  if (status === 401 || status === 402 || status === 423) return IikoAuthError;
   if (status === 408) return IikoTimeoutError;
   if (status === 429) return IikoRateLimitError;
   if (status >= 500) return IikoServerError;
