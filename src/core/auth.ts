@@ -1,6 +1,6 @@
 export interface TokenProvider {
   /** The first caller's timeout applies while a token request is in flight. */
-  getToken(timeoutSec?: number): Promise<string>;
+  getToken(timeoutSec?: number, signal?: AbortSignal): Promise<string>;
   /** Drops the cached token so the next call fetches a new one. */
   invalidate(): void;
 }
@@ -35,34 +35,87 @@ interface CachedToken {
   expiresAt: number;
 }
 
+interface PendingToken {
+  promise: Promise<string>;
+  controller: AbortController;
+  waiters: number;
+}
+
 /** Caches the session token and shares one request between parallel callers. */
 export class AuthService implements TokenProvider {
   #token?: CachedToken;
-  #pending?: Promise<string>;
+  #pending?: PendingToken;
 
-  constructor(private readonly fetchToken: (timeoutSec?: number) => Promise<string>) {}
+  constructor(
+    private readonly fetchToken: (
+      timeoutSec: number | undefined,
+      signal: AbortSignal,
+    ) => Promise<string>,
+  ) {}
 
-  getToken(timeoutSec?: number): Promise<string> {
+  getToken(timeoutSec?: number, signal?: AbortSignal): Promise<string> {
     if (this.#token && this.#token.expiresAt > Date.now()) {
       return Promise.resolve(this.#token.value);
     }
+    if (signal?.aborted) {
+      return Promise.reject(
+        signal.reason ?? new DOMException("The operation was aborted.", "AbortError"),
+      );
+    }
+
     // Single-flight: a caller that joins an in-flight request shares its timeout.
-    this.#pending ??= this.fetchToken(timeoutSec)
-      .then((value) => {
-        const now = Date.now();
-        const expiry = tokenExpiryMs(value);
-        const ttl = expiry === undefined ? FALLBACK_TTL_MS : expiry - now;
-        const margin = Math.min(REFRESH_MARGIN_MS, Math.max(ttl / 2, 0));
-        this.#token = {
-          value,
-          expiresAt: ttl <= 0 ? now + CLOCK_SKEW_CACHE_MS : now + Math.max(ttl - margin, 0),
-        };
-        return value;
-      })
-      .finally(() => {
-        this.#pending = undefined;
-      });
-    return this.#pending;
+    if (!this.#pending) {
+      const controller = new AbortController();
+      const promise = this.fetchToken(timeoutSec, controller.signal)
+        .then((value) => {
+          const now = Date.now();
+          const expiry = tokenExpiryMs(value);
+          const ttl = expiry === undefined ? FALLBACK_TTL_MS : expiry - now;
+          const margin = Math.min(REFRESH_MARGIN_MS, Math.max(ttl / 2, 0));
+          this.#token = {
+            value,
+            expiresAt: ttl <= 0 ? now + CLOCK_SKEW_CACHE_MS : now + Math.max(ttl - margin, 0),
+          };
+          return value;
+        })
+        .finally(() => {
+          if (this.#pending?.promise === promise) this.#pending = undefined;
+        });
+      // Waiters may all abort before the shared fetch rejects.
+      promise.catch(() => {});
+      this.#pending = { promise, controller, waiters: 0 };
+    }
+
+    const pending = this.#pending;
+    pending.waiters++;
+    return new Promise<string>((resolve, reject) => {
+      let settled = false;
+      const removeAbort = () => signal?.removeEventListener("abort", onAbort);
+      const finish = (): boolean => {
+        if (settled) return false;
+        settled = true;
+        removeAbort();
+        pending.waiters--;
+        return true;
+      };
+      const onAbort = () => {
+        if (!finish()) return;
+        reject(signal?.reason ?? new DOMException("The operation was aborted.", "AbortError"));
+        if (pending.waiters === 0 && this.#pending === pending) {
+          this.#pending = undefined;
+          pending.controller.abort(signal?.reason);
+        }
+      };
+      signal?.addEventListener("abort", onAbort, { once: true });
+      pending.promise.then(
+        (value) => {
+          if (finish()) resolve(value);
+        },
+        (error: unknown) => {
+          if (finish()) reject(error);
+        },
+      );
+    });
   }
 
   invalidate(): void {

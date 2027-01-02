@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.0.0
+
+### Major Changes
+
+- c99e272: Redact PII by default in logs, error messages and error bodies, and require `includeErrorBodies: true` to attach request and response bodies to errors.
+
+### Minor Changes
+
+- 02074a2: Add bounded retry delays, overall request deadlines and AbortSignal propagation through token waits and backoff. Configuration now rejects `retries` above 10, `deadlineMs` above 3,600,000, and `retryBaseMs` greater than `retryMaxDelayMs`.
+- da9ced9: Add `outcome`, `retryable` and `attempt` metadata to `IikoError` to distinguish rejected requests from ambiguous outcomes.
+- 4b84b06: Generate per-operation retry and rate-limit group metadata and use it to decide whether a 429 is safe to retry.
+
 ## 2.0.0
 
 ### Major Changes

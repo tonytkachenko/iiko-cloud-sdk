@@ -42,6 +42,8 @@ export interface CallOptions {
   signal?: AbortSignal;
   /** Server-side timeout for this call, in seconds. Defaults to the client option. */
   timeoutSec?: number;
+  /** Overall deadline for this call in ms, overriding the client deadline. */
+  deadlineMs?: number;
 }
 
 type BodyArgs<P extends Path> = [RequestOf<P>] extends [undefined]

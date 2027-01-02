@@ -67,18 +67,22 @@ try {
 | `appId`, `clientSecret`, `apiKey` | required | iiko app credentials and the organization API key |
 | `baseUrl` | `https://api-ru.iiko.services` | HTTP(S) API host; a query string is rejected |
 | `timeoutSec` | `15` | Positive integer seconds, sent as the `Timeout` header; the client waits five seconds longer |
-| `retries` | `3` | Retries for HTTP 429 only |
-| `retryBaseMs` | `1000` | First backoff delay; doubled with jitter |
+| `retries` | `3` | Retries for HTTP 429 only; integer from 0 to 10 |
+| `retryBaseMs` | `1000` | First backoff delay; doubled with jitter, must not exceed `retryMaxDelayMs` |
+| `retryMaxDelayMs` | `30000` | Maximum retry delay in ms (up to `300000`); a larger `Retry-After` stops retrying |
+| `deadlineMs` | — | Overall deadline in ms (up to `3600000`) for token fetch, retries and backoff; `CallOptions.deadlineMs` overrides it per call |
 | `fetch` | global `fetch` | Custom fetch for tests or proxies |
-| `logger`, `debug` | off, `false` | Debug logging; bodies are redacted for credentials only |
+| `logger`, `debug` | off, `false` | Debug logging; bodies are redacted for credentials and PII |
+| `redaction` | `{ pii: true }` | Redact PII in bodies, logs and error messages; disabling requires `{ pii: false }` |
+| `includeErrorBodies` | `false` | Attach redacted request and response bodies to errors |
 | `userAgent` | `iiko-cloud-sdk/<version>` | Override the User-Agent |
 | `onAttempt` | — | Called after every HTTP attempt: path, attempt, status, duration, correlationId, error |
 
-Credentials are kept in memory and never logged. Debug output and error bodies pass through `redact()`, which removes keys ending in `token`, `secret`, `password`, `credential`, `authorization`, `apiKey`, `apiLogin` or `appId`, and any `Bearer` value. It does not remove customer data: names, phones and addresses remain in debug bodies, so do not enable `debug` in production without a data policy. Use `onAttempt` for metadata without bodies.
+Credentials are kept in memory and never logged. Debug output, error messages and (when opted in) error bodies pass through `redact()`, which removes credentials such as `token`, `secret`, `password`, `credential`, `authorization`, `apiKey`, `apiLogin` or `appId`, any `Bearer` value, and by default PII including phone numbers, emails, customer names, addresses and comments. Set `redaction: { pii: false }` only when an explicit data policy allows it. Error bodies are omitted by default; use `onAttempt` for metadata without bodies.
 
 ## Errors
 
-Errors are thrown, not returned. Every error has `status`, `code`, `correlationId`, `endpoint` and `retryAfterMs` where applicable.
+Errors are thrown, not returned. Every error has `status`, `code`, `correlationId`, `endpoint`, `retryable`, `attempt` and `retryAfterMs` where applicable. `retryable` is true only for HTTP 429; `attempt` is the 0-based attempt number that produced the error. `outcome` is either `rejected` (the API refused the request; 4xx, including 429) or `unknown` (5xx, 408, timeout, network failure or invalid JSON on a 2xx response — the server may have executed the request). Do not auto-retry a write with `outcome: "unknown"`; reconcile through read endpoints such as `deliveries.byId` or `commands.status`. Request and response bodies are not attached by default; enable `includeErrorBodies: true` to receive them redacted.
 
 | Class | When |
 |---|---|
@@ -105,7 +109,9 @@ optional; pass at least one parameter, such as `["Name"]`.
 - 5xx, network errors and timeouts are never retried: the operation may have run.
 - 401, 402 and 423 invalidate the token and replay once; 403 does not replay. An auth error from
   the token endpoint is not replayed.
-- Aborting the caller's signal cancels a pending 429 backoff immediately.
+- `Retry-After` above `retryMaxDelayMs` or the remaining `deadlineMs` is not slept through; the 429 error is returned with `retryAfterMs`.
+- `deadlineMs` is one budget for token fetch, all attempts and backoff. Expiry throws `IikoTimeoutError` with `outcome: "unknown"`; a per-call `deadlineMs` overrides the client value.
+- Aborting the caller's signal cancels a pending 429 backoff and token wait immediately; a shared token request is cancelled only when its last waiter aborts.
 - Timeouts use iiko's `Timeout` header; the client gives up five seconds later.
 
 ## Commands

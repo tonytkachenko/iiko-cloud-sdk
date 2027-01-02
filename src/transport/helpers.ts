@@ -1,3 +1,4 @@
+import type { RedactionOptions } from "../core/redact.js";
 import { commandsExtension } from "../extensions/commands.js";
 import type { createGeneratedTransport } from "./generated/index.js";
 
@@ -7,7 +8,7 @@ type GeneratedTransport = ReturnType<typeof createGeneratedTransport>;
  * Hand-written helpers that are more than a documented call. Everything else in
  * `transport` comes straight from the generator.
  */
-export function withHelpers(transport: GeneratedTransport) {
+export function withHelpers(transport: GeneratedTransport, redaction?: RedactionOptions) {
   // The generator does not know about hand-written helpers; fail fast instead of shadowing.
   if ("getById" in transport.organizations) {
     throw new Error("iiko: generated organizations.getById collides with the hand-written helper");
@@ -41,7 +42,7 @@ export function withHelpers(transport: GeneratedTransport) {
     },
     commands: {
       ...transport.commands,
-      ...commandsExtension(transport.commands.status),
+      ...commandsExtension(transport.commands.status, redaction),
     },
   };
 }

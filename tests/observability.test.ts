@@ -40,8 +40,29 @@ describe("observability", () => {
       ["/api/1/organizations", 1, 200, "c-ok"],
     ]);
     expect(events[1]?.error).toBeInstanceOf(IikoRateLimitError);
+    expect(events[1]?.error).toMatchObject({
+      attempt: 0,
+      outcome: "rejected",
+      retryable: true,
+    });
     expect(events.every((event) => event.durationMs >= 0)).toBe(true);
     expect(events.every((event) => !("body" in event))).toBe(true);
+  });
+
+  it("reports unknown outcome on a 5xx attempt error", async () => {
+    const iiko = fakeIiko(() => json({ message: "boom" }, 500));
+    const events: AttemptEvent[] = [];
+
+    await makeClient(iiko.fetch, { onAttempt: (event) => events.push(event) })
+      .transport.organizations.list()
+      .catch(() => undefined);
+
+    expect(events[1]?.error).toMatchObject({
+      status: 500,
+      attempt: 0,
+      outcome: "unknown",
+      retryable: false,
+    });
   });
 
   it("swallows a broken onAttempt hook", async () => {

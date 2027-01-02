@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { tokenExpiryMs } from "../src/core/auth.js";
 import {
@@ -6,10 +6,15 @@ import {
   IikoNetworkError,
   IikoRateLimitError,
   IikoServerError,
+  IikoTimeoutError,
 } from "../src/index.js";
-import { fakeIiko, json, jwt, makeClient } from "./helpers.js";
+import { fakeIiko, hang, json, jwt, makeClient } from "./helpers.js";
 
 const organizations = { correlationId: "c", organizations: [] };
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe("auth", () => {
   it("adds a bearer token and reuses it", async () => {
@@ -34,6 +39,99 @@ describe("auth", () => {
     ]);
 
     expect(iiko.tokenRequests()).toBe(1);
+  });
+
+  it("rejects a caller abort while the token request is pending", async () => {
+    let tokenSignal: AbortSignal | undefined;
+    const iiko = fakeIiko(() => organizations, {
+      token: (_call, signal) => {
+        tokenSignal = signal;
+        return hang(signal);
+      },
+    });
+    const client = makeClient(iiko.fetch, { timeoutSec: 10 });
+    const controller = new AbortController();
+    const promise = client.transport.organizations.list({}, { signal: controller.signal });
+
+    await vi.waitFor(() => expect(iiko.tokenRequests()).toBe(1));
+    controller.abort();
+
+    await expect(promise).rejects.toMatchObject({ name: "AbortError" });
+    await vi.waitFor(() => expect(tokenSignal?.aborted).toBe(true));
+    expect(iiko.tokenRequests()).toBe(1);
+    expect(iiko.api()).toHaveLength(0);
+  });
+
+  it("aborting one waiter does not cancel the shared token request", async () => {
+    let releaseToken!: (response: Response) => void;
+    let tokenSignal: AbortSignal | undefined;
+    const tokenPromise = new Promise<Response>((resolve) => {
+      releaseToken = resolve;
+    });
+    const iiko = fakeIiko(() => organizations, {
+      token: (_call, signal) => {
+        tokenSignal = signal;
+        return tokenPromise;
+      },
+    });
+    const client = makeClient(iiko.fetch);
+    const controller = new AbortController();
+    const first = client.transport.organizations.list({}, { signal: controller.signal });
+    const second = client.transport.organizations.list();
+
+    await vi.waitFor(() => expect(iiko.tokenRequests()).toBe(1));
+    controller.abort();
+    await expect(first).rejects.toMatchObject({ name: "AbortError" });
+    expect(tokenSignal?.aborted).toBe(false);
+
+    releaseToken(json({ correlationId: "t", token: jwt(Date.now() + 3_600_000) }));
+    await expect(second).resolves.toHaveProperty("organizations");
+  });
+
+  it("aborting the last waiter cancels the shared token request", async () => {
+    let tokenSignal: AbortSignal | undefined;
+    const iiko = fakeIiko(() => organizations, {
+      token: (_call, signal) => {
+        tokenSignal = signal;
+        return hang(signal);
+      },
+    });
+    const client = makeClient(iiko.fetch);
+    const firstController = new AbortController();
+    const secondController = new AbortController();
+    const first = client.transport.organizations.list({}, { signal: firstController.signal });
+    const second = client.transport.organizations.list({}, { signal: secondController.signal });
+
+    await vi.waitFor(() => expect(iiko.tokenRequests()).toBe(1));
+    firstController.abort();
+    await expect(first).rejects.toMatchObject({ name: "AbortError" });
+    expect(tokenSignal?.aborted).toBe(false);
+
+    secondController.abort();
+    await expect(second).rejects.toMatchObject({ name: "AbortError" });
+    await vi.waitFor(() => expect(tokenSignal?.aborted).toBe(true));
+  });
+
+  it("converts a deadline during token fetch to IikoTimeoutError", async () => {
+    vi.useFakeTimers();
+    let tokenSignal: AbortSignal | undefined;
+    const iiko = fakeIiko(() => organizations, {
+      token: (_call, signal) => {
+        tokenSignal = signal;
+        return hang(signal);
+      },
+    });
+    const client = makeClient(iiko.fetch, { timeoutSec: 10, deadlineMs: 1_000 });
+    const result = client.transport.organizations.list().catch((caught: unknown) => caught);
+
+    await vi.advanceTimersByTimeAsync(0);
+    expect(iiko.tokenRequests()).toBe(1);
+    await vi.advanceTimersByTimeAsync(1_000);
+    const error = await result;
+
+    expect(error).toBeInstanceOf(IikoTimeoutError);
+    expect(error).toMatchObject({ outcome: "unknown", retryable: false, attempt: 0 });
+    expect(tokenSignal?.aborted).toBe(true);
   });
 
   it("refreshes on 401 and replays the request once", async () => {

@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { IikoNetworkError, IikoRateLimitError, IikoTimeoutError } from "../src/index.js";
+import { IikoError, IikoNetworkError, IikoRateLimitError, IikoTimeoutError } from "../src/index.js";
 import { fakeIiko, hang, json, makeClient, ORG } from "./helpers.js";
 
 const organizations = { correlationId: "c", organizations: [] };
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
 describe("retries", () => {
@@ -34,7 +35,17 @@ describe("retries", () => {
     const iiko = fakeIiko(() => json({ message: "slow down" }, 429, { "retry-after": "0" }));
     const client = makeClient(iiko.fetch, { retries: 2 });
 
-    await expect(client.transport.organizations.list()).rejects.toBeInstanceOf(IikoRateLimitError);
+    const error = (await client.transport.organizations
+      .list()
+      .catch((caught: unknown) => caught)) as IikoRateLimitError;
+
+    expect(error).toBeInstanceOf(IikoRateLimitError);
+    expect(error).toMatchObject({
+      attempt: 2,
+      outcome: "rejected",
+      retryable: true,
+      retryAfterMs: 0,
+    });
     expect(iiko.api()).toHaveLength(3);
   });
 
@@ -49,6 +60,85 @@ describe("retries", () => {
     expect(iiko.api()).toHaveLength(1);
     await vi.advanceTimersByTimeAsync(1);
     await expect(result).resolves.toEqual({ ok: true });
+    expect(iiko.api()).toHaveLength(2);
+  });
+
+  it("does not sleep when Retry-After exceeds retryMaxDelayMs", async () => {
+    const iiko = fakeIiko(() => json({ message: "slow down" }, 429, { "retry-after": "120" }));
+    const client = makeClient(iiko.fetch, { retries: 3, retryMaxDelayMs: 1_000 });
+
+    const error = (await client.transport.organizations
+      .list()
+      .catch((caught: unknown) => caught)) as IikoRateLimitError;
+
+    expect(error).toBeInstanceOf(IikoRateLimitError);
+    expect(error).toMatchObject({ status: 429, retryAfterMs: 120_000 });
+    expect(iiko.api()).toHaveLength(1);
+  });
+
+  it("caps exponential backoff at retryMaxDelayMs", async () => {
+    vi.useFakeTimers();
+    vi.spyOn(Math, "random").mockReturnValue(0.5);
+    const answers = [
+      json({}, 429),
+      json({}, 429),
+      json({}, 429),
+      { correlationId: "c", organizations: [] },
+    ];
+    const iiko = fakeIiko(() => answers.shift()!);
+    const client = makeClient(iiko.fetch, {
+      retries: 3,
+      retryBaseMs: 100,
+      retryMaxDelayMs: 250,
+    });
+
+    const result = client.transport.organizations.list();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(iiko.api()).toHaveLength(1);
+
+    await vi.advanceTimersByTimeAsync(109);
+    expect(iiko.api()).toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(iiko.api()).toHaveLength(2);
+
+    await vi.advanceTimersByTimeAsync(219);
+    expect(iiko.api()).toHaveLength(2);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(iiko.api()).toHaveLength(3);
+
+    await vi.advanceTimersByTimeAsync(249);
+    expect(iiko.api()).toHaveLength(3);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(iiko.api()).toHaveLength(4);
+
+    await expect(result).resolves.toHaveProperty("organizations");
+  });
+
+  it("does not retry when the retry delay cannot fit within the deadline", async () => {
+    const iiko = fakeIiko(() => json({ message: "slow down" }, 429, { "retry-after": "2" }));
+    const client = makeClient(iiko.fetch, { retries: 3, deadlineMs: 1_000 });
+
+    const error = (await client.transport.organizations
+      .list()
+      .catch((caught: unknown) => caught)) as IikoRateLimitError;
+
+    expect(error).toBeInstanceOf(IikoRateLimitError);
+    expect(iiko.api()).toHaveLength(1);
+  });
+
+  it("stops retrying when the remaining deadline is too short", async () => {
+    vi.useFakeTimers();
+    const iiko = fakeIiko(() => json({ message: "slow down" }, 429, { "retry-after": "1" }));
+    const client = makeClient(iiko.fetch, { retries: 5, deadlineMs: 1_500 });
+
+    const result = client.transport.organizations.list().catch((caught: unknown) => caught);
+
+    await vi.advanceTimersByTimeAsync(0);
+    expect(iiko.api()).toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(1_000);
+    const error = await result;
+
+    expect(error).toBeInstanceOf(IikoRateLimitError);
     expect(iiko.api()).toHaveLength(2);
   });
 
@@ -95,7 +185,12 @@ describe("retries", () => {
     });
     const client = makeClient(iiko.fetch, { retries: 3 });
 
-    await expect(client.transport.organizations.list()).rejects.toBeInstanceOf(IikoNetworkError);
+    const error = (await client.transport.organizations
+      .list()
+      .catch((caught: unknown) => caught)) as IikoNetworkError;
+
+    expect(error).toBeInstanceOf(IikoNetworkError);
+    expect(error).toMatchObject({ attempt: 0, outcome: "unknown", retryable: false });
     expect(attempts).toBe(1);
   });
 });
@@ -110,6 +205,59 @@ describe("timeouts and cancellation", () => {
 
     expect(iiko.api()[0]?.headers.get("timeout")).toBe("30");
     expect(iiko.api()[1]?.headers.get("timeout")).toBe("10");
+  });
+
+  it("rejects an invalid per-call deadline before sending", async () => {
+    for (const deadlineMs of [0, -1, Number.NaN, Number.POSITIVE_INFINITY, 3_600_001]) {
+      const iiko = fakeIiko(() => organizations);
+      const client = makeClient(iiko.fetch);
+
+      await expect(client.transport.organizations.list({}, { deadlineMs })).rejects.toThrow(
+        TypeError,
+      );
+      expect(iiko.calls).toHaveLength(0);
+    }
+  });
+
+  it("aborts an attempt at the overall deadline", async () => {
+    vi.useFakeTimers();
+    const iiko = fakeIiko((_call, signal) => hang(signal));
+    const client = makeClient(iiko.fetch, { timeoutSec: 10, deadlineMs: 1_000 });
+    let settled = false;
+    const result = client.transport.organizations
+      .list()
+      .catch((error: unknown) => error)
+      .then((value) => {
+        settled = true;
+        return value;
+      });
+
+    await vi.advanceTimersByTimeAsync(999);
+    expect(settled).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    const error = await result;
+
+    expect(error).toBeInstanceOf(IikoTimeoutError);
+    expect(error).toMatchObject({ outcome: "unknown", retryable: false, attempt: 0 });
+  });
+
+  it("lets a per-call deadline override the client deadline", async () => {
+    vi.useFakeTimers();
+    const iiko = fakeIiko((_call, signal) => hang(signal));
+    const client = makeClient(iiko.fetch, { timeoutSec: 10, deadlineMs: 10_000 });
+    let settled = false;
+    const result = client.transport.organizations
+      .list({}, { deadlineMs: 500 })
+      .catch((error: unknown) => error)
+      .then((value) => {
+        settled = true;
+        return value;
+      });
+
+    await vi.advanceTimersByTimeAsync(499);
+    expect(settled).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    await expect(result).resolves.toBeInstanceOf(IikoTimeoutError);
   });
 
   it("rejects an invalid per-call timeout before sending", async () => {
@@ -140,7 +288,9 @@ describe("timeouts and cancellation", () => {
     await vi.advanceTimersByTimeAsync(14_999);
     expect(settled).toBe(false);
     await vi.advanceTimersByTimeAsync(2);
-    expect(await result).toBeInstanceOf(IikoTimeoutError);
+    const error = await result;
+    expect(error).toBeInstanceOf(IikoTimeoutError);
+    expect(error).toMatchObject({ attempt: 0, outcome: "unknown", retryable: false });
   });
 
   it("lets the caller abort without wrapping the error", async () => {
@@ -153,6 +303,31 @@ describe("timeouts and cancellation", () => {
 
     await expect(promise).rejects.toMatchObject({ name: "AbortError" });
     await expect(promise).rejects.not.toBeInstanceOf(IikoNetworkError);
+  });
+
+  it("lets the caller abort an in-flight HTTP attempt without wrapping the error", async () => {
+    let requestStarted!: () => void;
+    const started = new Promise<void>((resolve) => {
+      requestStarted = resolve;
+    });
+    let apiCalls = 0;
+    const iiko = fakeIiko((_call, signal) => {
+      apiCalls++;
+      if (apiCalls === 1) return organizations;
+      requestStarted();
+      return hang(signal);
+    });
+    const client = makeClient(iiko.fetch);
+    await client.transport.organizations.list();
+
+    const controller = new AbortController();
+    const promise = client.transport.organizations.list({}, { signal: controller.signal });
+    await started;
+    controller.abort();
+
+    const error = await promise.catch((caught: unknown) => caught);
+    expect(error).toMatchObject({ name: "AbortError" });
+    expect(error).not.toBeInstanceOf(IikoError);
   });
 
   it("stops a 429 backoff as soon as the caller aborts", async () => {

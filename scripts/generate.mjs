@@ -19,6 +19,10 @@ const tables = {
   transport: readJson("scripts/names/transport.json"),
   office: readJson("scripts/names/office.json"),
 };
+const metadataFile = path.join(root, "scripts/operation-metadata.json");
+const metadataConfig = fs.existsSync(metadataFile)
+  ? JSON.parse(fs.readFileSync(metadataFile, "utf8"))
+  : {};
 const OUT = {
   transport: path.join(root, "src/transport/generated"),
   office: path.join(root, "src/office/generated"),
@@ -141,7 +145,13 @@ for (const [urlPath, item] of Object.entries(spec.paths)) {
     if (op.deprecated) {
       // The escape hatch is POST-only; a deprecated GET is not reachable by path.
       if (method === "post") {
-        deprecated.push({ service: rule.service, method, path: urlPath, body: bodyKind(op) });
+        deprecated.push({
+          service: rule.service,
+          method,
+          path: urlPath,
+          body: bodyKind(op),
+          rateLimitGroup: restrictionGroup(op.description),
+        });
       }
       continue;
     }
@@ -188,6 +198,7 @@ for (const [urlPath, item] of Object.entries(spec.paths)) {
       path: urlPath,
       op,
       body: bodyKind(op),
+      rateLimitGroup: restrictionGroup(op.description),
     });
   }
 }
@@ -205,6 +216,37 @@ const staleOverrides = Object.keys(tables.office.overrides ?? {}).filter(
 );
 if (staleOverrides.length > 0) {
   fail(`Stale entries in scripts/names/office.json:\n${staleOverrides.join("\n")}`);
+}
+
+const metadataPaths = new Map([...active, ...deprecated].map((op) => [op.path, op]));
+if (
+  typeof metadataConfig !== "object" ||
+  metadataConfig === null ||
+  Array.isArray(metadataConfig)
+) {
+  fail("scripts/operation-metadata.json must be an object");
+}
+const metadataKeys = Object.keys(metadataConfig).filter((key) => key !== "readWrite");
+if (metadataKeys.length > 0) {
+  fail(`Unknown keys in scripts/operation-metadata.json:\n${metadataKeys.join("\n")}`);
+}
+const readWriteOverrides = metadataConfig.readWrite ?? {};
+if (
+  typeof readWriteOverrides !== "object" ||
+  readWriteOverrides === null ||
+  Array.isArray(readWriteOverrides)
+) {
+  fail("scripts/operation-metadata.json readWrite must be an object");
+}
+for (const [urlPath, kind] of Object.entries(readWriteOverrides)) {
+  if (!metadataPaths.has(urlPath)) {
+    fail(`Unknown path in scripts/operation-metadata.json: ${urlPath}`);
+  }
+  if (kind !== "read" && kind !== "write") {
+    fail(
+      `Invalid readWrite value for ${urlPath} in scripts/operation-metadata.json: ${JSON.stringify(kind)}`,
+    );
+  }
 }
 
 const groupBy = (items, key) => {
@@ -352,6 +394,34 @@ const noBody = [
   "",
 ];
 fs.writeFileSync(path.join(root, "src/generated/no-body.ts"), noBody.join("\n"));
+
+// --- operation metadata for retry safety and rate-limit groups
+const metadataEntries = [...metadataPaths.values()]
+  .toSorted((a, b) => a.path.localeCompare(b.path))
+  .map((op) => {
+    const lines = [
+      `  ${JSON.stringify(op.path)}: {`,
+      '    method: "POST",',
+      `    readWrite: ${JSON.stringify(readWriteOverrides[op.path] ?? "unknown")},`,
+      '    idempotency: "unknown",',
+      '    retry: "429-only",',
+    ];
+    if (op.rateLimitGroup) {
+      lines.push(`    rateLimitGroup: ${JSON.stringify(op.rateLimitGroup)},`);
+    }
+    lines.push("  },");
+    return lines.join("\n");
+  });
+const metadataOutput = [
+  HEADER,
+  'import type { OperationMetadata } from "../core/operation.js";',
+  "",
+  "export const OPERATION_METADATA: Readonly<Record<string, OperationMetadata>> = {",
+  ...metadataEntries,
+  "};",
+  "",
+].join("\n");
+fs.writeFileSync(path.join(root, "src/generated/operation-metadata.ts"), metadataOutput);
 
 // --- manifest for tests and the path-typed escape hatch
 const manifest = [

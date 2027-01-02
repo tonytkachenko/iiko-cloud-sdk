@@ -1,4 +1,5 @@
 import { IikoCommandError, IikoTimeoutError } from "../core/errors.js";
+import type { RedactionOptions } from "../core/redact.js";
 import { sleep } from "../core/sleep.js";
 import type { CallOptions } from "../core/types.js";
 import type { CommandsStatusParams, CommandsStatusResponse } from "../transport/generated/types.js";
@@ -17,6 +18,7 @@ export interface WaitOptions {
 /** Adds `wait` to the generated `commands` resource. */
 export function commandsExtension(
   status: (body: CommandsStatusParams, options?: CallOptions) => Promise<CommandsStatusResponse>,
+  redaction?: RedactionOptions,
 ) {
   return {
     /**
@@ -48,6 +50,7 @@ export function commandsExtension(
             body.correlationId,
             current.errorReason ?? undefined,
             current.exception,
+            { redaction },
           );
         }
         if (Date.now() + intervalMs > deadline) {

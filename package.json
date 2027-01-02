@@ -1,6 +1,6 @@
 {
   "name": "iiko-cloud-sdk",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Unofficial TypeScript SDK for the iikoCloud API: typed requests, JWT auth, retries and typed errors.",
   "type": "module",
   "license": "MIT",
@@ -26,6 +26,7 @@
   "files": [
     "dist",
     "README.md",
+    "README.ru.md",
     "LICENSE",
     "CHANGELOG.md"
   ],
@@ -39,7 +40,7 @@
     "typescript"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && node scripts/postbuild.mjs",
     "prepublishOnly": "pnpm build",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint src tests examples scripts",
