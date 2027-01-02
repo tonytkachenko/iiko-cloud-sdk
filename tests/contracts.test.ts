@@ -3,6 +3,7 @@ import {
   IikoApiError,
   IikoAuthError,
   IikoCommandError,
+  IikoCommandExpiredError,
   IikoError,
   IikoRateLimitError,
   IikoValidationError,
@@ -123,6 +124,7 @@ describe("contract: deliveries and commands", () => {
       .wait({ organizationId: ORG, correlationId: "cmd-missing" }, { intervalMs: 1, timeoutMs: 50 })
       .catch((caught: unknown) => caught);
 
+    expect(error).toBeInstanceOf(IikoCommandExpiredError);
     expect(error).toBeInstanceOf(IikoApiError);
     expect(error).toMatchObject({
       status: 410,

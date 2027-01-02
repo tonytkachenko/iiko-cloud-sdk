@@ -6,7 +6,7 @@ export type { CallArgs, CallOptions, Path, RequestOf, ResponseOf } from "./core/
 export type { AttemptEvent } from "./core/transport.js";
 export type { Transport } from "./transport/index.js";
 export type { Office } from "./office/index.js";
-export type { CommandStatus, WaitOptions } from "./extensions/commands.js";
+export type { CommandStatus, CommandTimeoutDetails, WaitOptions } from "./extensions/commands.js";
 
 export { fromIikoDateUtc, toIikoDateUtc } from "./core/dates.js";
 
@@ -17,6 +17,7 @@ export {
   IikoApiError,
   IikoAuthError,
   IikoForbiddenError,
+  IikoCommandExpiredError,
   IikoValidationError,
   IikoRateLimitError,
   IikoServerError,

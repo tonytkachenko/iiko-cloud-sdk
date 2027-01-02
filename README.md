@@ -95,6 +95,7 @@ Errors are thrown, not returned. Every error has `status`, `code`, `correlationI
 | `IikoTimeoutError` | 408 and client timeouts |
 | `IikoNetworkError` | fetch failed |
 | `IikoCommandError` | `commands.wait` saw state `Error` |
+| `IikoCommandExpiredError` | `commands/status` answered 410 for an unknown or expired `correlationId` |
 | `IikoApiError`, `IikoError` | generic bases |
 
 A token request that fails with 429, 5xx, a network error or a timeout keeps that class; only
@@ -128,11 +129,14 @@ await iiko.transport.commands.wait(
 );
 ```
 
-It throws `IikoCommandError` on state `Error` and `IikoTimeoutError` at the deadline. A failed
-`status` call passes through as its typed error: an unknown `correlationId` is a 410
-`PASSED_COMMAND_NOT_FOUND` (`IikoApiError`). The default deadline is 120 s and the polling interval
-is 2 s; `intervalMs` must be positive and `timeoutMs` non-negative. The caller's signal cancels
-the wait, including the sleep between polls.
+It throws `IikoCommandError` on state `Error` and `IikoTimeoutError` at the deadline; the timeout
+carries `elapsedMs` and the last redacted status in `lastStatus`. `onProgress` receives every
+status, including terminal ones. A failed `status` call passes through as its typed error: an
+unknown or expired `correlationId` is a 410 `PASSED_COMMAND_NOT_FOUND`
+(`IikoCommandExpiredError`). iiko keeps a command status available for 30 minutes after
+execution. The default deadline is 120 s and the polling interval is 2 s; `intervalMs` must be
+positive and `timeoutMs` non-negative. The caller's signal cancels the wait, including an
+in-flight status request and the sleep between polls.
 
 ## Types
 

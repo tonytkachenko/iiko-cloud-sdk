@@ -19,6 +19,11 @@ export interface IikoErrorOptions {
   cause?: unknown;
 }
 
+export interface IikoTimeoutErrorOptions extends IikoErrorOptions {
+  lastStatus?: unknown;
+  elapsedMs?: number;
+}
+
 export class IikoError extends Error {
   readonly status?: number;
   readonly code?: string;
@@ -62,11 +67,21 @@ export class IikoError extends Error {
 export class IikoApiError extends IikoError {}
 export class IikoAuthError extends IikoApiError {}
 export class IikoForbiddenError extends IikoAuthError {}
+export class IikoCommandExpiredError extends IikoApiError {}
 export class IikoValidationError extends IikoApiError {}
 export class IikoRateLimitError extends IikoApiError {}
 export class IikoServerError extends IikoApiError {}
 export class IikoNetworkError extends IikoError {}
-export class IikoTimeoutError extends IikoError {}
+export class IikoTimeoutError extends IikoError {
+  readonly lastStatus?: unknown;
+  readonly elapsedMs?: number;
+
+  constructor(message: string, options: IikoTimeoutErrorOptions = {}) {
+    super(message, options);
+    if (options.lastStatus !== undefined) this.lastStatus = options.lastStatus;
+    if (options.elapsedMs !== undefined) this.elapsedMs = options.elapsedMs;
+  }
+}
 
 /** An asynchronous command finished in state `Error`. */
 export class IikoCommandError extends IikoError {
@@ -106,7 +121,8 @@ export function retryAfterMs(response: Response): number | undefined {
   return Math.max(0, date - Date.now());
 }
 
-function errorClass(status: number): typeof IikoError {
+function errorClass(status: number, endpoint: string): typeof IikoError {
+  if (status === 410 && endpoint === "/api/1/commands/status") return IikoCommandExpiredError;
   if (status === 403) return IikoForbiddenError;
   if (status === 401 || status === 402 || status === 423) return IikoAuthError;
   if (status === 408) return IikoTimeoutError;
@@ -134,7 +150,7 @@ export function responseError(response: Response, body: unknown, context: ErrorC
     field(body, "message") ??
     (typeof body === "string" && body !== "" ? body : undefined);
   const status = response.status;
-  const ErrorClass = errorClass(status);
+  const ErrorClass = errorClass(status, context.endpoint);
   return new ErrorClass(description ?? `${status} ${response.statusText || "request failed"}`, {
     status,
     code: field(body, "error") ?? field(body, "code") ?? field(body, "errorCode"),

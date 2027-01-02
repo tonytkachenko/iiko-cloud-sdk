@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   IikoAuthError,
+  IikoApiError,
   IikoCommandError,
+  IikoCommandExpiredError,
   IikoError,
   IikoForbiddenError,
   IikoNetworkError,
@@ -115,6 +117,36 @@ describe("error mapping", () => {
       retryable: true,
       attempt: 2,
     });
+  });
+
+  it("maps 410 from commands/status to IikoCommandExpiredError", async () => {
+    const iiko = fakeIiko(() =>
+      json(
+        {
+          correlationId: "c-410",
+          error: "PASSED_COMMAND_NOT_FOUND",
+          errorDescription: "Unknown command",
+        },
+        410,
+      ),
+    );
+    const error = await makeClient(iiko.fetch)
+      .transport.commands.status({ organizationId: ORG, correlationId: "cmd-1" })
+      .catch((caught: unknown) => caught);
+
+    expect(error).toBeInstanceOf(IikoCommandExpiredError);
+    expect(error).toBeInstanceOf(IikoApiError);
+    expect(error).toMatchObject({ status: 410, outcome: "rejected", retryable: false });
+  });
+
+  it("keeps 410 from other endpoints as a generic API error", async () => {
+    const iiko = fakeIiko(() => json({ message: "gone" }, 410));
+    const error = await makeClient(iiko.fetch)
+      .transport.organizations.list()
+      .catch((caught: unknown) => caught);
+
+    expect(error).toBeInstanceOf(IikoApiError);
+    expect(error).not.toBeInstanceOf(IikoCommandExpiredError);
   });
 
   it("does not attach outcome or attempt metadata to command errors", async () => {

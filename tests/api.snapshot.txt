@@ -10,6 +10,7 @@ type  AttemptEvent
 type  CallArgs
 type  CallOptions
 type  CommandStatus
+type  CommandTimeoutDetails
 type  CommandsStatusParams
 type  CommandsStatusResponse
 type  DeliveriesAddItemsParams
@@ -872,6 +873,7 @@ type  WebhooksUpdateSettingsResponse
 value IikoApiError
 value IikoAuthError
 value IikoCommandError
+value IikoCommandExpiredError
 value IikoError
 value IikoForbiddenError
 value IikoNetworkError
