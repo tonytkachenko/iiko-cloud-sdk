@@ -40,7 +40,7 @@
     "typescript"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && node scripts/postbuild.mjs",
     "prepublishOnly": "pnpm build",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint src tests examples scripts",
