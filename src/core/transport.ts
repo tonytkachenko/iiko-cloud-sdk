@@ -39,9 +39,12 @@ interface Deadline {
 /** Only 429 is retried: iiko refuses it before running the operation. */
 function isRetryEligible(path: string, error: unknown): error is IikoRateLimitError {
   if (!(error instanceof IikoRateLimitError)) return false;
-  if (error.endpoint === "/api/v2/access_token") return true;
+  if (error.endpoint === "/api/v2/access_token") return false;
   return OPERATION_METADATA[path]?.retry === "429-only";
 }
+
+const abortReason = (signal: AbortSignal): unknown =>
+  signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
 
 function retryDelay(
   error: IikoRateLimitError,
@@ -90,13 +93,14 @@ export class Transport {
     this.#config = config;
     this.#fetch = config.fetch;
     this.#logger = config.logger;
-    this.#tokens = new AuthService((timeoutSec, signal) =>
-      this.#requestToken(timeoutSec ?? this.#config.timeoutSec, signal),
+    this.#tokens = new AuthService((timeoutSec, signal, deadlineAt) =>
+      this.#requestToken(timeoutSec ?? this.#config.timeoutSec, signal, deadlineAt),
     );
   }
 
   async call<P extends Path>(path: P, ...args: CallArgs<P>): Promise<ResponseOf<P>> {
     const [rawBody, options] = args as [unknown, CallOptions?];
+    if (options?.signal?.aborted) throw abortReason(options.signal);
     // iiko rejects a POST with a documented JSON body when the body is missing. Generated
     // wrappers already default to {}, so the escape hatch must do the same.
     const body = rawBody === undefined && !NO_BODY_PATHS.has(path) ? {} : rawBody;
@@ -187,32 +191,63 @@ export class Transport {
     }
   }
 
-  async #requestToken(timeoutSec: number, signal: AbortSignal): Promise<string> {
-    const body = await this.#once(
-      "/api/v2/access_token",
-      {
-        apiKey: this.#config.apiKey,
-        appId: this.#config.appId,
-        clientSecret: this.#config.clientSecret,
-      },
-      { timeoutSec, signal },
-      0,
-    );
-    const token =
-      body !== null && typeof body === "object" ? (body as { token?: unknown }).token : undefined;
-    if (typeof token !== "string" || token === "") {
-      throw new IikoAuthError("iiko: access token response did not contain a token", {
-        endpoint: "/api/v2/access_token",
-        method: "POST",
-        responseBody: body,
-        attempt: 0,
-        retryable: false,
-        outcome: "rejected",
-        redaction: this.#config.redaction,
-        includeErrorBodies: this.#config.includeErrorBodies,
-      });
+  async #requestToken(
+    timeoutSec: number,
+    signal: AbortSignal,
+    deadlineAt?: number,
+  ): Promise<string> {
+    const request = {
+      apiKey: this.#config.apiKey,
+      appId: this.#config.appId,
+      clientSecret: this.#config.clientSecret,
+    };
+    for (let attempt = 0; ; attempt++) {
+      if (signal.aborted) throw abortReason(signal);
+      try {
+        const body = await this.#once(
+          "/api/v2/access_token",
+          request,
+          { timeoutSec, signal },
+          attempt,
+        );
+        const token =
+          body !== null && typeof body === "object"
+            ? (body as { token?: unknown }).token
+            : undefined;
+        if (typeof token !== "string" || token === "") {
+          throw new IikoAuthError("iiko: access token response did not contain a token", {
+            endpoint: "/api/v2/access_token",
+            method: "POST",
+            responseBody: body,
+            attempt,
+            retryable: false,
+            outcome: "rejected",
+            redaction: this.#config.redaction,
+            includeErrorBodies: this.#config.includeErrorBodies,
+          });
+        }
+        return token;
+      } catch (error) {
+        if (signal.aborted) throw abortReason(signal);
+        if (!(error instanceof IikoRateLimitError)) throw error;
+        if (attempt >= this.#config.retries) throw error;
+        const delay = retryDelay(
+          error,
+          attempt,
+          this.#config.retryBaseMs,
+          this.#config.retryMaxDelayMs,
+        );
+        if (delay === undefined) throw error;
+        if (deadlineAt !== undefined && delay >= deadlineAt - Date.now()) throw error;
+        this.#logger.warn("iiko: retrying", {
+          path: "/api/v2/access_token",
+          attempt,
+          status: error.status,
+          delayMs: Math.round(delay),
+        });
+        await sleep(delay, signal);
+      }
     }
-    return token;
   }
 
   async #authed(
@@ -259,7 +294,7 @@ export class Transport {
   async #getToken(timeoutSec: number, options: CallOptions, deadline?: Deadline): Promise<string> {
     const wait = linkSignals([options.signal, deadline?.signal]);
     try {
-      return await this.#tokens.getToken(timeoutSec, wait.signal);
+      return await this.#tokens.getToken(timeoutSec, wait.signal, deadline?.at);
     } finally {
       wait.cleanup();
     }
@@ -293,19 +328,18 @@ export class Transport {
     token?: string,
     deadline?: Deadline,
   ): Promise<unknown> {
-    const payload = serialize(body);
     const timeoutSec = options.timeoutSec ?? this.#config.timeoutSec;
-    const controller = new AbortController();
     const caller = options.signal;
-    const abortFromCaller = () => controller.abort(caller?.reason);
-    if (caller?.aborted) controller.abort(caller.reason);
-    else caller?.addEventListener("abort", abortFromCaller, { once: true });
-    const abortFromDeadline = () => controller.abort(deadline?.signal.reason);
+    if (caller?.aborted) throw abortReason(caller);
     if (deadline?.signal.aborted) {
-      if (!controller.signal.aborted) controller.abort(deadline.signal.reason);
-    } else {
-      deadline?.signal.addEventListener("abort", abortFromDeadline, { once: true });
+      throw this.#deadlineTimeout(path, body, attempt, deadline.ms);
     }
+    const payload = serialize(body);
+    const controller = new AbortController();
+    const abortFromCaller = () => controller.abort(caller?.reason);
+    caller?.addEventListener("abort", abortFromCaller, { once: true });
+    const abortFromDeadline = () => controller.abort(deadline?.signal.reason);
+    deadline?.signal.addEventListener("abort", abortFromDeadline, { once: true });
     const timer = setTimeout(
       () => controller.abort(new DOMException("iiko request timed out", "TimeoutError")),
       (timeoutSec + CLIENT_GRACE_SEC) * 1000,
@@ -332,7 +366,15 @@ export class Transport {
         signal: controller.signal,
       });
       event.status = response.status;
+      if (caller?.aborted) throw abortReason(caller);
+      if (deadline?.signal.aborted) {
+        throw this.#deadlineTimeout(path, body, attempt, deadline.ms);
+      }
       const text = await response.text();
+      if (caller?.aborted) throw abortReason(caller);
+      if (deadline?.signal.aborted) {
+        throw this.#deadlineTimeout(path, body, attempt, deadline.ms);
+      }
       const data = parse(text);
       event.correlationId = correlationOf(data);
 

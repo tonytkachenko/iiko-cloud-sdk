@@ -1,6 +1,6 @@
 export interface TokenProvider {
-  /** The first caller's timeout applies while a token request is in flight. */
-  getToken(timeoutSec?: number, signal?: AbortSignal): Promise<string>;
+  /** The first caller's timeout and deadline apply while a token request is in flight. */
+  getToken(timeoutSec?: number, signal?: AbortSignal, deadlineAt?: number): Promise<string>;
   /** Drops the cached token so the next call fetches a new one. */
   invalidate(): void;
 }
@@ -50,23 +50,24 @@ export class AuthService implements TokenProvider {
     private readonly fetchToken: (
       timeoutSec: number | undefined,
       signal: AbortSignal,
+      deadlineAt?: number,
     ) => Promise<string>,
   ) {}
 
-  getToken(timeoutSec?: number, signal?: AbortSignal): Promise<string> {
-    if (this.#token && this.#token.expiresAt > Date.now()) {
-      return Promise.resolve(this.#token.value);
-    }
+  getToken(timeoutSec?: number, signal?: AbortSignal, deadlineAt?: number): Promise<string> {
     if (signal?.aborted) {
       return Promise.reject(
         signal.reason ?? new DOMException("The operation was aborted.", "AbortError"),
       );
     }
+    if (this.#token && this.#token.expiresAt > Date.now()) {
+      return Promise.resolve(this.#token.value);
+    }
 
-    // Single-flight: a caller that joins an in-flight request shares its timeout.
+    // Single-flight: a caller that joins an in-flight request shares its timeout and deadline.
     if (!this.#pending) {
       const controller = new AbortController();
-      const promise = this.fetchToken(timeoutSec, controller.signal)
+      const promise = this.fetchToken(timeoutSec, controller.signal, deadlineAt)
         .then((value) => {
           const now = Date.now();
           const expiry = tokenExpiryMs(value);

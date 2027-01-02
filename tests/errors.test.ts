@@ -100,7 +100,7 @@ describe("error mapping", () => {
     }
   });
 
-  it("marks a token endpoint 429 as retryable with attempt 0", async () => {
+  it("marks a token endpoint 429 as retryable with its own attempt count", async () => {
     const iiko = fakeIiko(() => ({}), {
       token: () => json({ message: "slow down" }, 429, { "retry-after": "0" }),
     });
@@ -113,7 +113,7 @@ describe("error mapping", () => {
       status: 429,
       outcome: "rejected",
       retryable: true,
-      attempt: 0,
+      attempt: 2,
     });
   });
 

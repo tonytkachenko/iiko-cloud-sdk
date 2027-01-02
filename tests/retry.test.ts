@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { IikoError, IikoNetworkError, IikoRateLimitError, IikoTimeoutError } from "../src/index.js";
-import { fakeIiko, hang, json, makeClient, ORG } from "./helpers.js";
+import { fakeIiko, hang, json, jwt, makeClient, ORG } from "./helpers.js";
 
 const organizations = { correlationId: "c", organizations: [] };
 
@@ -177,6 +177,44 @@ describe("retries", () => {
     expect(iiko.api()).toHaveLength(1);
   });
 
+  it("gives token and API 429s separate retry budgets", async () => {
+    let tokenCalls = 0;
+    let apiCalls = 0;
+    const events: [string, number, number | undefined][] = [];
+    const iiko = fakeIiko(
+      () => {
+        apiCalls++;
+        return apiCalls === 1
+          ? json({ message: "slow down" }, 429, { "retry-after": "0" })
+          : organizations;
+      },
+      {
+        token: () => {
+          tokenCalls++;
+          return tokenCalls === 1
+            ? json({ message: "slow down" }, 429, { "retry-after": "0" })
+            : { token: jwt(Date.now() + 3_600_000) };
+        },
+      },
+    );
+    const client = makeClient(iiko.fetch, {
+      retries: 1,
+      retryBaseMs: 1,
+      onAttempt: (event) => events.push([event.path, event.attempt, event.status]),
+    });
+
+    await expect(client.transport.organizations.list()).resolves.toEqual(organizations);
+
+    expect(iiko.tokenRequests()).toBe(2);
+    expect(iiko.api()).toHaveLength(2);
+    expect(events).toEqual([
+      ["/api/v2/access_token", 0, 429],
+      ["/api/v2/access_token", 1, 200],
+      ["/api/1/organizations", 0, 429],
+      ["/api/1/organizations", 1, 200],
+    ]);
+  });
+
   it("wraps network failures without retrying", async () => {
     let attempts = 0;
     const iiko = fakeIiko(() => {
@@ -291,6 +329,33 @@ describe("timeouts and cancellation", () => {
     const error = await result;
     expect(error).toBeInstanceOf(IikoTimeoutError);
     expect(error).toMatchObject({ attempt: 0, outcome: "unknown", retryable: false });
+  });
+
+  it("does not send a request when the signal is already aborted", async () => {
+    const iiko = fakeIiko(() => organizations);
+    const client = makeClient(iiko.fetch);
+    const controller = new AbortController();
+    controller.abort();
+
+    await expect(
+      client.transport.organizations.list({}, { signal: controller.signal }),
+    ).rejects.toMatchObject({ name: "AbortError" });
+    expect(iiko.calls).toHaveLength(0);
+  });
+
+  it("does not use a cached token for an already aborted request", async () => {
+    const iiko = fakeIiko(() => organizations);
+    const client = makeClient(iiko.fetch);
+    await client.transport.organizations.list();
+
+    const controller = new AbortController();
+    controller.abort();
+
+    await expect(
+      client.transport.organizations.list({}, { signal: controller.signal }),
+    ).rejects.toMatchObject({ name: "AbortError" });
+    expect(iiko.tokenRequests()).toBe(1);
+    expect(iiko.api()).toHaveLength(1);
   });
 
   it("lets the caller abort without wrapping the error", async () => {

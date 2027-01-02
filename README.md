@@ -105,7 +105,7 @@ optional; pass at least one parameter, such as `["Name"]`.
 ## Retries and timeouts
 
 - Only HTTP 429 is retried, for reads and writes alike: the limiter refuses the request before it runs.
-- Token requests follow the same policy: a 429 is retried; 5xx, network errors and timeouts are not.
+- Token requests follow the same policy: a 429 is retried with a separate retry budget; 5xx, network errors and timeouts are not.
 - `Retry-After` is honoured as seconds or an HTTP date for 429 retries; the parsed value is exposed as `retryAfterMs` on any error response.
 - 5xx, network errors and timeouts are never retried: the operation may have run.
 - 401, 402 and 423 invalidate the token and replay once; 403 does not replay. An auth error from
