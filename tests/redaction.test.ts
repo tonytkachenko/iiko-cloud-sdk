@@ -118,6 +118,103 @@ describe("redact", () => {
     expect(result.customers).toEqual([{ name: "[redacted]", surname: "[redacted]" }]);
   });
 
+  it("handles circular objects and arrays without infinite recursion or mutation", () => {
+    const object: Record<string, unknown> = { phone: "+7 999 123-45-67" };
+    object.self = object;
+
+    const result = redact(object) as Record<string, unknown>;
+
+    expect(result.phone).toBe("[redacted]");
+    expect(result.self).toBe("[circular]");
+    expect(object.phone).toBe("+7 999 123-45-67");
+    expect(object.self).toBe(object);
+
+    const array: unknown[] = [{ comment: "call me" }];
+    array.push(array);
+
+    const resultArray = redact(array) as unknown[];
+    expect(resultArray[0]).toEqual({ comment: "[redacted]" });
+    expect(resultArray[1]).toBe("[circular]");
+    expect(array[0]).toEqual({ comment: "call me" });
+    expect(array[1]).toBe(array);
+  });
+
+  it("redacts repeated references independently instead of marking them circular", () => {
+    const shared = { phone: "+7 999 123-45-67", customer: { name: "Ivan" } };
+
+    const result = redact({ billing: shared, delivery: shared }) as Record<string, unknown>;
+
+    expect(result.billing).toEqual({
+      phone: "[redacted]",
+      customer: { name: "[redacted]" },
+    });
+    expect(result.delivery).toEqual(result.billing);
+    expect(result.billing).not.toBe("[circular]");
+    expect(result.billing).not.toBe(shared);
+    expect(shared.phone).toBe("+7 999 123-45-67");
+    expect(shared.customer.name).toBe("Ivan");
+  });
+
+  it("preserves diagnostic metadata and non-plain values", () => {
+    const when = new Date("2026-01-01T00:00:00.000Z");
+
+    const result = redact({
+      commentCount: 3,
+      commentId: "comment-1",
+      customerNameLength: 4,
+      phoneNumberCount: 1,
+      emailVerified: true,
+      skipSendingEmail: true,
+      addressFormatType: "free",
+      orderItemCommentEnabled: true,
+      canApplyByCardNumber: true,
+      comment: "call me",
+      phone: "+7 999 123-45-67",
+      deliveryAddress: "Street 1",
+      at: when,
+    }) as Record<string, unknown>;
+
+    expect(result).toMatchObject({
+      commentCount: 3,
+      commentId: "comment-1",
+      customerNameLength: 4,
+      phoneNumberCount: 1,
+      emailVerified: true,
+      skipSendingEmail: true,
+      addressFormatType: "free",
+      orderItemCommentEnabled: true,
+      canApplyByCardNumber: true,
+    });
+    expect(result.comment).toBe("[redacted]");
+    expect(result.phone).toBe("[redacted]");
+    expect(result.deliveryAddress).toBe("[redacted]");
+    expect(result.at).toBeInstanceOf(Date);
+    expect((result.at as Date).getTime()).toBe(when.getTime());
+  });
+
+  it("redacts nested customer and guest names without hiding product names", () => {
+    const result = redact({
+      order: {
+        name: "Dish",
+        customer: { name: "Ivan", cellPhone: "+7 999 123-45-67" },
+        guest: { name: "Anna", email: "a@b.c" },
+        items: [{ name: "Soup", comment: "no onion" }],
+      },
+      guests: [{ name: "Petr", address: "Street 1" }],
+    }) as Record<string, unknown>;
+    const order = result.order as Record<string, unknown>;
+    const customer = order.customer as Record<string, unknown>;
+    const guest = order.guest as Record<string, unknown>;
+    const item = (order.items as Record<string, unknown>[])[0]!;
+    const nestedGuest = (result.guests as Record<string, unknown>[])[0]!;
+
+    expect(order.name).toBe("Dish");
+    expect(customer).toEqual({ name: "[redacted]", cellPhone: "[redacted]" });
+    expect(guest).toEqual({ name: "[redacted]", email: "[redacted]" });
+    expect(item).toEqual({ name: "Soup", comment: "[redacted]" });
+    expect(nestedGuest).toEqual({ name: "[redacted]", address: "[redacted]" });
+  });
+
   it("keeps PII when pii redaction is explicitly disabled, but still hides secrets", () => {
     const result = redact(
       {
