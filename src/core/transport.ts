@@ -258,15 +258,9 @@ export class Transport {
     deadline?: Deadline,
   ): Promise<unknown> {
     const timeoutSec = options.timeoutSec ?? this.#config.timeoutSec;
+    const token = await this.#getToken(timeoutSec, options, deadline);
     try {
-      return await this.#once(
-        path,
-        body,
-        options,
-        attempt,
-        await this.#getToken(timeoutSec, options, deadline),
-        deadline,
-      );
+      return await this.#once(path, body, options, attempt, token, deadline);
     } catch (error) {
       // iiko documents 401, 402 and 423 as "get a new token once and replay":
       // the request was rejected before it ran. A 403 is an access error and is not replayed.
@@ -279,7 +273,7 @@ export class Transport {
       ) {
         throw error;
       }
-      this.#tokens.invalidate();
+      this.#tokens.invalidate(token);
       return this.#once(
         path,
         body,

@@ -1,8 +1,8 @@
 export interface TokenProvider {
   /** The first caller's timeout and deadline apply while a token request is in flight. */
   getToken(timeoutSec?: number, signal?: AbortSignal, deadlineAt?: number): Promise<string>;
-  /** Drops the cached token so the next call fetches a new one. */
-  invalidate(): void;
+  /** Drops the cached token if it still matches expectedToken. */
+  invalidate(expectedToken: string): void;
 }
 
 /** Refresh this long before the JWT expires, capped at half the remaining TTL. */
@@ -119,7 +119,7 @@ export class AuthService implements TokenProvider {
     });
   }
 
-  invalidate(): void {
-    this.#token = undefined;
+  invalidate(expectedToken: string): void {
+    if (this.#token?.value === expectedToken) this.#token = undefined;
   }
 }

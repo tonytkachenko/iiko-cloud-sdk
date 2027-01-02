@@ -149,6 +149,50 @@ describe("auth", () => {
     expect(protectedCalls).toBe(2);
   });
 
+  it("keeps a token refreshed by another call when a late 401 arrives", async () => {
+    const expiry = Date.now() + 3_600_000;
+    const token1 = jwt(expiry);
+    const token2 = jwt(expiry + 1_000);
+    const token3 = jwt(expiry + 2_000);
+    let tokenCalls = 0;
+    let staleCalls = 0;
+    let releaseLate401!: () => void;
+    const late401 = new Promise<void>((resolve) => {
+      releaseLate401 = resolve;
+    });
+    const iiko = fakeIiko(
+      async (call) => {
+        if (call.headers.get("authorization") !== `Bearer ${token1}`) return organizations;
+        if (++staleCalls === 1) return json({ errorDescription: "token expired" }, 401);
+        await late401;
+        return json({ errorDescription: "token expired" }, 401);
+      },
+      {
+        token: () => {
+          tokenCalls++;
+          const token = tokenCalls === 1 ? token1 : tokenCalls === 2 ? token2 : token3;
+          return json({ token });
+        },
+      },
+    );
+    const client = makeClient(iiko.fetch);
+
+    const first = client.transport.organizations.list();
+    const second = client.transport.organizations.list();
+
+    await vi.waitFor(() =>
+      expect(
+        iiko.api().some((call) => call.headers.get("authorization") === `Bearer ${token2}`),
+      ).toBe(true),
+    );
+    releaseLate401();
+    await expect(Promise.all([first, second])).resolves.toHaveLength(2);
+    expect(iiko.tokenRequests()).toBe(2);
+    expect(
+      iiko.api().filter((call) => call.headers.get("authorization") === `Bearer ${token2}`),
+    ).toHaveLength(2);
+  });
+
   it("refreshes and replays on 402 and 423", async () => {
     for (const status of [402, 423]) {
       let protectedCalls = 0;
