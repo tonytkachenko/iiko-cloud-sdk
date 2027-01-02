@@ -196,6 +196,26 @@ describe("config", () => {
     );
   });
 
+  it("requires HTTPS for non-localhost base URLs unless explicitly allowed", () => {
+    expect(() => createIikoClient({ ...valid, baseUrl: "http://proxy.test" })).toThrow(/https/);
+    expect(() => createIikoClient({ ...valid, baseUrl: "http://user:pass@proxy.test" })).toThrow(
+      /credentials/,
+    );
+    expect(() => createIikoClient({ ...valid, baseUrl: "https://user@proxy.test" })).toThrow(
+      /credentials/,
+    );
+    expect(() =>
+      createIikoClient({ ...valid, baseUrl: "http://proxy.test", allowInsecureHttp: true }),
+    ).not.toThrow();
+    expect(() => createIikoClient({ ...valid, allowInsecureHttp: "yes" as never })).toThrow(
+      TypeError,
+    );
+
+    for (const baseUrl of ["http://localhost:8080", "http://127.0.0.1:8080", "http://[::1]:8080"]) {
+      expect(() => createIikoClient({ ...valid, baseUrl })).not.toThrow();
+    }
+  });
+
   it("defaults to the iikoCloud base URL and trims a trailing slash", async () => {
     const iiko = fakeIiko(() => organizations, {});
     const client = makeClient(iiko.fetch);
@@ -214,6 +234,7 @@ describe("config", () => {
 
     expect(config.fetch).toBe(globalThis.fetch);
     expect(config.baseUrl).toBe("https://api-ru.iiko.services");
+    expect(config.allowInsecureHttp).toBe(false);
     expect(config.timeoutSec).toBe(15);
     expect(config.retries).toBe(3);
     expect(config.retryBaseMs).toBe(1000);

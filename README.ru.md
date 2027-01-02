@@ -163,7 +163,8 @@ try {
 | Параметр | По умолчанию | Значение |
 |---|---|---|
 | `appId`, `clientSecret`, `apiKey` | обязательны | Учётные данные приложения iiko и API-ключ организации |
-| `baseUrl` | `https://api-ru.iiko.services` | HTTP(S)-хост API; строка запроса отклоняется |
+| `baseUrl` | `https://api-ru.iiko.services` | HTTPS-хост API; HTTP разрешён только для localhost/loopback, если не включён `allowInsecureHttp`; учётные данные и строка запроса отклоняются |
+| `allowInsecureHttp` | `false` | Разрешить обычный HTTP для base URL не на localhost |
 | `timeoutSec` | `15` | Положительное целое число секунд, передаётся в заголовке `Timeout`; клиент ждёт на пять секунд дольше |
 | `retries` | `3` | Повторы только для HTTP 429; целое от 0 до 10 |
 | `retryBaseMs` | `1000` | Первая задержка backoff; удваивается со случайным разбросом, не больше `retryMaxDelayMs` |

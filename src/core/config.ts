@@ -12,6 +12,8 @@ export interface IikoClientOptions {
   apiKey: string;
   /** API base URL. Defaults to `https://api-ru.iiko.services`. */
   baseUrl?: string;
+  /** Allow plain HTTP for non-localhost base URLs. Defaults to false. */
+  allowInsecureHttp?: boolean;
   /** Server-side timeout, sent as the `Timeout` header. Defaults to 15 seconds. */
   timeoutSec?: number;
   /** Retries after the first attempt, only for HTTP 429. Defaults to 3. */
@@ -65,7 +67,13 @@ function required(options: IikoClientOptions, key: "appId" | "clientSecret" | "a
   return value;
 }
 
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
+
 export function resolveConfig(options: IikoClientOptions): ResolvedConfig {
+  const allowInsecureHttp = options.allowInsecureHttp ?? false;
+  if (typeof allowInsecureHttp !== "boolean") {
+    throw new TypeError('iiko: option "allowInsecureHttp" must be a boolean');
+  }
   const baseUrl = options.baseUrl ?? DEFAULT_BASE_URL;
   let parsed: URL;
   try {
@@ -75,6 +83,12 @@ export function resolveConfig(options: IikoClientOptions): ResolvedConfig {
   }
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
     throw new TypeError('iiko: option "baseUrl" must use http or https');
+  }
+  if (parsed.username !== "" || parsed.password !== "") {
+    throw new TypeError('iiko: option "baseUrl" must not contain credentials');
+  }
+  if (parsed.protocol === "http:" && !allowInsecureHttp && !LOCAL_HOSTS.has(parsed.hostname)) {
+    throw new TypeError('iiko: option "baseUrl" must use https unless allowInsecureHttp is true');
   }
   if (parsed.search) {
     throw new TypeError('iiko: option "baseUrl" must not contain a query string');
@@ -134,6 +148,7 @@ export function resolveConfig(options: IikoClientOptions): ResolvedConfig {
     clientSecret: required(options, "clientSecret"),
     apiKey: required(options, "apiKey"),
     baseUrl: parsed.origin + parsed.pathname.replace(/\/+$/, "") + parsed.search,
+    allowInsecureHttp,
     timeoutSec,
     retries,
     retryBaseMs,

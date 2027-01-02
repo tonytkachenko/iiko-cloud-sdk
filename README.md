@@ -65,7 +65,8 @@ try {
 | Option | Default | Meaning |
 |---|---|---|
 | `appId`, `clientSecret`, `apiKey` | required | iiko app credentials and the organization API key |
-| `baseUrl` | `https://api-ru.iiko.services` | HTTP(S) API host; a query string is rejected |
+| `baseUrl` | `https://api-ru.iiko.services` | HTTPS API host; HTTP is allowed only for localhost/loopback unless `allowInsecureHttp` is true; credentials and a query string are rejected |
+| `allowInsecureHttp` | `false` | Allow plain HTTP for non-localhost base URLs |
 | `timeoutSec` | `15` | Positive integer seconds, sent as the `Timeout` header; the client waits five seconds longer |
 | `retries` | `3` | Retries for HTTP 429 only; integer from 0 to 10 |
 | `retryBaseMs` | `1000` | First backoff delay; doubled with jitter, must not exceed `retryMaxDelayMs` |
